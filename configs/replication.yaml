@@ -1,0 +1,69 @@
+# Kiểm chứng lại kết luận trên một bộ dữ liệu độc lập (task 6.2b). Đặc tả và kỳ vọng đăng ký trước: docs/task-6.2b-replication.md.
+# Khóa trước khi chạy notebook 20, không chỉnh theo kết quả. Muốn đổi thì ghi là bản sửa trong docs và nêu lý do.
+#
+# Khác 6.2: 6.2 đem model DurianLDD đi đo trên bộ ngoài. 6.2b train lại từ đầu trên chính bộ thứ hai, với nhãn gốc của nó,
+# rồi chạy lại các thực nghiệm chính với mọi cấu hình đã khóa trên DurianLDD (mức suy giảm, tham số xử lý, ngưỡng bộ chọn, giao thức 5.9).
+
+task: "6.2b"
+
+# Bộ thứ hai. Mặc định là bộ Mendeley của 6.2 (D2), dùng đủ 6 lớp gốc.
+dataset:
+  name: A Durian Leaf Image Dataset of Common Diseases in Vietnam for Agricultural Diagnosis
+  doi: 10.17632/pxzvksbwnj.4
+  # Tên thư mục lớp, so khớp như 6.2 (bỏ chữ hoa, ký tự không phải chữ số, tiền tố "leaf"). Thứ tự này là thứ tự nhãn của model.
+  classes: [Leaf_Algal, Leaf_Blight, Leaf_Colletotrichum, Leaf_Healthy, Leaf_Phomopsis, Leaf_Rhizoctonia]
+  expected_counts:
+    Leaf_Algal: 462
+    Leaf_Blight: 440
+    Leaf_Colletotrichum: 400
+    Leaf_Healthy: 484
+    Leaf_Phomopsis: 411
+    Leaf_Rhizoctonia: 398
+  # Trên Kaggle, notebook nối thư mục bộ thứ hai vào đây. Đường dẫn trong manifest tính từ thư mục này.
+  image_root: datasets/replication
+
+# Bước 0: kiểm tra dữ liệu và chia split, giống P2.2, P2.3.
+audit:
+  # dHash 64 bit, so cả bản lật ngang. Cùng ngưỡng với kiểm tra dữ liệu DurianLDD.
+  max_hamming: 5
+  durian_inventory: reports/data_quality/tables/image_inventory.csv
+split:
+  seed: 42
+  # Hai bước StratifiedGroupKFold như P2.3: lấy 1 trong 5 phần làm test (~20%), rồi 1 trong 8 phần còn lại làm val (~10%).
+  n_splits_test: 5
+  n_splits_val: 8
+  manifest_dir: manifests/replication
+# Bộ thứ hai chỉ dùng được khi đạt cả hai điều kiện. Không đạt thì dừng, chọn bộ bệnh lá thực địa khác (ghi vào docs), không nới ngưỡng.
+eligibility:
+  min_images_per_class: 100
+  # Tỉ lệ ảnh của bộ thứ hai trùng gần với DurianLDD tối đa. Ảnh trùng luôn bị loại khỏi manifest, ngưỡng này chỉ để quyết định có dùng bộ hay không.
+  max_cross_duplicate_share: 0.05
+
+# Bước 2: giao thức 5.9 (configs/controls), không đổi gì ngoài thư mục ảnh và hệ lớp. Tên model thêm tiền tố để không trùng checkpoint DurianLDD.
+training:
+  name_prefix: rep_
+  arms: [baseline, degradation, trivialaugment, trivialaugment_geometric]
+  # Tối thiểu 1 seed. Thêm 43, 44 nếu còn GPU. Với 1 seed, so sánh nhánh dùng khoảng bootstrap theo ảnh thay cho quy tắc 2,5 SD.
+  seeds: [42]
+# "Reference" trên bộ thứ hai là nhánh baseline seed 42, đóng băng. Bộ chọn giữ nguyên ngưỡng đã khóa ở 5.3, không hiệu chỉnh lại.
+reference:
+  arm: baseline
+  seed: 42
+selector:
+  config: configs/selector.yaml
+  calibrated: reports/selector/selector_calibrated.json
+corruption_config: configs/corruption.yaml
+
+# Kết quả DurianLDD để so (đã có trong repo, không chạy lại).
+durian:
+  # Độ sụt macro F1 theo họ của reference trên test (4.2), cho K1.
+  family_degradation: reports/sensitivity/sensitivity_families_test.csv
+  # Cặp (kỹ thuật, họ) có bằng chứng phục hồi ở 4.5, cho K2.
+  recovery_summary: reports/recovery_map/recovery_summary.json
+
+statistics:
+  bootstrap_resamples: 1000
+  bootstrap_seed: 42
+  k: 2.5
+  # Kiểm tra "giữ F1 ảnh sạch" của K3: bộ chọn không làm giảm macro F1 ảnh sạch quá mức này.
+  clean_tolerance: 0.005

@@ -1,0 +1,33 @@
+# Phân tích lỗi và Grad-CAM (task 6.3, tùy chọn). Đặc tả: docs/task-6.3-gradcam.md.
+# Chạy sau 6.1. Chỉ đọc ảnh test và dự đoán 6.1 đã lưu ở reports/final_eval/ để chọn ca. Không ra quyết định nào cho model hay bộ chọn.
+# Đọc ảnh test cần FINAL_EVAL=1, FINAL_FAMILY_EVAL=1 (họ v2) và một dòng "| 6.3 ..." trong nhật ký mở test.
+
+task: "6.3"
+final_eval_dir: reports/final_eval
+scopes: [seen, unseen_v2]
+
+cases:
+  # Số ca mỗi loại, mỗi phạm vi. Bốn loại: bộ chọn sửa đúng, bộ chọn làm hỏng, lớp nhỏ bị đoán sai, huấn luyện lại sửa đúng mà bộ chọn không.
+  per_kind: 6
+  # Chỉ lấy ca ở mức nặng nhất. null là mọi mức.
+  severity: 3
+  seed: 42
+  small_class: ALLOCARIDARA_ATTACK
+
+# Model: reference của 4.4 (có bộ chọn đứng trước) và nhánh suy giảm 5.9 seed 42.
+reference:
+  train_config: configs/train_swin_tiny.yaml
+  checkpoint: swin_tiny_seed42.pt
+retrained:
+  arm: degradation
+  seed: 42
+
+cam:
+  # Grad-CAM là chính. Grad-CAM++ chạy thêm trên ảnh suy giảm để kiểm kết luận không phụ thuộc phương pháp.
+  methods: [gradcam, gradcam++]
+  # Vùng nổi bật là 20% điểm ảnh có giá trị cao nhất, dùng cho IoU giữa hai bản đồ.
+  top_fraction: 0.2
+  # Bỏ 15% mỗi cạnh khi tính phần năng lượng ở giữa ảnh.
+  center_margin: 0.15
+  # Lớp đích của CAM: nhãn thật (model nhìn đâu để ra lớp đúng).
+  target: label

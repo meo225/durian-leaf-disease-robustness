@@ -28,6 +28,10 @@ Không có một bài báo nào trùng câu hỏi nghiên cứu của đồ án.
 - [Task 5.9. Huấn luyện lại ba nhánh cùng giao thức, 3 seed](task-5.9-retrain-controls.md)
 - [Task 5.10. Đối chứng tách trùng lặp: TrivialAugment hình học và leave-group-out](task-5.10-ta-geometric-and-leave-group.md)
 - [Task 5.11. Chạy lại Thực nghiệm 6 và 7 trên bộ họ v2](task-5.11-robustness-v2.md)
+- [Task 6.1. Đánh giá cuối trên tập test](task-6.1-final-evaluation.md)
+- [Task 6.2. Đánh giá ngoài miền trên bộ lá sầu riêng Việt Nam (Mendeley)](task-6.2-external-durian.md)
+- [Task 6.2b. Kiểm chứng lại kết luận trên bộ dữ liệu độc lập](task-6.2b-replication.md)
+- [Task 6.3. Phân tích lỗi và Grad-CAM](task-6.3-gradcam.md)
 
 ## Từng nguồn đã đọc
 
