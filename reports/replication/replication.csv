@@ -1,0 +1,6 @@
+kỳ vọng,kết luận,DurianLDD,bộ thứ hai,kết quả
+K1,Thứ tự độ nhạy theo họ giống DurianLDD,độ sụt theo họ của 4.2,"Spearman ρ = 0.802 [0.344, 0.987] trên 14 họ",lặp lại
+K2,Không hành động cố định nào hơn không xử lý; lợi chỉ ở cặp có bằng chứng,"4.5: 5/33 cặp, không kỹ thuật cố định nào hơn","hơn trung bình: không; cặp có lợi ngoài bằng chứng: ['action:bilateral_narrow/lowlight', 'action:bilateral_narrow/noise', 'action:bilateral_wide/sensor_noise', 'action:unsharp_mild/blur', 'action:unsharp_mild/lowres', 'action:unsharp_strong/motion_blur']",một phần
+K3,Bộ chọn tăng F1 trung bình và giữ F1 ảnh sạch,"5.3: +0,019 trên validation, ảnh sạch giữ nguyên","Δ = +0.0196 [+0.0148, +0.0248], ảnh sạch giảm -0.0008",lặp lại
+K4,Suy giảm > TrivialAugment > baseline,"5.9: cả ba cặp vượt 2,5 SD",trivialaugment − baseline: +0.0307 (tốt hơn); degradation − baseline: +0.0841 (tốt hơn); degradation − trivialaugment: +0.0534 (tốt hơn),lặp lại
+K5,TA chỉ phép hình học không hơn baseline,"5.10: −0,008, chưa kết luận",+0.0029 (chưa phân biệt được),lặp lại

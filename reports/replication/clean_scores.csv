@@ -1,0 +1,10 @@
+system,clean_f1
+none,0.9514087041346024
+selector,0.9522398016457082
+oracle_family,0.9514087041346024
+oracle_condition,0.9514087041346024
+oracle_image,0.972906992548145
+action:unsharp_strong,0.9016121336420665
+action:unsharp_mild,0.9326028000942292
+action:bilateral_wide,0.9326305500783563
+action:bilateral_narrow,0.9426177517460524

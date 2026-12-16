@@ -1,0 +1,88 @@
+{
+  "task": "6.1",
+  "split": "test",
+  "images": 888,
+  "commit": "508da1c",
+  "branch": "main",
+  "scopes": {
+    "seen": {
+      "conditions": 42,
+      "families": [
+        "brightness_dark",
+        "brightness_bright",
+        "contrast_low",
+        "blur",
+        "noise",
+        "contrast_high",
+        "glare",
+        "shadow",
+        "lowlight",
+        "motion_blur",
+        "sensor_noise",
+        "jpeg",
+        "lowres",
+        "color_cast"
+      ]
+    },
+    "unseen_v2": {
+      "conditions": 27,
+      "families": [
+        "cbar_checkerboard_cutout",
+        "cbar_cocentric_sine_waves",
+        "inc_brightness",
+        "inc_defocus_blur",
+        "inc_frost",
+        "inc_impulse_noise",
+        "inc_motion_blur",
+        "inc_snow",
+        "inc_zoom_blur"
+      ]
+    }
+  },
+  "roles": {
+    "cbar_checkerboard_cutout": "val",
+    "cbar_cocentric_sine_waves": "train",
+    "inc_brightness": "test",
+    "inc_defocus_blur": "val",
+    "inc_frost": "train",
+    "inc_impulse_noise": "test",
+    "inc_motion_blur": "test",
+    "inc_snow": "test",
+    "inc_zoom_blur": "train"
+  },
+  "primary_roles": [
+    "test"
+  ],
+  "selector_sha256": "d72fb6a63d1ccde8b4edc2ec146722d648acaba916f5175b959cbf1f1ffa9898",
+  "unseen_config_sha256": "fe72d34a4c599f624bcbb460b0b35f059d38dcae1200c02eb83ea55027945eb8",
+  "checkpoint_sha256": {
+    "swin_tiny_seed42.pt": "166590a858327135243b15630237bc1e3b786d308a423e57a898d07d2df39370",
+    "swin_tiny_ctrl_baseline_seed42.pt": "ed5744e78ee5511810e4eac2ab55c70f4076a38158445af60126202c3fafd91c",
+    "swin_tiny_ctrl_baseline_seed43.pt": "fd9d1793b95edd30eca896c94c12b7b618d083e1fe8893b2c2171fc2c315f443",
+    "swin_tiny_ctrl_baseline_seed44.pt": "1e9d9ebeb2a480dd1c8b03d0bf6a33fc5162a7c157ce9f48199930dea755daf3",
+    "swin_tiny_aug_seed42.pt": "fc97e8f69f7f98119cad95644273ff97b932d331407cf1ee755616c9ef3836fd",
+    "swin_tiny_aug_seed43.pt": "238d808761518418511a1c74f08394d8db845cabdc148168bc169f04b72e5597",
+    "swin_tiny_aug_seed44.pt": "5837e064b66c07bb636c5d5b85917d06c389bb3bfd815a933122791478c5300a",
+    "swin_tiny_trivialaugment_seed42.pt": "5515dff0027d230c9993bdf59edd1063438c03dd2fffc26680f9407f791198a7",
+    "swin_tiny_trivialaugment_seed43.pt": "c0baa25039b94624d1c1b8f516d4e68f4cfff0f26ceafcaba00ee2472db10711",
+    "swin_tiny_trivialaugment_seed44.pt": "e05ddf973aae75a76a8eefeeab2db2fcbc64acc59cd47061c196b8f1da10843b",
+    "swin_tiny_trivialaugment_geometric_seed42.pt": "073345c6aacbeb7b6cb083aa2f5ff24debcd88fe76142f52d046c359724f26aa",
+    "swin_tiny_aug_leave_group_seed42.pt": "43f40bffc7fb3c6e243d14b74b638a24fca98b0c394fe2e32950ce5175bc3cea"
+  },
+  "statistics": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 42,
+    "k": 2.5,
+    "min_reference_drop": 0.05,
+    "small_class": "ALLOCARIDARA_ATTACK",
+    "ece_bins": 15,
+    "coverages": [
+      1.0,
+      0.95,
+      0.9,
+      0.8,
+      0.7
+    ]
+  },
+  "test_opened": true
+}

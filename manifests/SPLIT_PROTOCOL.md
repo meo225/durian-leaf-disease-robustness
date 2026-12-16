@@ -46,6 +46,7 @@ Tài liệu này quy định nguyên tắc phân chia, quản lý và sử dụn
    | 4.5 bản đồ phục hồi, oracle | Swin-Tiny | 2026-10-29 | `6f3ef20` |
    | 4.5 đối chứng augmentation | Swin-Tiny | 2026-10-29 | `639b111` |
    | 6.1 đánh giá cuối | Swin-Tiny | 2026-12-16 | cấu hình `final_eval.yaml` và `unseen_families_v2.yaml` khóa trước khi mở test |
+   | 6.3 Grad-CAM | Swin-Tiny | 2026-12-17 | chỉ đọc ảnh để giải thích từ dự đoán 6.1 đã khóa |
 5. **Bổ sung (2026-11-15): cổng cho bộ họ chưa thấy v2 (task 5.7, 5.8).**
    - `configs/unseen_families_v2.yaml` mang mã sha256 của quy tắc đăng ký trước và danh sách họ. `load_conditions` từ chối config đã khóa mà mã băm không khớp.
    - Mở `test` với config này cần thêm `FINAL_FAMILY_EVAL=1` (cùng `FINAL_EVAL=1` của `get_split`). Mỗi lần mở vẫn phải thêm một dòng vào bảng ở điểm 4.

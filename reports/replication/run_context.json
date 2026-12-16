@@ -1,0 +1,50 @@
+{
+  "task": "6.2b",
+  "dataset": "10.17632/pxzvksbwnj.4",
+  "manifest_sha256": "097a2193468713a0af8505a79b90ceef9c51ac44264e725ba5fd33f5577030c5",
+  "images_test": 492,
+  "conditions": 42,
+  "classes": [
+    "Leaf_Algal",
+    "Leaf_Blight",
+    "Leaf_Colletotrichum",
+    "Leaf_Healthy",
+    "Leaf_Phomopsis",
+    "Leaf_Rhizoctonia"
+  ],
+  "plan": [
+    [
+      "baseline",
+      42
+    ],
+    [
+      "degradation",
+      42
+    ],
+    [
+      "trivialaugment",
+      42
+    ],
+    [
+      "trivialaugment_geometric",
+      42
+    ]
+  ],
+  "commit": "508da1c",
+  "branch": "main",
+  "selector_sha256": "d72fb6a63d1ccde8b4edc2ec146722d648acaba916f5175b959cbf1f1ffa9898",
+  "checkpoint_sha256": {
+    "rep_swin_tiny_ctrl_baseline_seed42.pt": "15691413c56a156f76d54457a0f170d8fd9d0275b4b902ac26b3bd0e3efa711f",
+    "rep_swin_tiny_aug_seed42.pt": "eb7c8407f31ead05490d9b6684e40bea4012776fcae22a8bee4fe51ebf352ad6",
+    "rep_swin_tiny_trivialaugment_seed42.pt": "859f6a7ea25d929a0e7a5a33501df56ae070dd2debca16397afc662bac10f590",
+    "rep_swin_tiny_trivialaugment_geometric_seed42.pt": "754a05ef944f4132a7ce3bb2dd1e9527654252fc43cb12229b8d4b9be05601d4"
+  },
+  "statistics": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 42,
+    "k": 2.5,
+    "clean_tolerance": 0.005
+  },
+  "durianldd_test_opened": false,
+  "replication_test_opened": true
+}
