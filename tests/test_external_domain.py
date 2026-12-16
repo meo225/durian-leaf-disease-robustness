@@ -77,6 +77,20 @@ def test_find_root_lists_images_and_checks_counts(tmp_path):
     assert X.check_counts(frame, settings)["ok"].all()
 
 
+def test_find_root_merges_train_val_test_splits(tmp_path):
+    names = ["Leaf_Algal", "Leaf_Blight", "Leaf_Healthy", "Leaf_Phomopsis", "Leaf_Colletotrichum", "Leaf_Rhizoctonia"]
+    base = tmp_path / "v4" / "Durian_Leaf_Diseases"
+    for split, count in (("train", 3), ("val", 1), ("test", 1)):
+        _write_dataset(base / split, {name: count for name in names})
+    settings = _settings(**{name: 5 for name in names})
+    root = X.find_dataset_root(tmp_path, settings, CLASSES)
+    assert root == base
+    frame = X.list_images(root, settings, CLASSES)
+    assert len(frame) == 30 and X.check_counts(frame, settings)["ok"].all()
+    assert {path.split("/")[0] for path in frame["path"]} == {"train", "val", "test"}
+    assert all((root / path).is_file() for path in frame["path"])
+
+
 def test_count_mismatch_stops_and_names_an_excluded_source(tmp_path):
     _write_dataset(tmp_path, {"Leaf_Algal": 1, "Leaf_Blight": 1, "Leaf_Healthy": 1, "Leaf_Phomopsis": 1, "Leaf_Colletotrichum": 1, "Leaf_Rhizoctonia": 1})
     settings = _settings(Leaf_Algal=5)
