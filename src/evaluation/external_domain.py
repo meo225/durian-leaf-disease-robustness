@@ -94,15 +94,31 @@ def present_indices(settings: Mapping[str, Any], classes: Sequence[str], drop: S
 # --- Tìm và đọc bộ ngoài --------------------------------------------------------------------------------------------------------------------
 
 
+def class_folders(root: Path, by_key: Mapping[str, str]) -> list[Path]:
+    """Thư mục lớp của bộ ngoài dưới `root`. Hai bố cục: thư mục lớp nằm ngay dưới `root`, hoặc `root` chia split (bản v4 có train, val,
+    test) và mỗi split chứa thư mục lớp. Bố cục chia split thì gộp mọi split, vì bộ ngoài chỉ để đo, số ảnh khóa là tổng các split."""
+    def subdirs(path: Path) -> list[Path]:
+        return sorted(child for child in path.iterdir() if child.is_dir())
+
+    direct = [folder for folder in subdirs(root) if normalize_class(folder.name) in by_key]
+    if {normalize_class(folder.name) for folder in direct} >= set(by_key):
+        return direct
+    nested = [folder for split in subdirs(root) if normalize_class(split.name) not in by_key
+              for folder in subdirs(split) if normalize_class(folder.name) in by_key]
+    # Cần ít nhất hai split, để thư mục chỉ bọc một bộ không chia split (Kaggle giải nén lồng) không thành ứng viên trùng.
+    if len({folder.parent for folder in nested}) >= 2 and {normalize_class(folder.name) for folder in nested} >= set(by_key):
+        return nested
+    return direct
+
+
 def list_images(root: str | Path, settings: Mapping[str, Any], classes: Sequence[str]) -> pd.DataFrame:
-    """Mỗi ảnh một dòng: đường dẫn tương đối, lớp ngoài (tên trong config), lớp DurianLDD (hoặc None) và nhãn (chỉ số, -1 nếu bị loại)."""
+    """Mỗi ảnh một dòng: đường dẫn tương đối, lớp ngoài (tên trong config), lớp DurianLDD (hoặc None) và nhãn (chỉ số, -1 nếu bị loại).
+    Nếu bộ ngoài chia split thì đường dẫn tương đối bắt đầu bằng tên split, ví dụ `train/Leaf_Algal/x.jpg`."""
     root = Path(root)
     by_key = {normalize_class(source): source for source in settings["external"]["class_map"]}
     rows = []
-    for folder in sorted(path for path in root.iterdir() if path.is_dir()):
-        source = by_key.get(normalize_class(folder.name))
-        if source is None:
-            continue
+    for folder in class_folders(root, by_key):
+        source = by_key[normalize_class(folder.name)]
         target = settings["external"]["class_map"][source]
         for path in sorted(p for p in folder.rglob("*") if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS):
             rows.append({"path": path.relative_to(root).as_posix(), "source_class": source, "target": target,
@@ -134,13 +150,13 @@ def check_counts(frame: pd.DataFrame, settings: Mapping[str, Any]) -> pd.DataFra
 
 
 def find_dataset_root(search_root: str | Path, settings: Mapping[str, Any], classes: Sequence[str]) -> Path:
-    """Thư mục chứa đủ thư mục lớp của bộ ngoài và khớp số ảnh đã khóa. Kaggle có thể giải nén hai lần nên có thể có nhiều ứng viên."""
+    """Thư mục chứa đủ thư mục lớp của bộ ngoài (trực tiếp, hoặc qua các thư mục split) và khớp số ảnh đã khóa. Kaggle có thể giải nén hai
+    lần nên có thể có nhiều ứng viên. Mỗi split riêng cũng là ứng viên nhưng lệch số ảnh, nên chỉ thư mục gộp đủ split được chọn."""
     search_root = Path(search_root)
-    wanted = {normalize_class(source) for source in settings["external"]["class_map"]}
+    by_key = {normalize_class(source): source for source in settings["external"]["class_map"]}
     candidates = []
     for directory in [search_root, *sorted(path for path in search_root.rglob("*") if path.is_dir())]:
-        children = {normalize_class(child.name) for child in directory.iterdir() if child.is_dir()}
-        if wanted <= children:
+        if {normalize_class(folder.name) for folder in class_folders(directory, by_key)} >= set(by_key):
             candidates.append(directory)
     if not candidates:
         raise FileNotFoundError(f"Không thấy thư mục nào chứa đủ các lớp {sorted(settings['external']['class_map'])} trong {search_root}.")

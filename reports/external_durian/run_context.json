@@ -1,0 +1,86 @@
+{
+  "task": "6.2",
+  "dataset": "10.17632/pxzvksbwnj.4",
+  "dataset_root": "/kaggle/input/datasets/thaile26/a-durian-leaf-image-dataset-v4/A Durian Leaf Image Dataset of Common Diseases in Vietnam for Agricultural Diagnosis/Durian_Leaf_Diseases",
+  "counts": [
+    {
+      "source_class": "Leaf_Algal",
+      "target": "ALGAL_LEAF_SPOT",
+      "expected": 462,
+      "found": 462,
+      "ok": true
+    },
+    {
+      "source_class": "Leaf_Blight",
+      "target": "LEAF_BLIGHT",
+      "expected": 440,
+      "found": 440,
+      "ok": true
+    },
+    {
+      "source_class": "Leaf_Healthy",
+      "target": "HEALTHY_LEAF",
+      "expected": 484,
+      "found": 484,
+      "ok": true
+    },
+    {
+      "source_class": "Leaf_Phomopsis",
+      "target": "PHOMOPSIS_LEAF_SPOT",
+      "expected": 411,
+      "found": 411,
+      "ok": true
+    },
+    {
+      "source_class": "Leaf_Colletotrichum",
+      "target": null,
+      "expected": 400,
+      "found": 400,
+      "ok": true
+    },
+    {
+      "source_class": "Leaf_Rhizoctonia",
+      "target": null,
+      "expected": 398,
+      "found": 398,
+      "ok": true
+    }
+  ],
+  "evaluated_images": 1676,
+  "near_duplicates": 121,
+  "present_classes": [
+    "ALGAL_LEAF_SPOT",
+    "HEALTHY_LEAF",
+    "LEAF_BLIGHT",
+    "PHOMOPSIS_LEAF_SPOT"
+  ],
+  "in_domain": {
+    "split": "val",
+    "images": 352
+  },
+  "commit": "a45ca9a",
+  "branch": "external-durian",
+  "selector_sha256": "d72fb6a63d1ccde8b4edc2ec146722d648acaba916f5175b959cbf1f1ffa9898",
+  "checkpoint_sha256": {
+    "swin_tiny_seed42.pt": "166590a858327135243b15630237bc1e3b786d308a423e57a898d07d2df39370",
+    "swin_tiny_ctrl_baseline_seed42.pt": "ed5744e78ee5511810e4eac2ab55c70f4076a38158445af60126202c3fafd91c",
+    "swin_tiny_ctrl_baseline_seed43.pt": "fd9d1793b95edd30eca896c94c12b7b618d083e1fe8893b2c2171fc2c315f443",
+    "swin_tiny_ctrl_baseline_seed44.pt": "1e9d9ebeb2a480dd1c8b03d0bf6a33fc5162a7c157ce9f48199930dea755daf3",
+    "swin_tiny_aug_seed42.pt": "73308d76944edd9f18ec2955a83bc855bd568632a87187155dc8fcd8e264b2bd",
+    "swin_tiny_aug_seed43.pt": "238d808761518418511a1c74f08394d8db845cabdc148168bc169f04b72e5597",
+    "swin_tiny_aug_seed44.pt": "5837e064b66c07bb636c5d5b85917d06c389bb3bfd815a933122791478c5300a",
+    "swin_tiny_trivialaugment_seed42.pt": "dd75c51897e59e3e65072cbf2011fa58ccc3a24ea1381b25dd4eda10d75d574a",
+    "swin_tiny_trivialaugment_seed43.pt": "c0baa25039b94624d1c1b8f516d4e68f4cfff0f26ceafcaba00ee2472db10711",
+    "swin_tiny_trivialaugment_seed44.pt": "e05ddf973aae75a76a8eefeeab2db2fcbc64acc59cd47061c196b8f1da10843b",
+    "swin_tiny_trivialaugment_geometric_seed42.pt": "dc50c93ebd844f05c72ff869f98e973b4df6782a73883422da6c36f7f0529230",
+    "swin_tiny_aug_leave_group_seed42.pt": "5cae408af07bf652e52d368f400c4e7c3edc425869a0bf593520cbaba5d1ee8a"
+  },
+  "statistics": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 42,
+    "k": 2.5
+  },
+  "field_photos": 0,
+  "test_opened": false,
+  "fine_tuned": false
+}

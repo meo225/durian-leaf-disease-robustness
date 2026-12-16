@@ -1,0 +1,10 @@
+{
+  "task": "6.2b",
+  "step": 0,
+  "dataset_root": "/kaggle/input/datasets/thaile26/a-durian-leaf-image-dataset-v4/A Durian Leaf Image Dataset of Common Diseases in Vietnam for Agricultural Diagnosis/Durian_Leaf_Diseases",
+  "commit": "6ba6013",
+  "branch": "external-durian",
+  "images": 2595,
+  "kept": 2474,
+  "test_opened": false
+}

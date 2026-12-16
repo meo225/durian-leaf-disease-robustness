@@ -27,7 +27,7 @@ from src.data.quality_audit import IMAGE_EXTENSIONS, UnionFind, dhash, flip_hori
 from src.data.splits import _compute_sha256
 from src.evaluation import robustness_v2 as R
 from src.evaluation.control_compare import bootstrap_indices
-from src.evaluation.external_domain import near_duplicates, normalize_class
+from src.evaluation.external_domain import class_folders, near_duplicates, normalize_class
 from src.evaluation.intervals import spearman_with_ci
 
 SETTINGS_PATH = "configs/replication.yaml"
@@ -67,15 +67,15 @@ def load_settings(path: str | Path = SETTINGS_PATH) -> dict[str, Any]:
 
 
 def list_dataset(root: str | Path, settings: Mapping[str, Any]) -> pd.DataFrame:
-    """Mỗi ảnh một dòng: `image_path` (tương đối với root, dùng trong manifest), `class_name` (tên trong config) và nhãn."""
+    """Mỗi ảnh một dòng: `image_path` (tương đối với root, dùng trong manifest), `class_name` (tên trong config) và nhãn.
+    Bộ đã chia split sẵn (Mendeley v4 có train, val, test) thì gộp mọi split: split của bộ gốc bị bỏ, `make_split` chia lại theo nhóm trùng.
+    Khi đó `image_path` bắt đầu bằng tên split gốc, ví dụ `train/Leaf_Algal/x.jpg`."""
     root = Path(root)
     classes = list(settings["dataset"]["classes"])
     by_key = {normalize_class(name): name for name in classes}
     rows = []
-    for folder in sorted(path for path in root.iterdir() if path.is_dir()):
-        name = by_key.get(normalize_class(folder.name))
-        if name is None:
-            continue
+    for folder in class_folders(root, by_key):
+        name = by_key[normalize_class(folder.name)]
         for path in sorted(p for p in folder.rglob("*") if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS):
             rows.append({"image_path": path.relative_to(root).as_posix(), "class_name": name, "label": classes.index(name)})
     return pd.DataFrame(rows, columns=["image_path", "class_name", "label"])
@@ -89,11 +89,11 @@ def count_table(frame: pd.DataFrame, settings: Mapping[str, Any]) -> pd.DataFram
 
 
 def find_dataset_root(search_root: str | Path, settings: Mapping[str, Any]) -> Path:
-    """Thư mục chứa đủ thư mục lớp và khớp số ảnh đã khóa."""
+    """Thư mục chứa đủ thư mục lớp (trực tiếp, hoặc qua các thư mục split) và khớp số ảnh đã khóa."""
     search_root = Path(search_root)
-    wanted = {normalize_class(name) for name in settings["dataset"]["classes"]}
+    by_key = {normalize_class(name): name for name in settings["dataset"]["classes"]}
     candidates = [d for d in [search_root, *sorted(p for p in search_root.rglob("*") if p.is_dir())]
-                  if wanted <= {normalize_class(child.name) for child in d.iterdir() if child.is_dir()}]
+                  if {normalize_class(folder.name) for folder in class_folders(d, by_key)} >= set(by_key)]
     if not candidates:
         raise FileNotFoundError(f"Không thấy thư mục nào chứa đủ các lớp {settings['dataset']['classes']} trong {search_root}.")
     reports = []
