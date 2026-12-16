@@ -241,9 +241,32 @@ def evaluate_seen_conditions(model: nn.Module, pipeline_cfg: Mapping[str, Any], 
     return result["frame"]
 
 
-def run(config_path: str | Path, seed: int, require_gpu: bool = True) -> dict[str, str]:
-    """Train một nhánh với một seed, lưu checkpoint, JSON và bảng điều kiện validation. Chỉ dùng train và validation."""
+PIPELINE_OVERRIDE_KEYS = {"image_root", "dataset_root", "classes", "num_classes", "expected_train_count", "expected_val_count"}
+
+
+def run(
+    config_path: str | Path,
+    seed: int,
+    require_gpu: bool = True,
+    pipeline_override: Mapping[str, Any] | None = None,
+    name_prefix: str = "",
+) -> dict[str, str]:
+    """Train một nhánh với một seed, lưu checkpoint, JSON và bảng điều kiện validation. Chỉ dùng train và validation.
+
+    `pipeline_override` và `name_prefix` dành cho task 6.2b: train cùng giao thức trên bộ dữ liệu khác. Chỉ đổi được thư mục ảnh và hệ lớp,
+    còn kích thước ảnh, chuẩn hóa, lật, xoay giữ nguyên như DurianLDD. Split của bộ khác đọc qua biến SPLIT_MANIFEST_DIR (`src.data.splits`).
+    `name_prefix` thêm vào tên model để checkpoint không trùng tên checkpoint DurianLDD.
+    """
     train_cfg, pipeline_cfg = load_arm_config(config_path)
+    if pipeline_override:
+        unknown = sorted(set(pipeline_override) - PIPELINE_OVERRIDE_KEYS)
+        if unknown:
+            raise ValueError(f"pipeline_override chỉ được đổi {sorted(PIPELINE_OVERRIDE_KEYS)}, có thêm {unknown}.")
+        pipeline_cfg = {**pipeline_cfg, **pipeline_override}
+        if int(pipeline_cfg["num_classes"]) != len(pipeline_cfg["classes"]):
+            raise ValueError("num_classes phải bằng số lớp trong classes.")
+    if name_prefix:
+        train_cfg = {**train_cfg, "model_name": f"{name_prefix}{train_cfg['model_name']}"}
     pipeline_cfg = {**pipeline_cfg, "seed": int(seed)}
     group = resolve_leave_group(train_cfg)
     device, loaders, augmentation = prepare_loaders(train_cfg, pipeline_cfg, group, require_gpu)

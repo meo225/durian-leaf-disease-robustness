@@ -1,0 +1,79 @@
+# Đánh giá ngoài miền trên bộ lá sầu riêng Việt Nam của Mendeley (task 6.2). Đặc tả và kỳ vọng đăng ký trước: docs/task-6.2-external-durian.md.
+# Khóa trước khi chạy notebook 17, không chỉnh theo kết quả. Muốn đổi thì ghi là bản sửa trong docs và nêu lý do.
+#
+# Bộ ngoài chỉ để đo. Không fine-tune, không hiệu chỉnh bộ chọn, không chọn checkpoint, ngưỡng hay hệ nào bằng bộ này.
+# Chỉ giữ lớp map được sang 5 lớp DurianLDD. `load_settings` từ chối cấu hình lệch các quy tắc này.
+
+task: "6.2"
+
+external:
+  name: A Durian Leaf Image Dataset of Common Diseases in Vietnam for Agricultural Diagnosis
+  url: https://data.mendeley.com/datasets/pxzvksbwnj
+  doi: 10.17632/pxzvksbwnj.4
+  # Ánh xạ thư mục lớp của bộ ngoài sang lớp DurianLDD. null là lớp không có lớp tương ứng, bị loại khỏi đánh giá.
+  # Tên thư mục so khớp sau khi bỏ chữ hoa, ký tự không phải chữ số và tiền tố "leaf", nên Leaf_Algal, leaf algal và Algal là một.
+  class_map:
+    Leaf_Algal: ALGAL_LEAF_SPOT
+    Leaf_Blight: LEAF_BLIGHT
+    Leaf_Healthy: HEALTHY_LEAF
+    Leaf_Phomopsis: PHOMOPSIS_LEAF_SPOT
+    Leaf_Colletotrichum: null
+    Leaf_Rhizoctonia: null
+  # Số ảnh mỗi lớp theo bản phát hành v4. Lệch thì notebook dừng: hoặc là bản khác, hoặc là nhầm bộ (AI-Driven có cùng tên lớp, 6.119 ảnh).
+  expected_counts:
+    Leaf_Algal: 462
+    Leaf_Blight: 440
+    Leaf_Healthy: 484
+    Leaf_Phomopsis: 411
+    Leaf_Colletotrichum: 400
+    Leaf_Rhizoctonia: 398
+  # Phân tích độ nhạy theo ánh xạ: Leaf_Blight của bộ ngoài gồm triệu chứng cháy lá do nhiều nguyên nhân, không chắc cùng định nghĩa với LEAF_BLIGHT.
+  sensitivity_drop: [Leaf_Blight]
+
+# Bộ không dùng làm tập đánh giá: AI-Driven gộp chính DurianLDD (rò rỉ), Ten durian diseases khác hệ lớp. Chỉ ghi để notebook in ra và từ chối nếu số ảnh khớp.
+excluded_sources:
+  - {name: AI-Driven Durian Leaf Disease Classification 2026, images: 6119}
+  - {name: Ten durian diseases (Vinh Long), images: 5452}
+
+# Tiền xử lý ảnh ngoài: xoay theo EXIF, cắt giữa thành hình vuông, resize về image_size của pipeline (ConditionalResize), như ảnh DurianLDD.
+# Ảnh Mendeley đã vuông 400×400 nên cắt giữa không đổi gì; bước này dành cho ảnh chụp thực.
+preprocess:
+  exif_transpose: true
+  center_crop_square: true
+
+# Kiểm tra trùng giữa bộ ngoài và DurianLDD: dHash 64 bit (cùng hàm với kiểm tra dữ liệu), so cả bản lật ngang.
+# Ảnh cách một ảnh DurianLDD bất kỳ (kể cả test) không quá ngưỡng này bị loại khỏi thước đo chính và báo riêng.
+leakage:
+  inventory: reports/data_quality/tables/image_inventory.csv
+  max_hamming: 5
+
+# Mô hình, cùng bộ checkpoint với 5.11. Reference và bộ chọn đã khóa ở 4.4 và 5.3, các nhánh huấn luyện lại ở 5.9 và 5.10.
+reference:
+  train_config: configs/train_swin_tiny.yaml
+  checkpoint: swin_tiny_seed42.pt
+selector:
+  config: configs/selector.yaml
+  calibrated: reports/selector/selector_calibrated.json
+side_check:
+  arm: baseline
+  seed: 42
+retrained:
+  three_seed: [baseline, degradation, trivialaugment]
+  seeds: [42, 43, 44]
+  single_seed: [trivialaugment_geometric, degradation_leave_group]
+
+# Mốc trong miền để đo khoảng cách miền: validation DurianLDD, ảnh sạch, chỉ các lớp có mặt ở bộ ngoài. Không mở tập test.
+in_domain_split: val
+
+statistics:
+  bootstrap_resamples: 1000
+  bootstrap_seed: 42
+  # Quy tắc 5.9 cho nhánh nhiều seed.
+  k: 2.5
+
+# Ảnh chụp thực (20 đến 50 ảnh), tùy chọn. Chỉ đối chiếu định tính: in bảng từng ảnh và lưới ảnh, không tính chỉ số, không gộp vào bộ Mendeley.
+# Notebook tìm thư mục này trong /kaggle/input. Có thư mục con trùng tên lớp DurianLDD thì dùng làm nhãn, không có thì để trống nhãn.
+field_photos:
+  folder: durian-field-photos
+  min_images: 20
+  max_images: 50

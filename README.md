@@ -155,10 +155,26 @@ kaggle kernels push --no-run -p <thư-mục-tạm>
 | `notebooks/06_restoration_benchmark.ipynb` | `06_restoration_benchmark` | `TEN_KAGGLE/06-restoration-benchmark` |
 | `notebooks/07_augmentation_control.ipynb` | `07_augmentation_control` | `TEN_KAGGLE/07-augmentation-control` |
 | `notebooks/15_retrain_controls.ipynb` | `15_retrain_controls` | `TEN_KAGGLE/15-retrain-controls` |
+| `notebooks/16_robustness_v2.ipynb` | `16_robustness_v2` | `TEN_KAGGLE/16-robustness-v2` |
+| `notebooks/17_external_durian.ipynb` | `17_external_durian` | `TEN_KAGGLE/17-external-durian` |
+| `notebooks/18_final_test_eval.ipynb` | `18_final_test_eval` | `TEN_KAGGLE/18-final-test-eval` |
+| `notebooks/19_replication_data.ipynb` | `19_replication_data` | `TEN_KAGGLE/19-replication-data` |
+| `notebooks/20_replication_run.ipynb` | `20_replication_run` | `TEN_KAGGLE/20-replication-run` |
+| `notebooks/21_gradcam_error_analysis.ipynb` | `21_gradcam_error_analysis` | `TEN_KAGGLE/21-gradcam-error-analysis` |
 
 Ba notebook kiểm tra dữ liệu và `03_train_hog_svm` dùng Accelerator None. `03_train_resnet50`, `03_train_mobilenetv3_small`, `03_train_convnext_tiny`, `03_select_reference_model`, `04_corruption_benchmark`, `06_restoration_benchmark`, `07_augmentation_control`, `11_unseen_corruption_calibration`, `12_generic_augmentation_control`, `13_unseen_v2_calibration` và `14_msd_family_distance` bật GPU trong metadata hoặc trong Session options. Nếu tab Input chưa có dataset, thêm `cthng123/durian-leaf-disease-dataset`. Dataset gắn một lần cho mỗi notebook.
 
 `15_retrain_controls` (tasks 5.9 và 5.10) cũng bật GPU. Mỗi lần train khoảng 40 đến 45 phút, nên chia thành nhiều phiên bằng biến `STAGE` và `SEEDS` ở mục 2 của notebook, và thêm output của phiên trước làm input để bỏ qua phần đã xong.
+
+`16_robustness_v2` (task 5.11) bật GPU và cần thêm một dataset chứa checkpoint của reference 4.4 và 11 lần train của 5.9, 5.10 (danh sách ở mục 1 của notebook). Chỉ đọc validation và họ vai trò train, val của bộ v2, không mở test.
+
+`17_external_durian` (task 6.2) bật GPU, dùng cùng dataset checkpoint với notebook 16, và cần thêm bộ lá sầu riêng Việt Nam của Mendeley (https://data.mendeley.com/datasets/pxzvksbwnj, bản v4) đưa lên Kaggle thành dataset private. Chỉ đo, không fine-tune hay chọn gì bằng bộ này. Mốc trong miền là validation DurianLDD, không mở test.
+
+`18_final_test_eval` (task 6.1) bật GPU, dùng cùng dataset checkpoint với notebook 16, và **mở tập test**. Trước khi chạy, thêm dòng `| 6.1 ...` vào nhật ký mở test ở `manifests/SPLIT_PROTOCOL.md` rồi commit. Thiếu dòng này thì notebook dừng. Không đủ 12 giờ thì chia phiên bằng `RUN_STAGES` (`seen`, `unseen_v2`, `report`). Phiên sau thêm output của phiên trước làm input.
+
+`19_replication_data` và `20_replication_run` (task 6.2b) train lại trên bộ Mendeley của 6.2, với nhãn gốc 6 lớp. Notebook 19 chạy CPU: kiểm tra dữ liệu, dò trùng với DurianLDD, chia split vào `manifests/replication/`. Commit kết quả trước khi chạy notebook 20. Notebook 20 chạy GPU, gồm phiên `train` (4 nhánh, khoảng 3 giờ với 1 seed) và phiên `evaluate` (mở test của bộ thứ hai). Split của bộ thứ hai được đọc qua biến `SPLIT_MANIFEST_DIR`, nên tập test DurianLDD không bị mở.
+
+`21_gradcam_error_analysis` (task 6.3, tùy chọn) bật GPU, chạy sau khi đã commit `reports/final_eval/` của 6.1, và cần thêm dòng `| 6.3 ...` trong nhật ký mở test.
 
 ### Phiên chạy
 
@@ -194,6 +210,11 @@ Model đưa lên Hugging Face khi đã chọn bản phát hành. Ảnh suy giả
 | Khử nhiễu và làm nét | `configs/restoration.yaml` |
 | Đối chứng huấn luyện lại bằng augmentation suy giảm | `configs/train_convnext_tiny_aug.yaml` |
 | Đối chứng huấn luyện lại cùng giao thức, nhiều seed (5.9, 5.10) | `configs/controls/` (giao thức chung `protocol.yaml`, mỗi nhánh một file) |
+| Đo bốn hệ trên bộ họ v2 (5.11, khóa trước khi chạy) | `configs/robustness_v2.yaml` |
+| Đánh giá ngoài miền trên bộ Mendeley (6.2, khóa trước khi chạy) | `configs/external_durian.yaml` |
+| Đánh giá cuối trên test (6.1, khóa trước khi mở test) | `configs/final_eval.yaml` |
+| Kiểm chứng lại trên bộ dữ liệu độc lập (6.2b) | `configs/replication.yaml`, `manifests/replication/` |
+| Phân tích lỗi và Grad-CAM (6.3) | `configs/gradcam.yaml` |
 | Kiểm tra dữ liệu | `configs/data_audit.yaml` |
 
 Pipeline chuẩn: train dùng lật ngang, lật dọc, xoay ±15°, rồi chuẩn hóa ImageNet. Val và test resize về 224 khi cần, rồi chuẩn hóa. Gamma, CLAHE, Retinex, khử nhiễu và làm nét không nằm trong pipeline này.

@@ -1,0 +1,53 @@
+# Đánh giá cuối trên tập test (task 6.1). Đặc tả và kỳ vọng đăng ký trước: docs/task-6.1-final-evaluation.md.
+# Khóa trước khi chạy notebook 18, không chỉnh theo kết quả test. Muốn đổi thì ghi là bản sửa trong docs và nêu lý do.
+#
+# Mở test cần FINAL_EVAL=1, FINAL_FAMILY_EVAL=1 và một dòng "| 6.1 ..." trong bảng nhật ký của manifests/SPLIT_PROTOCOL.md.
+# `load_settings` kiểm cả ba, cùng việc hai config suy giảm đã khóa.
+
+task: "6.1"
+split: test
+
+# 14 họ × 3 mức của benchmark 4.1, mức khóa ở 4.1.
+seen:
+  config: configs/corruption.yaml
+
+# Bộ họ chưa thấy v2 (5.8, khóa sha256). Họ vai trò test là thước đo chính về họ lạ: chưa từng đo ở bước nào trước 6.1.
+# Họ vai trò train, val đo lại trên ảnh test để so với 5.11 (validation), báo riêng, không gộp với họ vai trò test.
+unseen_v2:
+  config: configs/unseen_families_v2.yaml
+  roles: [train, val, test]
+  primary_roles: [test]
+
+# Cùng bộ model với 5.11 và 6.2. Reference và bộ chọn khóa ở 4.4 và 5.3, các nhánh huấn luyện lại ở 5.9 và 5.10.
+reference:
+  train_config: configs/train_swin_tiny.yaml
+  checkpoint: swin_tiny_seed42.pt
+selector:
+  config: configs/selector.yaml
+  calibrated: reports/selector/selector_calibrated.json
+retrained:
+  three_seed: [baseline, degradation, trivialaugment]
+  seeds: [42, 43, 44]
+  single_seed: [trivialaugment_geometric, degradation_leave_group]
+
+# Điều kiện kết hợp: bộ chọn đã khóa (không hiệu chỉnh lại) đặt trước các nhánh này, mọi seed. Chỉ để tham khảo,
+# vì bộ chọn được hiệu chỉnh trên reference v1, không phải trên các model huấn luyện lại.
+retrained_with_selector: [degradation]
+
+statistics:
+  bootstrap_resamples: 1000
+  bootstrap_seed: 42
+  # Quy tắc 5.9 cho nhánh nhiều seed.
+  k: 2.5
+  min_reference_drop: 0.05
+  small_class: ALLOCARIDARA_ATTACK
+  # ECE chia 15 khoảng độ tin cậy bằng nhau.
+  ece_bins: 15
+  # Nhánh từ chối: báo độ chính xác phần giữ lại ở các mức coverage này.
+  coverages: [1.0, 0.95, 0.9, 0.8, 0.7]
+
+# Độ trễ đo trên một ảnh 224×224, batch 1. Model trên GPU (T4), xử lý ảnh và đặc trưng của bộ chọn trên CPU, như khi triển khai.
+latency:
+  images: 32
+  repeats: 50
+  warmup: 5
