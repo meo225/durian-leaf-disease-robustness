@@ -1,0 +1,49 @@
+{
+  "task": "6.2b",
+  "dataset": "10.17632/pxzvksbwnj.4",
+  "seed": 42,
+  "method": "2-stage StratifiedGroupKFold (n_splits=5 for test, n_splits=8 on remainder for val; groups = dHash near-duplicate groups, Hamming ≤ 5)",
+  "classes": [
+    "Leaf_Algal",
+    "Leaf_Blight",
+    "Leaf_Colletotrichum",
+    "Leaf_Healthy",
+    "Leaf_Phomopsis",
+    "Leaf_Rhizoctonia"
+  ],
+  "removed_cross_duplicates": 121,
+  "commit": "6ba6013",
+  "total_images": 2474,
+  "split_counts": {
+    "test": 492,
+    "train": 1733,
+    "val": 249
+  },
+  "split_class_distribution": {
+    "test": {
+      "Leaf_Algal": 92,
+      "Leaf_Blight": 62,
+      "Leaf_Colletotrichum": 79,
+      "Leaf_Healthy": 94,
+      "Leaf_Phomopsis": 83,
+      "Leaf_Rhizoctonia": 82
+    },
+    "train": {
+      "Leaf_Algal": 324,
+      "Leaf_Blight": 223,
+      "Leaf_Colletotrichum": 280,
+      "Leaf_Healthy": 341,
+      "Leaf_Phomopsis": 290,
+      "Leaf_Rhizoctonia": 275
+    },
+    "val": {
+      "Leaf_Algal": 46,
+      "Leaf_Blight": 34,
+      "Leaf_Colletotrichum": 41,
+      "Leaf_Healthy": 49,
+      "Leaf_Phomopsis": 38,
+      "Leaf_Rhizoctonia": 41
+    }
+  },
+  "manifest_sha256": "097a2193468713a0af8505a79b90ceef9c51ac44264e725ba5fd33f5577030c5"
+}

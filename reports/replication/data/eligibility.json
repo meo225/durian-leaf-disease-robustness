@@ -1,0 +1,14 @@
+{
+  "eligible": true,
+  "reasons": [],
+  "cross_duplicate_share": 0.046628131021194605,
+  "min_class_count": 319,
+  "class_counts": {
+    "Leaf_Algal": 462,
+    "Leaf_Blight": 319,
+    "Leaf_Colletotrichum": 400,
+    "Leaf_Healthy": 484,
+    "Leaf_Phomopsis": 411,
+    "Leaf_Rhizoctonia": 398
+  }
+}
