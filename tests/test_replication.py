@@ -72,6 +72,20 @@ def test_list_and_find_dataset_match_folders_by_normalized_name(tmp_path):
         P.find_dataset_root(tmp_path, _settings(dataset={"expected_counts": {name: 21 for name in CLASSES}}))
 
 
+def test_find_dataset_merges_train_val_test_splits(tmp_path):
+    base = tmp_path / "v4" / "Durian_Leaf_Diseases"
+    for split, count in (("train", 3), ("val", 1), ("test", 1)):
+        for name in CLASSES:
+            (base / split / name).mkdir(parents=True)
+            for index in range(count):
+                Image.new("RGB", (16, 16), (index * 40, 90, 30)).save(base / split / name / f"{index}.png")
+    settings = _settings(dataset={"expected_counts": {name: 5 for name in CLASSES}})
+    assert P.find_dataset_root(tmp_path, settings) == base
+    frame = P.list_dataset(base, settings)
+    assert len(frame) == 15 and P.count_table(frame, settings)["ok"].all()
+    assert {path.split("/")[0] for path in frame["image_path"]} == {"train", "val", "test"}
+
+
 def test_hashes_group_near_duplicates_including_flips(tmp_path):
     root = _dataset(tmp_path, per_class=4, size=32)
     first = root / "leaf_a" / "000.png"

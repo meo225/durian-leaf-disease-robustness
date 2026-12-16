@@ -94,7 +94,7 @@ def present_indices(settings: Mapping[str, Any], classes: Sequence[str], drop: S
 # --- Tìm và đọc bộ ngoài --------------------------------------------------------------------------------------------------------------------
 
 
-def _class_folders(root: Path, by_key: Mapping[str, str]) -> list[Path]:
+def class_folders(root: Path, by_key: Mapping[str, str]) -> list[Path]:
     """Thư mục lớp của bộ ngoài dưới `root`. Hai bố cục: thư mục lớp nằm ngay dưới `root`, hoặc `root` chia split (bản v4 có train, val,
     test) và mỗi split chứa thư mục lớp. Bố cục chia split thì gộp mọi split, vì bộ ngoài chỉ để đo, số ảnh khóa là tổng các split."""
     def subdirs(path: Path) -> list[Path]:
@@ -117,7 +117,7 @@ def list_images(root: str | Path, settings: Mapping[str, Any], classes: Sequence
     root = Path(root)
     by_key = {normalize_class(source): source for source in settings["external"]["class_map"]}
     rows = []
-    for folder in _class_folders(root, by_key):
+    for folder in class_folders(root, by_key):
         source = by_key[normalize_class(folder.name)]
         target = settings["external"]["class_map"][source]
         for path in sorted(p for p in folder.rglob("*") if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS):
@@ -156,7 +156,7 @@ def find_dataset_root(search_root: str | Path, settings: Mapping[str, Any], clas
     by_key = {normalize_class(source): source for source in settings["external"]["class_map"]}
     candidates = []
     for directory in [search_root, *sorted(path for path in search_root.rglob("*") if path.is_dir())]:
-        if {normalize_class(folder.name) for folder in _class_folders(directory, by_key)} >= set(by_key):
+        if {normalize_class(folder.name) for folder in class_folders(directory, by_key)} >= set(by_key):
             candidates.append(directory)
     if not candidates:
         raise FileNotFoundError(f"Không thấy thư mục nào chứa đủ các lớp {sorted(settings['external']['class_map'])} trong {search_root}.")
