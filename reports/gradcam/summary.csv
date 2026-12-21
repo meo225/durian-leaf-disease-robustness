@@ -1,0 +1,11 @@
+,,iou_ref_corrupted,iou_ref_corrupted,iou_ref_processed,iou_ref_processed,iou_retrained_corrupted,iou_retrained_corrupted,iou_ref_corrupted_pp,iou_ref_corrupted_pp,center_ref_clean,center_ref_clean,center_ref_corrupted,center_ref_corrupted,center_ref_processed,center_ref_processed,center_retrained_corrupted,center_retrained_corrupted
+,,mean,count,mean,count,mean,count,mean,count,mean,count,mean,count,mean,count,mean,count
+scope,kind,,,,,,,,,,,,,,,,
+seen,retrained_fixes,0.459,6,0.485,6,0.623,6,0.39,6,0.787,6,0.792,6,0.791,6,0.838,6
+seen,selector_breaks,0.44,6,0.412,6,0.483,6,0.4,6,0.834,6,0.814,6,0.733,6,0.828,6
+seen,selector_fixes,0.444,6,0.608,6,0.523,6,0.19,6,0.836,6,0.732,6,0.814,6,0.83,6
+seen,small_class_miss,0.364,6,0.394,6,0.533,6,0.238,6,0.697,6,0.635,6,0.639,6,0.781,6
+unseen_v2,retrained_fixes,0.294,6,0.382,6,0.462,6,0.221,6,0.729,6,0.537,6,0.637,6,0.812,6
+unseen_v2,selector_breaks,0.489,6,0.437,6,0.429,6,0.13,6,0.81,6,0.871,6,0.836,6,0.856,6
+unseen_v2,selector_fixes,0.359,6,0.532,6,0.536,6,0.147,6,0.832,6,0.789,6,0.808,6,0.826,6
+unseen_v2,small_class_miss,0.396,6,0.524,6,0.574,6,0.235,6,0.762,6,0.822,6,0.817,6,0.851,6
