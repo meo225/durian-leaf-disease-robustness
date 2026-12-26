@@ -67,10 +67,10 @@ Macro F1 validation 0.4003, thấp hơn ConvNeXt-Tiny 0.9775 khoảng 0.58. Mứ
 | HOG + SVM | 0.4003 | 0.4069 | 0.374 đến 0.436 | 0.4245 |
 | ConvNeXt-Tiny | 0.9775 | 0.9645 | 0.952 đến 0.976 | 0.9640 |
 | Swin-Tiny | 0.9664 | 0.9622 | 0.950 đến 0.973 | 0.9628 |
-| ResNet-50 | 0.9720 | chưa đo | | |
-| MobileNetV3-Small | 0.9292 | chưa đo | | |
+| ResNet-50 | 0.9720 | 0.9641 | 0.952 đến 0.976 | 0.9651 |
+| MobileNetV3-Small | 0.9292 | 0.9374 | 0.921 đến 0.953 | 0.9381 |
 
-ConvNeXt-Tiny và Swin-Tiny lấy từ dự đoán đã lưu ở hai lần chạy task 4.2. Hai mô hình này không phân biệt được trên ảnh sạch. ResNet-50 và MobileNetV3-Small cần checkpoint gốc trên Kaggle: chạy `notebooks/22_baseline_test.ipynb`.
+ConvNeXt-Tiny và Swin-Tiny lấy từ dự đoán đã lưu ở hai lần chạy task 4.2. ResNet-50 và MobileNetV3-Small được đo ngày 2026-12-26 bằng checkpoint gốc tải từ Kaggle, sau khi kiểm đúng epoch và điểm validation đã ghi. Trên ảnh test sạch, F1 của ConvNeXt-Tiny, ResNet-50 và Swin-Tiny chênh nhau không quá 0,003 và các khoảng 95% chồng lên nhau, nên không xếp hạng được ba mô hình này. `notebooks/22_baseline_test.ipynb` làm lại phép đo trên Kaggle khi cần.
 
 ## Độ bền dưới suy giảm (seed 42)
 
