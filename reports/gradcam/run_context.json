@@ -1,0 +1,42 @@
+{
+  "task": "6.3",
+  "commit": "f92f7cb",
+  "branch": "main",
+  "cases": 48,
+  "final_eval_commit": {
+    "seen": "508da1c",
+    "unseen_v2": "508da1c"
+  },
+  "settings": {
+    "task": "6.3",
+    "final_eval_dir": "reports/final_eval",
+    "scopes": [
+      "seen",
+      "unseen_v2"
+    ],
+    "cases": {
+      "per_kind": 6,
+      "severity": 3,
+      "seed": 42,
+      "small_class": "ALLOCARIDARA_ATTACK"
+    },
+    "reference": {
+      "train_config": "configs/train_swin_tiny.yaml",
+      "checkpoint": "swin_tiny_seed42.pt"
+    },
+    "retrained": {
+      "arm": "degradation",
+      "seed": 42
+    },
+    "cam": {
+      "methods": [
+        "gradcam",
+        "gradcam++"
+      ],
+      "top_fraction": 0.2,
+      "center_margin": 0.15,
+      "target": "label"
+    }
+  },
+  "test_opened": true
+}
