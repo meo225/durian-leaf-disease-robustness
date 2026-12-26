@@ -42,4 +42,4 @@ Khi chuyển nguyên bộ chọn sang baseline 5.9 seed 42, mức tăng trung b�
 
 Năm họ gồm hai họ gần (đều là mờ), hai họ xa và một họ chưa phân nhóm rõ. Cùng 444 ảnh validation đã được dùng để hiệu chỉnh mức suy giảm, tính MSD và chọn checkpoint. Kết quả này phục vụ giai đoạn phát triển. Tập ảnh test và bốn họ giữ riêng thuộc P6.1.
 
-Phân tích dựa trên các bảng đã lưu trong [notebook 16](../../notebooks/16_robustness_v2.ipynb) và [đặc tả trước thí nghiệm](../../docs/task-5.11-robustness-v2.md). Notebook ghi đã xuất `robustness_v2_outputs.zip`. Các bảng CSV và dự đoán từng ảnh trong gói này hiện chưa có trong thư mục báo cáo.
+Phân tích dựa trên các bảng đã lưu trong [notebook 16](../../notebooks/16_robustness_v2.ipynb) và [đặc tả trước thí nghiệm](../../docs/task-5.11-robustness-v2.md). Các bảng CSV, dự đoán từng ảnh (`predictions_val.npz`) và ngữ cảnh chạy (`run_context.json`, commit `f93d456`) lấy từ `robustness_v2_outputs.zip` của lần chạy đó và nằm trong thư mục này. Bản notebook có output chưa được lưu vào repo.

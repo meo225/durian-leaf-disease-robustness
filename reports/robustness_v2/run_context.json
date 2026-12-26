@@ -1,0 +1,29 @@
+{
+  "task": "5.11",
+  "split": "val",
+  "roles": [
+    "train",
+    "val"
+  ],
+  "families": [
+    "cbar_checkerboard_cutout",
+    "cbar_cocentric_sine_waves",
+    "inc_defocus_blur",
+    "inc_frost",
+    "inc_zoom_blur"
+  ],
+  "conditions": 15,
+  "images": 444,
+  "commit": "f93d456",
+  "branch": "tn6-tn7-rerun",
+  "selector_sha256": "d72fb6a63d1ccde8b4edc2ec146722d648acaba916f5175b959cbf1f1ffa9898",
+  "unseen_config_sha256": "fe72d34a4c599f624bcbb460b0b35f059d38dcae1200c02eb83ea55027945eb8",
+  "statistics": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 42,
+    "k": 2.5,
+    "min_reference_drop": 0.05,
+    "small_class": "ALLOCARIDARA_ATTACK"
+  },
+  "test_opened": false
+}
