@@ -1,0 +1,10 @@
+so sánh,bộ dữ liệu,tập,seed,delta,low,high,số lần SD,kết luận,nguồn
+"Bộ chọn − không xử lý, 42 điều kiện",DurianLDD,test,1,0.0168198552171616,0.0140430486487173,0.0195858252149361,,tốt hơn,final_eval/seen__systems_vs_none.csv
+"Bộ chọn − không xử lý, 42 điều kiện",Mendeley,test,1,0.0196373561731657,0.0148465000598977,0.0248303574563415,,tốt hơn,replication/systems_vs_none.csv
+"Suy giảm + bộ chọn − suy giảm, 42 điều kiện",DurianLDD,test,3,-0.0018701919813257,-0.0028667249680751,-0.00090038094689,,kém hơn,final_eval/seen__retrained_selector_vs_retrained.csv
+"TrivialAugment − baseline, 42 điều kiện",DurianLDD,test,3,0.0445436385345048,,,7.635979478493199,vượt,final_eval/seen__retrained_comparison.csv
+"Suy giảm − baseline, 42 điều kiện",DurianLDD,test,3,0.0697157861460874,,,10.06233958374333,vượt,final_eval/seen__retrained_comparison.csv
+"Suy giảm − TrivialAugment, 42 điều kiện",DurianLDD,test,3,0.0251721476115825,,,6.2653485740051655,vượt,final_eval/seen__retrained_comparison.csv
+"TrivialAugment − baseline, 4 họ chưa thấy",DurianLDD,test,3,0.029871303896076618,,,3.4004829256439186,vượt,final_eval/unseen_v2__role_summary.csv
+"Suy giảm − baseline, 4 họ chưa thấy",DurianLDD,test,3,0.024095549596330867,,,2.3291257679049435,chưa kết luận,final_eval/unseen_v2__role_summary.csv
+"Suy giảm − TrivialAugment, 4 họ chưa thấy",DurianLDD,test,3,-0.00577575429974575,,,0.6698790548217409,chưa kết luận,final_eval/unseen_v2__role_summary.csv

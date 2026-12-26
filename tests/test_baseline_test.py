@@ -2,6 +2,7 @@
 
 import numpy as np
 import pytest
+import torch
 from sklearn.metrics import f1_score
 
 from src.evaluation import baseline_test as bt
@@ -34,7 +35,7 @@ def test_open_needs_flag_and_log_row(tmp_path, monkeypatch):
 
 def test_val_mismatch_stops_before_test(tmp_path, monkeypatch):
     settings = {**bt.load_settings(), "checkpoint_dir": str(tmp_path), "output_dir": str(tmp_path / "out")}
-    (tmp_path / "resnet50_seed42.pt").write_bytes(b"x")
+    torch.save({"best_epoch": 23, "val_macro_f1": 0.9720385605591563}, tmp_path / "resnet50_seed42.pt")
     opened = []
 
     def predictor(split):
@@ -45,6 +46,15 @@ def test_val_mismatch_stops_before_test(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="không tái hiện"):
         bt.measure("resnet50", settings["models"]["resnet50"], settings, {"classes": list("abcde")})
     assert opened == ["val"]
+
+
+def test_checkpoint_of_another_run_is_rejected(tmp_path, monkeypatch):
+    """Lần train khác có điểm gần bằng vẫn bị chặn (đã xảy ra với ResNet-50 cấu hình cũ)."""
+    settings = {**bt.load_settings(), "checkpoint_dir": str(tmp_path), "output_dir": str(tmp_path / "out")}
+    torch.save({"best_epoch": 19, "val_macro_f1": 0.96794}, tmp_path / "resnet50_seed42.pt")
+    monkeypatch.setattr(bt, "_timm_predictor", lambda *args: pytest.fail("không được chạy model"))
+    with pytest.raises(ValueError, match="lần train khác"):
+        bt.measure("resnet50", settings["models"]["resnet50"], settings, {"classes": list("abcde")})
 
 
 def test_report_rejects_mismatched_label_order(tmp_path):

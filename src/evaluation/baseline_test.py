@@ -4,7 +4,8 @@ Bảng so sánh mô hình ở Phase 3 chỉ có số validation. Module này đo
 Kết quả không dùng để chọn lại reference model.
 
 Mỗi model đi qua hai bước:
-1. Chạy trên validation, phải tái hiện macro F1 đã ghi lúc train. Lệch quá `val_tolerance` thì dừng, chưa đọc ảnh test.
+1. Checkpoint phải đúng là lần train đã ghi trong repo (cùng epoch được chọn và macro F1 validation), rồi chạy trên validation phải tái hiện điểm đó.
+   Sai một trong hai thì dừng, chưa đọc ảnh test.
 2. Chạy trên test, ghi xác suất từng ảnh vào `predictions_<model>.npz`.
 Model `stored` dùng lại xác suất đã lưu ở lần mở test trước. Thiếu checkpoint thì bỏ qua model đó và nêu tên.
 
@@ -77,6 +78,22 @@ def _dataset(split: str, pipeline_cfg: Mapping[str, Any], transform: Any) -> Any
     return DurianDataset(get_split(split), _resolve(pipeline_cfg["image_root"]), transform, pipeline_cfg["classes"])
 
 
+def check_identity(name: str, checkpoint: Path, record: Mapping[str, Any]) -> None:
+    """Checkpoint .pt phải là đúng lần train của bản ghi: cùng `best_epoch` và `val_macro_f1`.
+
+    Chỉ so điểm validation chạy lại là chưa đủ: một lần train với cấu hình khác có thể cho điểm gần bằng.
+    """
+    import torch
+
+    saved = torch.load(checkpoint, map_location="cpu")
+    same_epoch = saved.get("best_epoch") == record["best_epoch"]
+    if not same_epoch or abs(float(saved["val_macro_f1"]) - float(record["val_macro_f1"])) > 1e-6:
+        raise ValueError(
+            f"{name}: checkpoint là lần train khác (epoch {saved.get('best_epoch')}, val {saved['val_macro_f1']:.4f}), "
+            f"bản ghi trong repo là epoch {record['best_epoch']}, val {record['val_macro_f1']:.4f}. Chưa mở test."
+        )
+
+
 def _timm_predictor(spec: Mapping[str, Any], checkpoint: Path, pipeline_cfg: Mapping[str, Any]) -> Any:
     import torch
     from torch.utils.data import DataLoader
@@ -124,6 +141,9 @@ def measure(name: str, spec: Mapping[str, Any], settings: Mapping[str, Any], pip
         print(f"{name}: thiếu {checkpoint.name}, bỏ qua.", flush=True)
         return None
     classes = len(pipeline_cfg["classes"])
+    record = json.loads(_resolve(spec["val_record"]).read_text(encoding="utf-8"))
+    if spec["kind"] == "timm":
+        check_identity(name, checkpoint, record)
     predictor = _hog_predictor(checkpoint, pipeline_cfg) if spec["kind"] == "hog_svm" else _timm_predictor(spec, checkpoint, pipeline_cfg)
 
     def run(split: str) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -132,7 +152,7 @@ def measure(name: str, spec: Mapping[str, Any], settings: Mapping[str, Any], pip
         return labels, scores, output[2] if len(output) == 3 else scores.argmax(axis=1).astype(np.int64)
 
     labels, _, predictions = run("val")
-    expected = json.loads(_resolve(spec["val_record"]).read_text(encoding="utf-8"))["val_macro_f1"]
+    expected = record["val_macro_f1"]
     actual = macro_f1(labels, predictions, classes)
     print(f"{name}: validation macro F1 {actual:.4f}, đã ghi {expected:.4f}", flush=True)
     if abs(actual - expected) > float(settings["val_tolerance"]):
