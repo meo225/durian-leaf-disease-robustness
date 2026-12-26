@@ -7,6 +7,7 @@ Chỉ đọc CSV và npz đã commit trong `reports/`, không chạy model, khô
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -23,6 +24,8 @@ REPORTS = ROOT / "reports"
 OUTPUT = REPORTS / "summary"
 ALL = "tất cả họ"
 SD_RULE = 2.5
+BOOTSTRAP, BOOTSTRAP_SEED = 2000, 42
+HELD_OUT = ("inc_brightness", "inc_impulse_noise", "inc_motion_blur", "inc_snow")
 
 # Mực chữ và lưới trung tính. Ba màu đầu của bảng màu phân biệt được với người mù màu; mốc không xử lý luôn là xám.
 INK, MUTED, GRID, GRAY = "#191919", "#666666", "#e4e4e4", "#8a8a8a"
@@ -136,6 +139,58 @@ def comparison_table() -> pd.DataFrame:
 # --- Biểu đồ ----------------------------------------------------------------------------------------------------------------------------
 
 
+def _weighted_macro_f1(labels: np.ndarray, predictions: np.ndarray, weights: np.ndarray) -> np.ndarray:
+    """Macro F1 của từng lần lấy lại mẫu (hàng) và từng điều kiện (cột). `weights` là số lần mỗi ảnh được chọn."""
+    classes = np.unique(labels)
+    total = np.zeros((len(weights), len(predictions)))
+    for name in classes:
+        truth, guess = (labels == name).astype(float), (predictions == name).astype(float)
+        total += 2 * (weights @ (guess * truth).T) / (weights @ guess.T + (weights @ truth)[:, None])
+    return total / len(classes)
+
+
+def _test_scores(scope: str, system: str, weights: np.ndarray) -> tuple[list[str], np.ndarray]:
+    """Điểm bootstrap trên test, trung bình các seed của một hệ (`nhóm/hệ`)."""
+    with np.load(REPORTS / "final_eval" / f"final_eval_{scope}.npz") as data:
+        names = json.loads(str(data["meta_json"]))["predictions"]
+        chosen = [index for index, name in enumerate(names) if name.rsplit("/", 1)[0] == system]
+        scores = np.mean([_weighted_macro_f1(data["labels"], data[f"pred_{index}"], weights) for index in chosen], axis=0)
+        return [str(name) for name in data["conditions"]], scores
+
+
+def difficulty_table() -> pd.DataFrame:
+    """Độ khó của họ bổ sung so với 14 họ gốc, khi chưa áp dụng cách cải thiện nào.
+
+    Bộ cũ (5.5) chỉ có điểm validation trong repo nên không có khoảng tin cậy. Bộ v2 (5.8) tính trên 4 họ vai trò test, bootstrap theo cặp ảnh.
+    """
+    rows = []
+    old_seen = read("generic_augmentation/seen_summary_val.csv").set_index("method").loc["reference"]
+    calibration = json.loads((REPORTS / "unseen/validation_calibration.json").read_text(encoding="utf-8"))["conditions"]
+    old = pd.Series({name: item["macro_f1"] for name, item in calibration.items()})
+    for level in ("all", "1", "2", "3"):
+        first = old_seen["objective"] if level == "all" else old_seen[f"level_{level}"]
+        second = old.mean() if level == "all" else old[old.index.str.endswith(f"_s{level}")].mean()
+        rows.append({"bộ": "cũ", "nền": "tham chiếu", "tập": "validation", "mức": level, "14 họ gốc": first, "họ bổ sung": second, "hiệu": second - first,
+                     "low": np.nan, "high": np.nan})
+
+    count = len(np.load(REPORTS / "final_eval/final_eval_seen.npz")["labels"])
+    draws = np.random.default_rng(BOOTSTRAP_SEED).multinomial(count, np.full(count, 1 / count), BOOTSTRAP)
+    weights = np.vstack([np.ones(count), draws]).astype(float)
+    for system, label in (("reference/none", "tham chiếu"), ("retrained/baseline", "baseline huấn luyện lại")):
+        seen_names, seen = _test_scores("seen", system, weights)
+        new_names, new = _test_scores("unseen_v2", system, weights)
+        for level in ("all", "1", "2", "3"):
+            def picked(name: str) -> bool:
+                return name != "clean" and (level == "all" or name.endswith(f"_s{level}"))
+
+            first = seen[:, [picked(name) for name in seen_names]].mean(axis=1)
+            second = new[:, [picked(name) and name.rsplit("_s", 1)[0] in HELD_OUT for name in new_names]].mean(axis=1)
+            low, high = np.percentile((second - first)[1:], [2.5, 97.5])
+            rows.append({"bộ": "v2", "nền": label, "tập": "test", "mức": level, "14 họ gốc": first[0], "họ bổ sung": second[0], "hiệu": second[0] - first[0],
+                         "low": low, "high": high})
+    return pd.DataFrame(rows)
+
+
 def _style() -> None:
     plt.rcParams.update({
         "font.family": "DejaVu Sans", "font.size": 9.5, "text.color": INK, "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": INK,
@@ -215,7 +270,7 @@ def plot_families(path: Path) -> None:
     """Macro F1 theo từng họ: 14 họ đã thấy bên trái, 4 họ chưa thấy vai trò test bên phải."""
     seen = _wide(read("final_eval/seen__condition_scores.csv"))
     unseen = _wide(read("final_eval/unseen_v2__condition_scores.csv"))
-    held_out = [name for name in unseen.index if name in ("inc_brightness", "inc_impulse_noise", "inc_motion_blur", "inc_snow")]
+    held_out = [name for name in unseen.index if name in HELD_OUT]
     figure, axes = plt.subplots(1, 2, figsize=(10.4, 5.2), sharex=True, gridspec_kw={"width_ratios": [1.15, 1]})
     _family_dots(axes[0], seen, SERIES)
     _family_dots(axes[1], unseen.loc[held_out], SERIES)
@@ -244,6 +299,34 @@ def plot_severity(path: Path) -> None:
     axis.grid(axis="x", visible=False)
     axis.set_ylabel("Macro F1 trên test")
     _comma(axis.yaxis)
+    _save(figure, path)
+
+
+def plot_difficulty(table: pd.DataFrame, path: Path) -> None:
+    """F1 theo mức của 14 họ gốc và họ bổ sung, khi chưa cải thiện: bộ cũ so với bộ v2."""
+    panels = (("cũ", "tham chiếu", "Bộ cũ (6 họ)\nMô hình tham chiếu, validation"), ("v2", "tham chiếu", "Bộ v2 (4 họ test)\nMô hình tham chiếu, test"),
+              ("v2", "baseline huấn luyện lại", "Bộ v2 (4 họ test)\nBaseline huấn luyện lại, test"))
+    figure, axes = plt.subplots(1, 3, figsize=(10.2, 3.7), sharey=True)
+    for axis, (version, base, title) in zip(axes, panels):
+        part = table[(table["bộ"] == version) & (table["nền"] == base) & (table["mức"] != "all")]
+        levels = part["mức"].astype(int)
+        for column, color, label in (("14 họ gốc", GRAY, "14 họ gốc"), ("họ bổ sung", BLUE, "Họ bổ sung")):
+            axis.plot(levels, part[column], color=color, linewidth=2, marker="o", markersize=7, markeredgecolor="white", markeredgewidth=1.3, label=label)
+        last = part.iloc[-1]
+        higher = last["họ bổ sung"] > last["14 họ gốc"]
+        for column, up in (("14 họ gốc", not higher), ("họ bổ sung", higher)):
+            axis.annotate(number(last[column]), (3, last[column]), xytext=(0, 9 if up else -9), textcoords="offset points", ha="center",
+                          va="bottom" if up else "top", fontsize=9)
+        axis.set_title(title, fontsize=10)
+        axis.set_xticks([1, 2, 3], ["Mức 1", "Mức 2", "Mức 3"])
+        axis.set_xlim(0.8, 3.3)
+        axis.set_ylim(0.69, 1.0)
+        axis.grid(axis="x", visible=False)
+        _comma(axis.yaxis)
+    axes[0].set_ylabel("Macro F1 khi chưa cải thiện")
+    handles, labels = axes[0].get_legend_handles_labels()
+    figure.legend(handles, labels, loc="upper center", ncols=2, bbox_to_anchor=(0.5, 1.07))
+    figure.tight_layout(w_pad=1.5)
     _save(figure, path)
 
 
@@ -369,7 +452,7 @@ def _with_sd(mean: float, sd: float) -> str:
     return number(mean) + (f" ± {number(sd)}" if np.isfinite(sd) else "")
 
 
-def build_markdown(systems: pd.DataFrame, comparisons: pd.DataFrame) -> str:
+def build_markdown(systems: pd.DataFrame, comparisons: pd.DataFrame, difficulty: pd.DataFrame) -> str:
     baselines = read("baselines/test/baseline_test_metrics.csv")
     latency, size = read("final_eval/latency.csv"), read("final_eval/size.csv").iloc[0]
     parts = [
@@ -412,6 +495,13 @@ def build_markdown(systems: pd.DataFrame, comparisons: pd.DataFrame) -> str:
         f"Mô hình có {size.model_parameters / 1e6:.1f} triệu tham số, checkpoint {size.checkpoint_mb:.1f} MB. ".replace(".", ",", 1).replace("105.1", "105,1")
         + f"Bộ chọn có {int(size.selector_rules)} luật, {int(size.selector_thresholds)} ngưỡng. Đo trên Kaggle (GPU T4 cho mô hình, CPU cho xử lý ảnh), một ảnh mỗi lần.",
         "Nguồn: `reports/final_eval/latency.csv`, `reports/final_eval/size.csv`.",
+        "## 6. Độ khó của họ bổ sung so với 14 họ gốc",
+        "Macro F1 khi chưa áp dụng cách cải thiện nào. Hiệu dương nghĩa là họ bổ sung dễ hơn. Bộ v2 chỉ tính 4 họ vai trò test. "
+        "Khoảng 95% là bootstrap theo ảnh, không gồm dao động giữa các seed. Bộ cũ không có dự đoán từng ảnh trong repo nên không có khoảng.",
+        markdown_table(["Bộ họ bổ sung", "Nền", "Tập", "Mức", "14 họ gốc", "Họ bổ sung", "Hiệu", "Khoảng 95%"],
+                       [[row[0], row[1], row[2], "mọi mức" if row[3] == "all" else row[3], number(row[4]), number(row[5]), ("+" if row[6] > 0 else "") + number(row[6]),
+                         f"[{number(row[7])}; {number(row[8])}]" if np.isfinite(row[7]) else "không có"] for row in difficulty.itertuples(index=False, name=None)]),
+        "Nguồn: `difficulty.csv`, tính từ `reports/unseen/validation_calibration.json`, `reports/generic_augmentation/seen_summary_val.csv` và `reports/final_eval/*.npz`.",
     ]
     return "\n\n".join(parts) + "\n"
 
@@ -419,14 +509,16 @@ def build_markdown(systems: pd.DataFrame, comparisons: pd.DataFrame) -> str:
 def main() -> None:
     _style()
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    systems, comparisons = system_table(), comparison_table()
+    systems, comparisons, difficulty = system_table(), comparison_table(), difficulty_table()
     systems.to_csv(OUTPUT / "systems.csv", index=False, lineterminator="\n", encoding="utf-8")
     comparisons.to_csv(OUTPUT / "comparisons.csv", index=False, lineterminator="\n", encoding="utf-8")
-    (OUTPUT / "tables.md").write_text(build_markdown(systems, comparisons), encoding="utf-8", newline="\n")
+    difficulty.to_csv(OUTPUT / "difficulty.csv", index=False, lineterminator="\n", encoding="utf-8", float_format="%.6f")
+    (OUTPUT / "tables.md").write_text(build_markdown(systems, comparisons, difficulty), encoding="utf-8", newline="\n")
     figures = OUTPUT / "figures"
     plot_systems(systems, figures / "systems_test.png")
     plot_families(figures / "families_test.png")
     plot_severity(figures / "severity_test.png")
+    plot_difficulty(difficulty, figures / "difficulty_unseen.png")
     plot_confusion(figures / "confusion_test.png")
     plot_replication(replication_frame(), figures / "replication.png")
     plot_external(figures / "external_domain.png")

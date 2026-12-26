@@ -6,7 +6,7 @@ Thư mục này gom số và hình đã chốt để viết báo cáo. Mọi s�
 |---|---|
 | [tables.md](tables.md) | Các bảng dùng được ngay: so sánh mô hình, các hệ chính, phép so sánh, chi phí |
 | [conclusions.md](conclusions.md) | Bản nháp kết luận, đóng góp và giới hạn (task 6.4), chờ nhóm duyệt |
-| `systems.csv`, `comparisons.csv` | Số đầy đủ chữ số, mỗi phép so sánh ghi file gốc |
+| `systems.csv`, `comparisons.csv`, `difficulty.csv` | Số đầy đủ chữ số, mỗi phép so sánh ghi file gốc |
 | `figures/` | Hình cho chương Kết quả |
 
 ## Tên gọi và số nên dùng
@@ -33,6 +33,7 @@ Có vài con số gần giống nhau nhưng đo khác cách. Báo cáo nên dùn
 | `figures/systems_test.png` | Hệ nào bền nhất trên họ đã thấy và chưa thấy | Vạch ngang là ±1 độ lệch chuẩn giữa 3 seed. Chấm rỗng là oracle. Trục không bắt đầu từ 0 |
 | `figures/families_test.png` | Mỗi hệ giúp ở họ nào | Hai chấm trùng nhau thì chấm vẽ sau che chấm trước, ví dụ bộ chọn che không xử lý ở họ chói và lệch màu |
 | `figures/severity_test.png` | Điểm giảm thế nào theo mức | Trung bình 14 họ đã thấy |
+| `figures/difficulty_unseen.png` | Họ bổ sung có dễ hơn 14 họ gốc không | Bộ cũ đo trên validation, bộ v2 trên test. Trục không bắt đầu từ 0 |
 | `figures/confusion_test.png` | Lớp nào hay nhầm | Phần trăm theo hàng, seed 42 |
 | `figures/replication.png` | Kết luận có lặp lại trên bộ thứ hai không | Khoảng bootstrap theo ảnh, không gồm dao động giữa các seed. Bộ Mendeley chỉ có 1 seed |
 | `figures/external_domain.png` | Điểm giảm bao nhiêu khi đổi bộ ảnh | Trong miền là validation DurianLDD, 4 lớp chung |

@@ -83,3 +83,24 @@ Nguồn: `comparisons.csv` ghi file gốc của từng dòng.
 Mô hình có 27,5 triệu tham số, checkpoint 105,1 MB. Bộ chọn có 2 luật, 4 ngưỡng. Đo trên Kaggle (GPU T4 cho mô hình, CPU cho xử lý ảnh), một ảnh mỗi lần.
 
 Nguồn: `reports/final_eval/latency.csv`, `reports/final_eval/size.csv`.
+
+## 6. Độ khó của họ bổ sung so với 14 họ gốc
+
+Macro F1 khi chưa áp dụng cách cải thiện nào. Hiệu dương nghĩa là họ bổ sung dễ hơn. Bộ v2 chỉ tính 4 họ vai trò test. Khoảng 95% là bootstrap theo ảnh, không gồm dao động giữa các seed. Bộ cũ không có dự đoán từng ảnh trong repo nên không có khoảng.
+
+| Bộ họ bổ sung | Nền | Tập | Mức | 14 họ gốc | Họ bổ sung | Hiệu | Khoảng 95% |
+| --- | --- | --- | --- | ---: | ---: | ---: | --- |
+| cũ | tham chiếu | validation | mọi mức | 0,861 | 0,875 | +0,014 | không có |
+| cũ | tham chiếu | validation | 1 | 0,930 | 0,932 | +0,002 | không có |
+| cũ | tham chiếu | validation | 2 | 0,878 | 0,884 | +0,006 | không có |
+| cũ | tham chiếu | validation | 3 | 0,774 | 0,809 | +0,035 | không có |
+| v2 | tham chiếu | test | mọi mức | 0,869 | 0,850 | −0,019 | [−0,024; −0,012] |
+| v2 | tham chiếu | test | 1 | 0,936 | 0,935 | −0,001 | [−0,007; 0,005] |
+| v2 | tham chiếu | test | 2 | 0,889 | 0,878 | −0,011 | [−0,019; −0,003] |
+| v2 | tham chiếu | test | 3 | 0,782 | 0,739 | −0,044 | [−0,056; −0,032] |
+| v2 | baseline huấn luyện lại | test | mọi mức | 0,898 | 0,897 | −0,001 | [−0,007; 0,004] |
+| v2 | baseline huấn luyện lại | test | 1 | 0,963 | 0,965 | +0,002 | [−0,002; 0,006] |
+| v2 | baseline huấn luyện lại | test | 2 | 0,920 | 0,918 | −0,003 | [−0,010; 0,004] |
+| v2 | baseline huấn luyện lại | test | 3 | 0,811 | 0,808 | −0,003 | [−0,013; 0,006] |
+
+Nguồn: `difficulty.csv`, tính từ `reports/unseen/validation_calibration.json`, `reports/generic_augmentation/seen_summary_val.csv` và `reports/final_eval/*.npz`.

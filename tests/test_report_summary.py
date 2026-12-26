@@ -39,11 +39,27 @@ def test_replication_frame_has_both_datasets():
     assert ((frame["low"] < frame["delta"]) & (frame["delta"] < frame["high"])).all()
 
 
-def test_committed_tables_are_current():
-    text = rs.build_markdown(rs.system_table(), rs.comparison_table())
+@pytest.fixture(scope="module")
+def difficulty():
+    return rs.difficulty_table()
+
+
+def test_committed_tables_are_current(difficulty):
+    text = rs.build_markdown(rs.system_table(), rs.comparison_table(), difficulty)
     assert (rs.OUTPUT / "tables.md").read_text(encoding="utf-8").replace("\r\n", "\n") == text
     committed = pd.read_csv(rs.OUTPUT / "systems.csv")
     assert committed["seen_f1"].tolist() == pytest.approx(rs.system_table()["seen_f1"].tolist())
+
+
+def test_difficulty_table_matches_reports(difficulty):
+    table = difficulty.set_index(["bộ", "nền", "mức"])
+    old = table.loc[("cũ", "tham chiếu", "3")]
+    assert [old["14 họ gốc"], old["họ bổ sung"]] == pytest.approx([0.774, 0.809], abs=6e-4)
+    reference, baseline = table.loc[("v2", "tham chiếu", "all")], table.loc[("v2", "baseline huấn luyện lại", "all")]
+    assert [reference["14 họ gốc"], reference["họ bổ sung"]] == pytest.approx([0.8690, 0.8505], abs=6e-5)
+    assert [baseline["14 họ gốc"], baseline["họ bổ sung"]] == pytest.approx([0.8981, 0.8969], abs=6e-5)
+    assert reference["high"] < 0
+    assert baseline["low"] < 0 < baseline["high"]
 
 
 def test_number_uses_vietnamese_format():
