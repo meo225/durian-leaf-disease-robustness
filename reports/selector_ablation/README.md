@@ -2,7 +2,7 @@
 
 Task này hỏi mức tăng của bộ chọn ở task 5.3 đến từ đâu. Thiết kế và các dự đoán đặt trước nằm ở `docs/task-5.4-selector-ablation.md`.
 
-Mọi số liệu đo trên **tập validation**, 444 ảnh, ảnh sạch và 42 điều kiện suy giảm, với Swin-Tiny đóng băng. Tập test chưa mở. Khoảng tin cậy là 95 phần trăm, bootstrap theo ảnh với 1000 mẫu, ghép cặp giữa các biến thể.
+Mọi số liệu đo trên **tập validation**, 444 ảnh, ảnh sạch và 42 điều kiện suy giảm, với Swin-Tiny đóng băng. Task này không mở tập test. Khoảng tin cậy là 95 phần trăm, bootstrap theo ảnh với 1000 mẫu, ghép cặp giữa các biến thể.
 
 | Nội dung | Vị trí |
 |---|---|

@@ -2,7 +2,7 @@
 
 Fine-tune Swin-Tiny với các kiểu augmentation khác nhau theo **một giao thức chung** (`configs/controls/protocol.yaml`): 30 epoch, không dừng sớm, chọn checkpoint bằng macro F1 trên validation hỗn hợp (ảnh sạch cộng 14 họ ở mức 2), cùng optimizer, seed 42, 43, 44. Thiết kế và bảng cách đọc kết quả khai báo trước nằm ở `docs/task-5.9-retrain-controls.md` và `docs/task-5.10-ta-geometric-and-leave-group.md`.
 
-Mọi số đo trên **validation** (444 ảnh). **Tập test chưa mở.** Đây là kết quả trung gian, đo cuối trên bộ họ mới và test thuộc 5.11 và P6.1.
+Mọi số đo trên **validation** (444 ảnh). **Task này không mở tập test.** Kết quả trên bộ họ mới ở [5.11](../robustness_v2/README.md), trên test ở [P6.1](../final_eval/README.md): thứ tự ba nhánh giữ nguyên.
 
 | Nội dung | Vị trí |
 |---|---|
