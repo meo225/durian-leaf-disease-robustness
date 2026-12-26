@@ -4,7 +4,7 @@
 
 Task này fine-tune Swin-Tiny (reference model, seed 42) chỉ với TrivialAugment, không có phép làm hỏng nhắm vào benchmark, để tách phần cải thiện do augmentation nói chung khỏi phần do augmentation nhắm đúng các họ suy giảm của task 4.5. Thiết kế và bảng diễn giải đã đăng ký trước nằm ở `docs/task-5.6-generic-augmentation-control.md`.
 
-Mọi số liệu đo trên **tập validation**, 444 ảnh, một seed. Tập test chưa mở. Khoảng tin cậy 95% lấy từ paired bootstrap 1000 lần, dùng chung chỉ số ảnh cho mọi cách. Kiểm định từng điều kiện là McNemar chính xác, hiệu chỉnh Holm.
+Mọi số liệu đo trên **tập validation**, 444 ảnh, một seed. Task này không mở tập test. Khoảng tin cậy 95% lấy từ paired bootstrap 1000 lần, dùng chung chỉ số ảnh cho mọi cách. Kiểm định từng điều kiện là McNemar chính xác, hiệu chỉnh Holm.
 
 | Nội dung | Vị trí |
 |---|---|

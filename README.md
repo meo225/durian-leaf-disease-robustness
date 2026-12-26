@@ -4,6 +4,71 @@
 
 Đồ án CS406 - Xử lý ảnh và ứng dụng. Đề tài khảo sát phân loại bệnh trên ảnh lá sầu riêng khi chất lượng ảnh thay đổi.
 
+## Kết quả chính
+
+Swin-Tiny, macro F1 trên 888 ảnh test. Bảng đầy đủ ở [reports/summary/tables.md](reports/summary/tables.md), kết luận ở [reports/summary/conclusions.md](reports/summary/conclusions.md).
+
+| Hệ | Ảnh sạch | 42 điều kiện suy giảm | 4 họ chưa thấy |
+|---|---:|---:|---:|
+| Mô hình tham chiếu, không xử lý | 0,962 | 0,869 | 0,850 |
+| Mô hình tham chiếu + bộ chọn xử lý ảnh | 0,962 | 0,886 | 0,861 |
+| Baseline huấn luyện lại (3 seed) | 0,983 | 0,898 | 0,897 |
+| Huấn luyện lại, TrivialAugment (3 seed) | 0,984 | 0,943 | 0,927 |
+| Huấn luyện lại, augmentation suy giảm (3 seed) | 0,988 | 0,968 | 0,921 |
+
+## Các bước chạy
+
+Chạy ở thư mục gốc của repo, Python 3.10 trở lên. Bước 3 cần GPU, các bước khác chạy được trên CPU.
+
+**1. Cài đặt**
+
+```text
+git clone https://github.com/meo225/durian-leaf-disease-robustness.git
+cd durian-leaf-disease-robustness
+python -m pip install -r requirements.txt
+```
+
+**2. Dữ liệu.** Tải [DurianLDD](https://www.kaggle.com/datasets/cthng123/durian-leaf-disease-dataset), giải nén vào `datasets/durian-ldd/` để có `datasets/durian-ldd/DLD_FinalDataset_224_spit/`. Split nằm sẵn trong `manifests/`.
+
+**3. Train.** Checkpoint ghi vào `outputs/checkpoints/`.
+
+```text
+python -m src.training.hog_svm configs/train_hog_svm.yaml      # baseline CPU, khoảng 3 đến 4 phút
+python -m src.training.run configs/train_swin_tiny.yaml        # mô hình tham chiếu
+python -m src.training.run_aug configs/train_swin_tiny_aug.yaml   # huấn luyện lại bằng suy giảm
+```
+
+Các mô hình khác đổi file trong `configs/`. Ba nhánh 3 seed chạy bằng `notebooks/15_retrain_controls.ipynb`.
+
+**4. Kiểm tra và đánh giá**
+
+```text
+python -m pytest                              # test đơn vị
+python -m src.evaluation.report_summary       # dựng lại bảng và hình báo cáo từ reports/, không cần GPU
+```
+
+Đánh giá cuối trên test chạy bằng `notebooks/18_final_test_eval.ipynb` trên Kaggle. Tập test bị khóa mặc định, xem `manifests/SPLIT_PROTOCOL.md`.
+
+**5. Demo.** Xem mục [Demo](#demo).
+
+## Demo
+
+Demo cho tải ảnh lên, so sánh dự đoán trước và sau khi bộ chọn xử lý ảnh, và đề nghị chụp lại khi độ tin cậy thấp. Có thể giả lập 14 kiểu hỏng của benchmark để trình diễn.
+
+```text
+python app/demo.py                    # mở http://127.0.0.1:7860
+python -m src.inference anh.jpg       # hoặc in kết quả JSON cho một ảnh
+```
+
+Cần checkpoint trong `outputs/checkpoints/`. Có thể train ở bước 3, hoặc lấy từ dataset checkpoint của nhóm trên Kaggle (dataset private, là input của `notebooks/18_final_test_eval.ipynb`).
+
+| File | Vai trò |
+|---|---|
+| `swin_tiny_seed42.pt` | Bắt buộc. Mô hình tham chiếu |
+| `swin_tiny_aug_seed42.pt` | Tùy chọn. Thêm nhánh huấn luyện lại vào bảng so sánh |
+
+Demo gọi đúng bộ chọn và ngưỡng đã khóa ở thực nghiệm (`configs/demo.yaml`).
+
 ## Hướng nghiên cứu
 
 - Phân loại bệnh trên ảnh lá sầu riêng.
@@ -59,7 +124,7 @@ durian-leaf-disease-robustness/
 │   ├── figures/
 │   ├── logs/
 │   └── results/
-├── app/
+├── app/                  # demo Gradio
 └── datasets/             # ảnh local, không commit
 ```
 
@@ -75,13 +140,9 @@ https://www.kaggle.com/datasets/cthng123/durian-leaf-disease-dataset
 
 Split của nhóm là cột `split` trong `manifests/split_manifest.csv`: train 3.105, val 444, test 888. Folder `train`, `val`, `test` trong bản Kaggle là chia sẵn của dataset, không dùng để train.
 
-Dataset sầu riêng khác, nếu dùng, chỉ để đánh giá ngoài sau khi pipeline đã khóa. Không gộp vào train, val hay test.
+Bộ thứ hai là [A Durian Leaf Image Dataset of Common Diseases in Vietnam](https://doi.org/10.17632/pxzvksbwnj.4) (Mendeley, bản v4, 2.595 ảnh, 6 lớp, CC BY 4.0). Bộ này dùng để đánh giá ngoài miền (6.2) và kiểm chứng lại kết luận (6.2b). Không gộp vào train, val hay test của DurianLDD.
 
-## Cài đặt
-
-```text
-python -m pip install -r requirements.txt
-```
+## Môi trường Kaggle
 
 Trên Kaggle, image mặc định đã có các thư viện chính. Cài thêm trong notebook khi một thí nghiệm cần gói chưa có.
 
@@ -161,6 +222,7 @@ kaggle kernels push --no-run -p <thư-mục-tạm>
 | `notebooks/19_replication_data.ipynb` | `19_replication_data` | `TEN_KAGGLE/19-replication-data` |
 | `notebooks/20_replication_run.ipynb` | `20_replication_run` | `TEN_KAGGLE/20-replication-run` |
 | `notebooks/21_gradcam_error_analysis.ipynb` | `21_gradcam_error_analysis` | `TEN_KAGGLE/21-gradcam-error-analysis` |
+| `notebooks/22_baseline_test.ipynb` | `22_baseline_test` | `TEN_KAGGLE/22-baseline-test` |
 
 Ba notebook kiểm tra dữ liệu và `03_train_hog_svm` dùng Accelerator None. `03_train_resnet50`, `03_train_mobilenetv3_small`, `03_train_convnext_tiny`, `03_select_reference_model`, `04_corruption_benchmark`, `06_restoration_benchmark`, `07_augmentation_control`, `11_unseen_corruption_calibration`, `12_generic_augmentation_control`, `13_unseen_v2_calibration` và `14_msd_family_distance` bật GPU trong metadata hoặc trong Session options. Nếu tab Input chưa có dataset, thêm `cthng123/durian-leaf-disease-dataset`. Dataset gắn một lần cho mỗi notebook.
 
@@ -175,6 +237,8 @@ Ba notebook kiểm tra dữ liệu và `03_train_hog_svm` dùng Accelerator None
 `19_replication_data` và `20_replication_run` (task 6.2b) train lại trên bộ Mendeley của 6.2, với nhãn gốc 6 lớp. Notebook 19 chạy CPU: kiểm tra dữ liệu, dò trùng với DurianLDD, chia split vào `manifests/replication/`. Commit kết quả trước khi chạy notebook 20. Notebook 20 chạy GPU, gồm phiên `train` (4 nhánh, khoảng 3 giờ với 1 seed) và phiên `evaluate` (mở test của bộ thứ hai). Split của bộ thứ hai được đọc qua biến `SPLIT_MANIFEST_DIR`, nên tập test DurianLDD không bị mở.
 
 `21_gradcam_error_analysis` (task 6.3, tùy chọn) bật GPU, chạy sau khi đã commit `reports/final_eval/` của 6.1, và cần thêm dòng `| 6.3 ...` trong nhật ký mở test.
+
+`22_baseline_test` (task 3.5) đo ResNet-50 và MobileNetV3-Small trên ảnh test sạch. Input là ảnh DurianLDD và output của `03_train_resnet50`, `03_train_mobilenetv3_small`, nơi có checkpoint seed 42. Checkpoint của lần train khác bị từ chối trước khi mở test.
 
 ### Phiên chạy
 
@@ -215,6 +279,8 @@ Model đưa lên Hugging Face khi đã chọn bản phát hành. Ảnh suy giả
 | Đánh giá cuối trên test (6.1, khóa trước khi mở test) | `configs/final_eval.yaml` |
 | Kiểm chứng lại trên bộ dữ liệu độc lập (6.2b) | `configs/replication.yaml`, `manifests/replication/` |
 | Phân tích lỗi và Grad-CAM (6.3) | `configs/gradcam.yaml` |
+| Đo baseline trên ảnh test sạch (3.5) | `configs/baseline_test.yaml` |
+| Demo (7.1, 7.2) | `configs/demo.yaml` |
 | Kiểm tra dữ liệu | `configs/data_audit.yaml` |
 
 Pipeline chuẩn: train dùng lật ngang, lật dọc, xoay ±15°, rồi chuẩn hóa ImageNet. Val và test resize về 224 khi cần, rồi chuẩn hóa. Gamma, CLAHE, Retinex, khử nhiễu và làm nét không nằm trong pipeline này.

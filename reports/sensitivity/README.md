@@ -75,7 +75,7 @@ Số liệu này chỉ phụ thuộc ảnh, không phụ thuộc model, nên gi�
 
 - `noise_s1` đã có nhiễu 5,6 và `sensor_noise_s1` 7,9, gấp 3 đến 4,5 lần ảnh sạch và vượt xa khoảng 10 đến 90 phần trăm.
 - `blur_s1` có độ nét 294, sát cận dưới của ảnh sạch. `lowres_s1` có độ nét 171, thấp hơn cận dưới. `jpeg` hầu như không đổi độ nét (1008 ở mức 1 và 529 ở mức 3) nên mức giảm của họ này đến từ các vết khối, không phải mất nét.
-- Chưa đối chiếu với bộ Vietnamese durian leaf vì chưa có dữ liệu. Chưa đánh giá được mức nào là thực tế với ảnh chụp ngoài vườn.
+- Đặc trưng chất lượng của bộ Vietnamese durian leaf được so với DurianLDD ở P6.2 (`reports/external_durian/feature_shift.csv`), nhưng chưa ghép với từng mức suy giảm ở đây. Chưa đánh giá được mức nào là thực tế với ảnh chụp ngoài vườn.
 
 Bảng: `quality_by_condition_test.csv`. Hình `figures/test_quality_curves.png`.
 

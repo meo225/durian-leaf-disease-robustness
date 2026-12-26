@@ -4,7 +4,7 @@
 
 - **Reference model: Swin-Tiny.** Nhóm đổi từ ConvNeXt-Tiny sau khi chạy lặp ba seed (42, 43, 44). Swin-Tiny cũng là control baseline cho task 4: cùng checkpoint, ảnh không xử lý, pipeline chuẩn.
 - Lý do: F1 sạch của năm model sâu gần nhau, nhưng Swin-Tiny giảm ít nhất dưới suy giảm ở cả ba seed (trung bình 0.136, so với 0.219 của ConvNeXt-Tiny và 0.260 của ResNet-50). Chi tiết ở mục "Chạy lặp seed và chọn reference".
-- Tập test chưa mở. Mọi số liệu là macro F1 trên validation 444 ảnh, split khóa `manifests/split_manifest.csv`.
+- Mọi số liệu dưới đây, trừ mục "Điểm trên test", là macro F1 trên validation 444 ảnh, split khóa `manifests/split_manifest.csv`.
 
 Trung bình ba seed:
 
@@ -57,6 +57,20 @@ Recall từng lớp của HOG + SVM: ALGAL_LEAF_SPOT 0.2027, ALLOCARIDARA_ATTACK
 Mốc rẻ theo yêu cầu môn học, để thấy khoảng cách với học sâu. Chạy trên CPU, cùng split khóa, cùng ảnh 224×224, seed 42. HOG tính trên ảnh xám (ô 16 px, khối 2×2 ô, 9 hướng, 6.084 chiều), chuẩn hóa từng chiều rồi SVM nhân RBF với tham số mặc định (C = 1, gamma = scale). Không augmentation, không dò siêu tham số. Cấu hình ở `configs/train_hog_svm.yaml`, code ở `src/training/hog_svm.py`, notebook `03_train_hog_svm.ipynb`.
 
 Macro F1 validation 0.4003, thấp hơn ConvNeXt-Tiny 0.9775 khoảng 0.58. Mức ngẫu nhiên giữa năm lớp xấp xỉ 0.2. Hai lớp ALGAL_LEAF_SPOT và PHOMOPSIS_LEAF_SPOT bị nhận sai nhiều nhất (recall khoảng 0.2). HOG chỉ giữ cạnh và kết cấu trên ảnh xám nên bỏ mất màu, vốn là dấu hiệu chính của vết bệnh. Đây là một seed, không tối ưu, nên con số chỉ là mốc. HOG + SVM không tham gia chọn reference model và chưa đo dưới suy giảm.
+
+## Điểm trên test (ảnh sạch, seed 42)
+
+Đo sau khi đã chọn xong reference (task 3.5), chỉ để có bảng so sánh trên test. Không dùng để chọn lại mô hình. Cấu hình ở `configs/baseline_test.yaml`, số đầy đủ ở `test/`.
+
+| Mô hình | F1 validation | F1 test | Khoảng 95% của F1 test | Accuracy test |
+|---|---:|---:|---|---:|
+| HOG + SVM | 0.4003 | 0.4069 | 0.374 đến 0.436 | 0.4245 |
+| ConvNeXt-Tiny | 0.9775 | 0.9645 | 0.952 đến 0.976 | 0.9640 |
+| Swin-Tiny | 0.9664 | 0.9622 | 0.950 đến 0.973 | 0.9628 |
+| ResNet-50 | 0.9720 | chưa đo | | |
+| MobileNetV3-Small | 0.9292 | chưa đo | | |
+
+ConvNeXt-Tiny và Swin-Tiny lấy từ dự đoán đã lưu ở hai lần chạy task 4.2. Hai mô hình này không phân biệt được trên ảnh sạch. ResNet-50 và MobileNetV3-Small cần checkpoint gốc trên Kaggle: chạy `notebooks/22_baseline_test.ipynb`.
 
 ## Độ bền dưới suy giảm (seed 42)
 
@@ -141,7 +155,7 @@ Macro F1 sạch trung bình: ConvNeXt-Tiny 0.9779, ResNet-50 0.9736, Swin-Tiny 0
 ## Giới hạn
 
 - Mọi lần chạy dùng cùng split và cùng ảnh hỏng. Độ lệch chuẩn chỉ phản ánh độ biến thiên do khởi tạo và thứ tự dữ liệu, không phản ánh split khác. Kết luận chỉ áp dụng cho split khóa này.
-- Độ bền đo trên validation, mỗi kiểu suy giảm một mức. Tập test chưa mở.
+- Độ bền đo trên validation, mỗi kiểu suy giảm một mức. Việc chọn mô hình không dùng tập test.
 - Độ trễ của Swin-Tiny ở batch 1 cao hơn (khoảng 11.9 ms mỗi ảnh so với 6.3 ms của ConvNeXt-Tiny, đo ở seed 44).
 - MobileNetV3-Small và HOG + SVM chỉ có một seed.
 

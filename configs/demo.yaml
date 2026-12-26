@@ -1,0 +1,33 @@
+# Cấu hình demo (task 7.1, 7.2). Demo dùng đúng mô hình, bộ chọn và ngưỡng đã khóa ở thực nghiệm, không chỉnh thêm gì.
+
+pipeline_config: configs/pipeline.yaml
+checkpoint_dir: outputs/checkpoints
+
+# Mô hình tham chiếu (4.4) đi cùng bộ chọn đã khóa (5.3).
+reference:
+  train_config: configs/train_swin_tiny.yaml
+  checkpoint: swin_tiny_seed42.pt
+selector:
+  config: configs/selector.yaml
+  calibrated: reports/selector/selector_calibrated.json
+
+# Nhánh huấn luyện lại bằng augmentation suy giảm (4.5, seed 42). Không có checkpoint thì demo vẫn chạy và ẩn nhánh này.
+# Không đặt bộ chọn trước nhánh này: ở P6.1 làm vậy giảm F1 0,0019.
+retrained:
+  train_config: configs/train_swin_tiny_aug.yaml
+  checkpoint: swin_tiny_aug_seed42.pt
+
+# Dưới ngưỡng này thì đề nghị chụp lại. Lấy trên validation (reports/sensitivity/sensitivity_predictions.npz, `probs_val`):
+# giữ 90% ảnh có độ tin cậy cao nhất, gộp ảnh sạch và 42 điều kiện, mô hình tham chiếu không xử lý.
+low_confidence: 0.69
+
+# Ảnh nhỏ hơn cạnh này bị từ chối, vì phóng lên 224 làm sai đặc trưng độ nét của bộ chọn.
+min_side: 64
+corruption_config: configs/corruption.yaml
+
+labels:
+  ALGAL_LEAF_SPOT: Đốm tảo
+  ALLOCARIDARA_ATTACK: Rầy Allocaridara gây hại
+  HEALTHY_LEAF: Lá khỏe
+  LEAF_BLIGHT: Cháy lá
+  PHOMOPSIS_LEAF_SPOT: Đốm lá Phomopsis

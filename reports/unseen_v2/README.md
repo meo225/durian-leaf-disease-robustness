@@ -2,7 +2,7 @@
 
 Bộ này thay bộ v1 làm bộ đánh giá chính. Thiết kế ở `docs/task-5.8-unseen-families-v2.md` và `docs/task-5.7-msd-family-distance.md`, cấu hình khóa ở `configs/unseen_families_v2.yaml`.
 
-Mọi số liệu đo trên validation, không dùng test. Cấu hình đã khóa bằng sha256 `fe72d34a4c599f62`, mở test cần `FINAL_FAMILY_EVAL=1` và một dòng trong `manifests/SPLIT_PROTOCOL.md` mục 3.4. Chưa có kết quả hệ thống nào, nên chưa có kết luận về bộ chọn hay mô hình huấn luyện lại.
+Mọi số liệu đo trên validation, không dùng test. Cấu hình đã khóa bằng sha256 `fe72d34a4c599f62`, mở test cần `FINAL_FAMILY_EVAL=1` và một dòng trong `manifests/SPLIT_PROTOCOL.md` mục 3.4. File này chỉ nói về việc dựng bộ họ. Kết quả của bộ chọn và mô hình huấn luyện lại ở [5.11](../robustness_v2/README.md) (validation) và [P6.1](../final_eval/README.md) (test).
 
 | Bước | Notebook | File |
 |---|---|---|

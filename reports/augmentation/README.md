@@ -69,7 +69,7 @@ Kiểm tra ghép cặp sơ bộ (McNemar chính xác trên từng ảnh, hiệu 
 - Với suy giảm cùng loại với lúc train, huấn luyện lại bằng augmentation làm tăng độ bền ở mọi họ và mọi mức, không mất điểm ảnh sạch. Mức nặng (mức 3) cải thiện nhiều nhất, 0.782 lên 0.947. Mức tăng nhỏ hơn so với lần chạy ConvNeXt-Tiny trước đó vì reference Swin-Tiny vốn đã bền hơn (trung bình 42 điều kiện 0.869, so với 0.797 của ConvNeXt-Tiny).
 - Họ hưởng lợi nhiều nhất là `lowres`, `blur` và `jpeg`, đều là mất chi tiết. Hai họ ít được lợi nhất là `contrast_low` và `glare`, vì reference đã gần trần ở đó (0.960 và 0.934).
 - So với kỹ thuật xử lý ảnh: các kỹ thuật ở task 4.3 và 4.4 đo trên validation và chỉ phục hồi một phần ở một số họ, còn huấn luyện lại hơn reference ở mọi họ. Không so trực tiếp con số giữa validation và test ở đây. So sánh chính thức trên test, cùng mẫu, nằm ở bản đồ phục hồi của task 4.5.
-- Điều kiện "huấn luyện lại cộng xử lý ảnh phía trước" thuộc P6.1, chưa đo ở đây.
+- Điều kiện "huấn luyện lại cộng xử lý ảnh phía trước" được đo ở [P6.1](../final_eval/README.md): đặt bộ chọn trước mô hình huấn luyện lại làm giảm F1 0,0019.
 
 ## Giới hạn
 

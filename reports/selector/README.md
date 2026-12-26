@@ -4,7 +4,7 @@ Bộ chọn nhìn một ảnh rồi quyết định giữ nguyên hay xử lý b
 
 **Kết luận ngắn.** Bộ chọn được khóa là bộ của lần chạy 1 gồm hai luật. Lần chạy 2 thử sửa một lỗi đã biết của luật mờ nhưng không đạt ngưỡng đã đặt trước, nên bộ chọn không đổi. File khóa là `selector_calibrated.json` ở thư mục này.
 
-Mọi số liệu đo trên **tập validation**, 444 ảnh, với Swin-Tiny đóng băng. Tập test chưa mở.
+Mọi số liệu đo trên **tập validation**, 444 ảnh, với Swin-Tiny đóng băng. Task này không mở tập test.
 
 ## Hai lần chạy
 
@@ -93,16 +93,16 @@ Lỗi shadow_s3 và contrast_low được ghi như một giới hạn đã biế
 - Bộ chọn hai luật tăng macro F1 trung bình 0.0195 trên validation, không làm hại ảnh sạch, và mọi kỹ thuật cố định đều thua không xử lý. Giá trị nằm ở việc chọn đúng lúc.
 - Mức tăng ổn định qua kiểm tra chéo, nhưng chỉ lấy được khoảng một phần ba dư địa theo cận trên.
 - Luật mờ có lỗi đã biết với ảnh bóng đổ và tương phản thấp. Một mệnh đề chặn đơn giản không sửa được mà không mất chỗ khác. Muốn sửa cần đặc trưng tách được ảnh tối và tương phản thấp khỏi ảnh mờ, nên để làm hướng phát triển.
-- Chưa có bằng chứng ngoài mẫu. Bước kiểm chứng thật nằm ở task 5.5 với 6 họ chưa thấy và task 6.1 trên test.
+- Kiểm chứng ngoài mẫu đã làm ở [P6.1](../final_eval/README.md) (test, +0,0168), [P6.2](../external_durian/README.md) (dữ liệu ngoài, −0,0074) và [P6.2b](../replication/README.md) (bộ thứ hai, +0,0196).
 
 ## Đối chiếu giả thuyết đã đăng ký
 
 | Giả thuyết | Trạng thái |
 |---|---|
-| H1 bộ chọn tốt hơn không xử lý | Hướng đúng trên validation. Khoảng tin cậy sẽ tính ở 6.1 trên test |
+| H1 bộ chọn tốt hơn không xử lý | Đạt trên test ở 6.1: +0,0168, khoảng 95% từ 0,0140 đến 0,0196 |
 | H2 an toàn trên ảnh sạch | Đạt. F1 sạch không đổi, tỉ lệ kích hoạt 1.1 phần trăm |
-| H3 không kém kỹ thuật cố định tốt nhất | Hướng đúng, vì mọi kỹ thuật cố định đều thấp hơn bộ chọn. So ghép cặp theo ảnh làm ở 6.1 |
-| H4 kém huấn luyện lại | Chưa đo. Dự kiến kém vì trần oracle thấp hơn mức tăng của huấn luyện lại |
+| H3 không kém kỹ thuật cố định tốt nhất | Đạt trên test ở 6.1: cả bốn hành động cố định đều kém không xử lý, còn bộ chọn hơn không xử lý |
+| H4 kém huấn luyện lại | Đúng như dự kiến. Ở 6.1 bộ chọn đạt 0,886, huấn luyện lại bằng suy giảm đạt 0,968 (3 seed) |
 
 ## Giới hạn
 

@@ -32,6 +32,8 @@ Không có một bài báo nào trùng câu hỏi nghiên cứu của đồ án.
 - [Task 6.2. Đánh giá ngoài miền trên bộ lá sầu riêng Việt Nam (Mendeley)](task-6.2-external-durian.md)
 - [Task 6.2b. Kiểm chứng lại kết luận trên bộ dữ liệu độc lập](task-6.2b-replication.md)
 - [Task 6.3. Phân tích lỗi và Grad-CAM](task-6.3-gradcam.md)
+- [Task 6.4. Kết luận, đóng góp và giới hạn (bản nháp)](../reports/summary/conclusions.md)
+- [Tài liệu tham khảo cho phương pháp và công cụ](references.md)
 
 ## Từng nguồn đã đọc
 

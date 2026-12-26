@@ -25,7 +25,7 @@ Reference model: Swin-Tiny (seed 42), macro F1 sạch trên test 0,9622. Test m�
   - Nhẹ: brightness_dark 0,036, glare 0,028. Không đáng kể: contrast_low 0,002.
 - Lớp ALLOCARIDARA mất nhiều nhất khi mờ hoặc độ phân giải thấp: recall 0,09 ở blur_s3, 0,30 ở lowres_s3, 0,39 ở motion_blur_s3 (162/230 ảnh đổi sang sai ở blur_s3 thuộc lớp này).
 - Nhiễu và jpeg làm dự đoán dồn về HEALTHY_LEAF (0,48 đến 0,49 ở noise_s3 và sensor_noise_s3, 0,73 ở jpeg_s3). brightness_bright và contrast_high dồn về PHOMOPSIS (khoảng 0,6).
-- Mức hiệu chỉnh trên validation vẫn đúng ở test (Spearman 0,955). Chưa đối chiếu với bộ Vietnamese durian leaf.
+- Mức hiệu chỉnh trên validation vẫn đúng ở test (Spearman 0,955). Kết quả trên bộ Vietnamese durian leaf ở [P6.2](external_durian/README.md).
 
 ## 4.3 Xử lý ánh sáng và màu (validation, 1 seed, F1 sạch 0,9664)
 
@@ -56,7 +56,7 @@ Reference model: Swin-Tiny (seed 42), macro F1 sạch trên test 0,9622. Test m�
 
 ## Giới hạn
 
-- Một seed cho reference và cho model huấn luyện lại (seed 43, 44 chưa chạy). Khoảng tin cậy bootstrap không phản ánh dao động do huấn luyện.
+- Một seed cho reference và cho model huấn luyện lại trong Phase 4. Các nhánh huấn luyện lại đủ 3 seed được đo sau ở [5.9](controls/README.md) và [P6.1](final_eval/README.md), báo cáo nên dùng số đó. Khoảng tin cậy bootstrap không phản ánh dao động do huấn luyện.
 - Độ bền sau huấn luyện lại chỉ đo trong phân phối augmentation. F1 sạch test tăng +0,025 nhưng validation sạch chỉ tăng +0,005, nên chưa kết luận augmentation tăng độ chính xác ảnh sạch.
 - Kết luận về từng kỹ thuật phụ thuộc vào reference model, không chuyển nguyên từ ConvNeXt-Tiny sang Swin-Tiny.
 - Test đã mở ở 4.2 và 4.5, mỗi bước hai lần (ConvNeXt-Tiny rồi Swin-Tiny), tham số giữ nguyên từ validation. Việc đổi reference sang Swin-Tiny được quyết định sau khi đã thấy kết quả test của ConvNeXt-Tiny ở 4.2. Tiêu chí đổi chỉ dùng validation, nhưng không loại trừ được hoàn toàn ảnh hưởng của việc đã biết kết quả test.

@@ -2,7 +2,7 @@
 
 Task này dựng 6 họ suy giảm không có trong 14 họ của benchmark 4.1, chỉ để đánh giá, rồi chọn ba mức cho mỗi họ trên validation. Thiết kế nằm ở `docs/task-5.5-unseen-families.md`, cấu hình ở `configs/unseen_corruption.yaml`.
 
-Mọi số liệu đo trên **tập validation**, 444 ảnh, với Swin-Tiny đóng băng, không train lại. Tập test chưa mở. Các mức đã **khóa** ở file cấu hình.
+Mọi số liệu đo trên **tập validation**, 444 ảnh, với Swin-Tiny đóng băng, không train lại. Task này không mở tập test. Các mức đã **khóa** ở file cấu hình.
 
 | Nội dung | Vị trí |
 |---|---|

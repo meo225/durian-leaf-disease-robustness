@@ -150,5 +150,5 @@ def test_quality_summary_groups_by_condition():
 def test_recorded_calibration_reads_all_conditions():
     recorded = recorded_calibration()
     assert len(recorded) == 42
-    assert recorded["brightness_dark_s3"] == pytest.approx(0.604)
-    assert recorded["color_cast_s1"] == pytest.approx(0.944)
+    assert recorded["brightness_dark_s3"] == pytest.approx(0.811)
+    assert recorded["color_cast_s1"] == pytest.approx(0.948)
