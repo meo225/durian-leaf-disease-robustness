@@ -1,0 +1,46 @@
+# Đo các baseline ở Phase 3 trên ảnh test sạch (task 3.5). Chỉ để có bảng so sánh mô hình trên test theo yêu cầu môn học.
+# Khóa trước khi chạy. Không dùng kết quả để chọn lại reference model: Swin-Tiny đã chọn trên validation (reports/baselines/README.md).
+# Mở test cần FINAL_EVAL=1 và một dòng "| 3.5 ..." trong bảng nhật ký của manifests/SPLIT_PROTOCOL.md.
+
+task: "3.5"
+split: test
+pipeline_config: configs/pipeline.yaml
+checkpoint_dir: outputs/checkpoints
+output_dir: reports/baselines/test
+bootstrap_resamples: 1000
+bootstrap_seed: 42
+ece_bins: 15
+
+# Trước khi mở test, mỗi checkpoint phải tái hiện macro F1 validation đã ghi lúc train trong khoảng này.
+val_tolerance: 0.005
+
+# kind: timm (checkpoint .pt), hog_svm (.joblib), stored (dự đoán test đã lưu ở lần mở trước, không chạy lại model).
+models:
+  hog_svm:
+    kind: hog_svm
+    label: HOG + SVM
+    train_config: configs/train_hog_svm.yaml
+    checkpoint: hog_svm_seed42.joblib
+    val_record: reports/baselines/hog_svm/hog_svm_seed42.json
+  mobilenetv3_small:
+    kind: timm
+    label: MobileNetV3-Small
+    train_config: configs/train_mobilenetv3_small.yaml
+    checkpoint: mobilenetv3_small_seed42.pt
+    val_record: reports/baselines/mobilenetv3_small/mobilenetv3_small_seed42.json
+  resnet50:
+    kind: timm
+    label: ResNet-50
+    train_config: configs/train_resnet50.yaml
+    checkpoint: resnet50_seed42.pt
+    val_record: reports/baselines/resnet50/resnet50_seed42.json
+  convnext_tiny:
+    kind: stored
+    label: ConvNeXt-Tiny
+    source: "task 4.2, lần mở với ConvNeXt-Tiny (commit cc475df)"
+    val_record: reports/baselines/convnext_tiny/convnext_tiny_seed42.json
+  swin_tiny:
+    kind: stored
+    label: Swin-Tiny (reference)
+    source: "task 4.2, lần mở với Swin-Tiny (commit 0b8c1b4)"
+    val_record: reports/baselines/swin_tiny/swin_tiny_seed42.json
