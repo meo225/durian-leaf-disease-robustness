@@ -9,10 +9,10 @@ Seed 42. Validation 444 ảnh, test 888 ảnh. Precision, Recall, F1 là trung b
 | Mô hình | F1 validation | Accuracy | Precision | Recall | F1 test | Khoảng 95% của F1 test | PR-AUC |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | HOG + SVM | 0,400 | 0,425 | 0,417 | 0,413 | 0,407 | 0,374 đến 0,436 | 0,435 |
+| MobileNetV3-Small | 0,929 | 0,938 | 0,937 | 0,938 | 0,937 | 0,921 đến 0,953 | 0,985 |
+| ResNet-50 | 0,972 | 0,965 | 0,965 | 0,964 | 0,964 | 0,952 đến 0,976 | 0,995 |
 | ConvNeXt-Tiny | 0,977 | 0,964 | 0,966 | 0,964 | 0,964 | 0,952 đến 0,976 | 0,995 |
 | Swin-Tiny (reference) | 0,966 | 0,963 | 0,964 | 0,961 | 0,962 | 0,950 đến 0,973 | 0,991 |
-
-**Chưa có số test:** MobileNetV3-Small, ResNet-50, vì thiếu checkpoint trên máy chạy. Số validation ở `reports/baselines/README.md`.
 
 Nguồn: `reports/baselines/test/baseline_test_metrics.csv`.
 
