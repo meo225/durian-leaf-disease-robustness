@@ -95,12 +95,24 @@ class DurianLeafService:
         self.resize = ConditionalResize(int(self.pipeline_cfg["image_size"]))
         self.conditions = load_conditions(config["corruption_config"], "val")
         self.seed = load_seed(config["corruption_config"])
+        self.unseen, self.unseen_seed = self._load_unseen(config.get("unseen_corruption_config"))
         self.mean = torch.tensor(self.pipeline_cfg["mean"], device=self.device).view(1, 3, 1, 1)
         self.std = torch.tensor(self.pipeline_cfg["std"], device=self.device).view(1, 3, 1, 1)
         # Lần chạy đầu của mô hình luôn chậm. Chạy nháp để độ trễ hiển thị không gồm phần khởi động.
         blank = torch.zeros(3, *self.resize.target_size)
         for model in filter(None, (self.reference, self.retrained)):
             self._probabilities(model, blank)
+
+    @staticmethod
+    def _load_unseen(path: str | None) -> tuple[dict[str, dict[str, Any]], int]:
+        """Các họ mới của bộ v2, chỉ để trình diễn. Máy không cài được `imagecorruptions` thì bỏ qua, phần còn lại vẫn chạy."""
+        if not path:
+            return {}, 0
+        try:
+            import imagecorruptions  # noqa: F401
+        except ImportError:
+            return {}, 0
+        return load_conditions(path, "val"), load_seed(path)
 
     @classmethod
     def from_config(cls, path: str | Path = CONFIG_PATH, device: str | None = None) -> "DurianLeafService":
@@ -134,10 +146,14 @@ class DurianLeafService:
 
     def degrade(self, image: torch.Tensor, condition: str) -> torch.Tensor:
         """Làm hỏng ảnh theo một điều kiện của benchmark, để trình diễn."""
-        if condition not in self.conditions:
+        if condition in self.conditions:
+            spec, seed = self.conditions[condition], self.seed
+        elif condition in self.unseen:
+            spec, seed = self.unseen[condition], self.unseen_seed
+        else:
             raise KeyError(f"Điều kiện không có trong benchmark: {condition}.")
         # Tên điều kiện là một phần của seed, nên truyền đúng tên để ảnh hỏng giống hệt ảnh trong thực nghiệm.
-        return corrupt_tensor(image, condition, self.conditions[condition], self.seed)
+        return corrupt_tensor(image, condition, spec, seed)
 
     @torch.no_grad()
     def _probabilities(self, model: torch.nn.Module, image: torch.Tensor) -> np.ndarray:

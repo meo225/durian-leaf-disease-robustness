@@ -53,7 +53,9 @@ python -m src.evaluation.report_summary       # dựng lại bảng và hình b�
 
 ## Demo
 
-Demo cho tải ảnh lên, so sánh dự đoán trước và sau khi bộ chọn xử lý ảnh, và đề nghị chụp lại khi độ tin cậy thấp. Có thể giả lập 14 kiểu hỏng của benchmark để trình diễn.
+Demo đi theo ba bước: chọn một lá trong tập test (bốc ngẫu nhiên, lọc được theo lớp) hoặc tải ảnh lên, chọn tình trạng ảnh, rồi xem kết quả. Tình trạng ảnh gồm ảnh gốc, 14 kiểu hỏng của benchmark và 9 kiểu mới của bộ v2, mỗi kiểu 3 mức. Kết quả hiện dự đoán khi không xử lý, khi có bộ chọn và của mô hình huấn luyện lại, kèm tỉ lệ đúng trên cả tập test ở cùng tình trạng.
+
+Phần ảnh có sẵn cần dữ liệu trong `datasets/durian-ldd`, không có thì demo chỉ còn phần tải ảnh lên. Chín kiểu mới cần gói `imagecorruptions`, không có thì phần này tự ẩn. Việc còn dở ghi ở `docs/noi-bo-demo.md`.
 
 ```text
 python app/demo.py                    # mở http://127.0.0.1:7860
@@ -68,6 +70,25 @@ Cần checkpoint trong `outputs/checkpoints/`. Có thể train ở bước 3, ho
 | `swin_tiny_aug_seed42.pt` | Tùy chọn. Thêm nhánh huấn luyện lại vào bảng so sánh |
 
 Demo gọi đúng bộ chọn và ngưỡng đã khóa ở thực nghiệm (`configs/demo.yaml`).
+
+## Slide thuyết trình
+
+```text
+python slides/serve.py                # mở http://127.0.0.1:8406
+python slides/tao_slide.py            # tạo lại index.html sau khi sửa nội dung
+python slides/so_do.py                # xuất lại ba sơ đồ SVG sau khi sửa sơ đồ
+```
+
+Phím `←` `→` chuyển slide, `F` trình chiếu, `N` bật tắt lời thuyết trình, `C` bật tắt phần so với slide giữa kỳ.
+
+| File | Vai trò |
+|---|---|
+| `slides/tao_slide.py` | Nội dung và lời thuyết trình của từng slide. Sửa ở đây, không sửa thẳng `index.html` |
+| `slides/so_do.py` | Ba sơ đồ quy trình, hai hướng tiếp cận và bộ chọn |
+| `slides/khung.html`, `style.css`, `deck.js` | Khung trang, kiểu dáng và thao tác trình chiếu |
+| `slides/assets/so-do/` | Sơ đồ đã xuất, dùng để dán sang công cụ khác |
+
+`tests/test_slides.py` báo lỗi khi `index.html` hoặc sơ đồ SVG không khớp với mã.
 
 ## Hướng nghiên cứu
 
@@ -125,6 +146,7 @@ durian-leaf-disease-robustness/
 │   ├── logs/
 │   └── results/
 ├── app/                  # demo Gradio
+├── slides/               # slide thuyết trình cuối kỳ
 └── datasets/             # ảnh local, không commit
 ```
 

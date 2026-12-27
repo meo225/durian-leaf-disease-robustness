@@ -24,6 +24,8 @@ low_confidence: 0.69
 # Ảnh nhỏ hơn cạnh này bị từ chối, vì phóng lên 224 làm sai đặc trưng độ nét của bộ chọn.
 min_side: 64
 corruption_config: configs/corruption.yaml
+# Chín họ mới của bộ v2 (5.8), mô hình huấn luyện lại và bộ chọn chưa từng gặp. Cần gói `imagecorruptions`, thiếu thì demo ẩn phần này.
+unseen_corruption_config: configs/unseen_families_v2.yaml
 
 labels:
   ALGAL_LEAF_SPOT: Đốm tảo
@@ -31,3 +33,15 @@ labels:
   HEALTHY_LEAF: Lá khỏe
   LEAF_BLIGHT: Cháy lá
   PHOMOPSIS_LEAF_SPOT: Đốm lá Phomopsis
+
+# Ảnh có sẵn để bấm chọn trong demo, bốc ngẫu nhiên từ tập test theo manifest đã khóa. Máy không có dữ liệu thì demo chỉ còn phần tải ảnh lên.
+samples:
+  manifest: manifests/split_manifest.csv
+  image_root: datasets/durian-ldd
+  split: test
+  shown: 10
+  seed: 2026
+  # Dự đoán đã lưu ở đánh giá cuối (P6.1), để hiện tỉ lệ đúng trên cả tập test cạnh kết quả của một ảnh.
+  test_predictions:
+    - reports/final_eval/final_eval_seen.npz
+    - reports/final_eval/final_eval_unseen_v2.npz
