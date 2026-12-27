@@ -107,11 +107,15 @@ def corruptions_of(source: str) -> tuple[str, ...]:
 
 @contextmanager
 def _seeded_numpy(seed: int) -> Iterator[None]:
-    state = np.random.get_state()
+    """Đặt seed tạm. Trên Windows `np.random.randint` mặc định là 32 bit (Linux là 64 bit), nên `randint(high=2**32)` của ImageNet-C-bar báo lỗi. Ở đó dùng 64 bit cho giống Linux."""
+    state, original = np.random.get_state(), np.random.randint
     np.random.seed(int(seed) % (2**32))
+    if np.dtype("l").itemsize == 4:
+        np.random.randint = lambda low, high=None, size=None, dtype=np.int64: original(low, high, size, dtype)
     try:
         yield
     finally:
+        np.random.randint = original
         np.random.set_state(state)
 
 
