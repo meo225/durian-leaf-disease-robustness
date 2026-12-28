@@ -161,12 +161,12 @@ SLIDES.append(slide(2, 'Bộ dữ liệu', 'Bộ dữ liệu',
            ['Bộ dữ liệu chính là DurianLDD, gồm 4.437 ảnh kích thước 224×224 thuộc năm lớp: đốm tảo, rầy gây hại, lá khỏe, cháy lá và đốm Phomopsis. Nhãn do chuyên gia nông nghiệp gán, và năm lớp khá cân bằng, lớp ít nhất chiếm 16,5%.',
             'Trong cách chia gốc có 3 cặp ảnh gần như giống hệt nhau, một ảnh nằm ở train và ảnh kia nằm ở test. Nếu giữ nguyên, mô hình được kiểm tra trên ảnh gần như đã học, gọi là rò rỉ dữ liệu. Nhóm em tìm các cặp này bằng mã băm dHash, gom ảnh gần trùng thành cụm và xếp cả cụm vào cùng một tập. Kết quả là 3.105 ảnh train, 444 ảnh validation và 888 ảnh test. Do dữ liệu không có mã cây nên ảnh của cùng một cây vẫn có thể nằm ở hai tập.',
             'Ảnh được chuẩn hóa theo trung bình và độ lệch chuẩn của ImageNet, vì các mô hình được huấn luyện sẵn trên ImageNet. Ảnh train được lật và xoay tối đa 15 độ.',
-            'Bộ thứ hai là Mendeley, chụp tại Bình Phước và Tiền Giang, chụp cận một lá với nền xóa phông. Sau khi loại 121 ảnh gần trùng với bộ chính, còn lại 2.474 ảnh. Bộ này chỉ dùng để kiểm chứng.']))
+            'Bộ thứ hai là Mendeley, chụp tại Bình Phước và Tiền Giang. Ảnh chụp cận một lá và đã được cắt bớt nền về kích thước 400 × 400. Sau khi loại 121 ảnh gần trùng với bộ chính, còn lại 2.474 ảnh. Bộ này chỉ dùng để kiểm chứng.']))
 
 fam = [('s_sach', '<b>Ảnh gốc</b>'), ('s_brightness_dark', 'Tối'), ('s_brightness_bright', 'Quá sáng'), ('s_lowlight', 'Thiếu sáng'), ('s_contrast_low', 'Tương phản thấp'),
        ('s_contrast_high', 'Tương phản cao'), ('s_blur', 'Mờ'), ('s_motion_blur', 'Mờ chuyển động'), ('s_lowres', 'Phân giải thấp'), ('s_noise', 'Nhiễu'),
        ('s_sensor_noise', 'Nhiễu cảm biến'), ('s_jpeg', 'Nén JPEG'), ('s_glare', 'Chói'), ('s_shadow', 'Bóng đổ'), ('s_color_cast', 'Lệch màu')]
-SLIDES.append(slide(2, 'Benchmark 14 × 3', 'Benchmark: 14 kiểu ảnh hỏng × 3 mức',
+SLIDES.append(slide(3, 'Benchmark 14 × 3', 'Benchmark: 14 kiểu ảnh hỏng × 3 mức',
            'Ảnh sạch được biến đổi bằng phép mô phỏng có kiểm soát: <b>14 kiểu × 3 mức = 42 điều kiện</b>.',
            tiles(fam, 8, '--fs:28px;white-space:nowrap;gap:10px;width:100%'),
            f'Thêm <b>4 kiểu</b> từ {link("ImageNet-C", INC)}: độ sáng, nhiễu xung, mờ chuyển động và tuyết. Chỉ dùng để kiểm tra, <b>không dùng khi huấn luyện</b> (RQ4).',
@@ -383,7 +383,7 @@ SLIDES.append(slide(3, 'Kiểm chứng 1', 'Kiểm chứng 1. Đổi nguồn ả
             'Trước khi chạy, nhóm em ghi sẵn ba giả thiết chính. Một, mô hình giảm ít nhất 0,10 macro F1. Hai, xử lý ảnh không giúp được, vì ảnh Mendeley không mờ hay nhiễu theo kiểu của benchmark. Ba, TrivialAugment hơn mô hình cơ sở rõ rệt, vì các phép đổi màu, tương phản và hình học gần với khác biệt giữa hai nguồn ảnh.',
             'Đầu vào là các hệ đã khóa trên DurianLDD, không huấn luyện lại, và 1.676 ảnh Mendeley thuộc 4 lớp có ở cả hai bộ. Đầu ra là macro F1, so với validation của DurianLDD trên cùng 4 lớp.',
             'Cả hai cột đều đo trên ảnh không bị làm hỏng, nên chênh lệch chỉ do đổi nguồn ảnh. Cột xám là điểm trên DurianLDD, cột xanh là điểm trên Mendeley. Mọi hệ đều giảm khoảng 0,21. Mô hình không xử lý giảm từ 0,969 xuống 0,756. Các phương pháp đều nằm trong khoảng 0,75 đến 0,77, và bộ chọn còn giảm thêm 0,007 vì các ngưỡng không còn phù hợp: bộ chọn xử lý 13,1% ảnh Mendeley so với 1,4% trên DurianLDD. Như vậy giả thiết một và hai đúng. Giả thiết ba sai: TrivialAugment chỉ hơn mô hình cơ sở 0,021 và không ổn định giữa các seed, có seed chỉ đạt 0,726, nên chưa đủ căn cứ.',
-            'Ảnh Mendeley chụp cận một lá, nền xóa phông; biểu hiện bệnh và cách chụp khác DurianLDD, nên mô hình giảm khoảng 0,21. Mức giảm này không do lỗi dữ liệu: khi huấn luyện ngay trên Mendeley, mô hình đạt 0,951 trên ảnh sạch.']))
+            'Ảnh Mendeley chụp cận một lá và đã cắt bớt nền về 400 × 400; biểu hiện bệnh và cách chụp khác DurianLDD, nên mô hình giảm khoảng 0,21. Mức giảm này không do lỗi dữ liệu: khi huấn luyện ngay trên Mendeley, mô hình đạt 0,951 trên ảnh sạch.']))
 
 SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn bộ quy trình trên Mendeley',
            '',
@@ -406,15 +406,18 @@ SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn 
 
 SLIDES.append(slide(3, 'Phân tích lỗi', 'Phân tích lỗi bằng Grad-CAM',
            '',
-           '''    <div class="two" style="grid-template-columns:690px 1fr;gap:60px">
-      <img class="fig" src="assets/img/gradcam.jpg" style="width:690px;margin:0;padding:6px" alt="Grad-CAM trên ba ảnh lá bị rầy">
-      <div class="gc"><div><b style="color:#1f6b2c">Xử lý có ích</b><br>Ảnh phân giải thấp được làm nét, nên mô hình dự đoán đúng trở lại.</div><div><b class="r">Xử lý gây hại</b><br>Ảnh tương phản thấp bị bộ chọn nhận nhầm là ảnh mờ. Sau khi làm nét, vùng chú ý chuyển sang cành cây và dự đoán sai.</div><div><b>Không phục hồi được</b><br>Tương phản quá cao đã xóa mất chi tiết, nên cả hai phương pháp đều dự đoán sai.</div></div>
-    </div>''', '',
-           ['Để phân tích các trường hợp bộ chọn xử lý đúng và sai, nhóm em dùng Grad-CAM. Vùng màu đỏ là vùng có ảnh hưởng lớn đến dự đoán.',
+           '''    <div class="two" style="grid-template-columns:660px 1fr;gap:50px;align-items:center">
+      <img class="fig" src="assets/img/gradcam.jpg" style="width:660px;margin:0;padding:6px" alt="Grad-CAM trên ba ảnh lá bị rầy">
+      <div class="gc" style="height:600px"><div><b style="color:#1f6b2c">Xử lý có ích</b><br>Ảnh phân giải thấp được làm nét, nên mô hình dự đoán đúng trở lại.</div><div><b class="r">Xử lý gây hại</b><br>Ảnh tương phản thấp bị bộ chọn nhận nhầm là ảnh mờ. Sau khi làm nét, vùng chú ý chuyển sang cành cây và dự đoán sai.</div><div><b>Không phục hồi được</b><br>Tương phản quá cao đã xóa mất chi tiết, nên cả hai phương pháp đều dự đoán sai.</div></div>
+    </div>''',
+           ['48 ca, 4 loại: bộ chọn sửa đúng thì chú ý quay về vùng ảnh sạch (IoU <b>0,44 → 0,61</b>)',
+            'Huấn luyện lại giữ chú ý gần ảnh sạch hơn ở <b>7/8</b> nhóm ca'],
+           ['Để phân tích lỗi, nhóm em dùng Grad-CAM. Vùng màu đỏ là vùng có ảnh hưởng lớn đến dự đoán. Nhóm em chọn 48 ca từ kết quả trên tập test, chia thành 4 loại: bộ chọn sửa đúng, bộ chọn làm hỏng, lớp rầy bị đoán nhầm, và huấn luyện lại sửa được. Với mỗi ca, nhóm em so vùng chú ý trên ảnh sạch, ảnh hỏng và ảnh sau xử lý. Hình bên trái là ba ví dụ.',
             'Ở hàng thứ nhất, ảnh phân giải thấp bị dự đoán sai. Sau khi làm nét, dự đoán đúng trở lại.',
             'Ở hàng thứ hai, ảnh tương phản thấp ban đầu được dự đoán đúng, nhưng bộ chọn nhận nhầm là ảnh mờ và làm nét. Sau đó, vùng chú ý chuyển sang cành phía sau và dự đoán bị sai.',
             'Ở hàng thứ ba, tương phản quá cao làm mất chi tiết, và cả bộ chọn lẫn mô hình huấn luyện lại đều dự đoán sai.',
-            'Ba ví dụ này được chọn để minh họa, không đại diện cho toàn bộ tập test. Grad-CAM cũng chỉ định vị ở mức thô, nên nhóm em không dùng để kết luận về nguyên nhân.']))
+            'Để đo mức thay đổi, nhóm em dùng IoU giữa vùng chú ý trên ảnh hỏng và trên ảnh sạch, càng cao thì càng giống ảnh sạch. Khi bộ chọn sửa đúng, IoU tăng từ 0,44 lên 0,61, tức vùng chú ý quay về gần ảnh sạch. Khi bộ chọn làm hỏng, cả 6 ca đều do làm nét mạnh, và vùng chú ý bị kéo ra mép ảnh. Mô hình huấn luyện lại giữ vùng chú ý gần ảnh sạch hơn mô hình gốc ở 7 trên 8 nhóm ca. Với lớp rầy bị đoán nhầm, nhóm em chưa xác nhận được nguyên nhân là chú ý lệch ra mép, vì ngay trên ảnh sạch vùng chú ý đã lệch.',
+            'Mỗi loại chỉ có 6 ca, chọn theo kết quả đúng sai, nên không đại diện cho toàn bộ tập test. Grad-CAM cũng chỉ định vị ở mức thô, nên nhóm em chỉ đọc xu hướng chung, không dùng để kết luận về nguyên nhân.']))
 
 SLIDES.append(slide(4, 'Kết luận', 'Kết luận',
            'Khuyến nghị: <b>ưu tiên huấn luyện lại mô hình</b> khi có điều kiện.',
