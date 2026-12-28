@@ -62,9 +62,9 @@ tr.hl td{background:var(--pale);font-weight:800}
 .tiles img{width:100%;display:block;margin-bottom:5px}
 .big{font-size:76px;font-weight:900;line-height:1;color:#2f7059}
 .bars{display:grid;grid-template-columns:auto 1fr;gap:12px 18px;align-items:center;font-size:27px;font-variant-numeric:tabular-nums}
-.bars i{display:block;height:34px;background:#4a9c7c}.bars .v{display:flex;align-items:center;gap:12px}.bars .v b{white-space:nowrap}
+.bars i{display:block;height:34px;background:#4c78a8}.bars .v{display:flex;align-items:center;gap:12px}.bars .v b{white-space:nowrap}
 .bars span{white-space:nowrap}
-.bars i.neg{background:#905858}.bars i.gray{background:#a9bba0}
+.bars i.neg{background:#e45756}.bars i.gray{background:#bab0ac}
 .cover{color:#fff;background:#102e23}
 .cover .num{display:none}
 .cover .photos{position:absolute;top:0;right:0;width:1000px;height:1080px;display:grid;grid-template-columns:repeat(5,1fr);opacity:.95}
@@ -124,8 +124,26 @@ tr.hl td{background:var(--pale);font-weight:800}
 .k .gr .v{display:flex;align-items:center;gap:16px;font-weight:800}.k .gr small{font-weight:500;font-size:29px;color:#4b5a50}
 .k .bw{position:relative;display:block;width:300px}.k .bw u{position:absolute;top:50%;height:5px;margin-top:-2.5px;background:#10241a}
 .k .bw u::before,.k .bw u::after{content:"";position:absolute;top:-10px;width:5px;height:25px;background:#10241a}.k .bw u::before{left:0}.k .bw u::after{right:0}
-.k .fm{font:600 34px/1.7 "Times New Roman",Cambria,serif;background:#ecf6e2;border-left:8px solid var(--mid);padding:12px 22px;margin:8px 0 16px;font-style:italic}.k .fm sub{font-size:.65em}
+.k .fm{font:600 31px/1.7 "Times New Roman",Cambria,serif;background:#ecf6e2;border-left:8px solid var(--mid);padding:12px 22px;margin:8px 0 16px;font-style:italic}.k .fm sub{font-size:.65em}
 .k .box ul{font-size:31px}
-.k table.sel{font-size:32px}.k table.sel small{font-size:25px;font-weight:500;color:#4b5a50}.k table.sel td{text-align:center}.k table.sel td:first-child{text-align:left}.k .sub+ul{font-size:29px}
+.k table.sel{font-size:32px}.k table.sel small{font-size:27px;font-weight:500;color:#4b5a50}.k table.sel td{text-align:center}.k table.sel td:first-child{text-align:left}.k .sub+ul{font-size:29px}
 .k table.sel th,.k table.sel td{padding:10px 18px}.k table.sel{font-size:30px}
 .k li .use{display:block;font-size:inherit;color:#2f7059;font-weight:600}.k li .use::before{content:"→ ";font-weight:800}
+.fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 8px;font-style:italic}.fr>span{display:block;padding:0 8px}.fr>span:first-child{border-bottom:3px solid currentColor}
+.k .box .sub{margin:6px 0 0}.gray{color:#6b7a70}
+.cap{font-size:27px;color:#33584c;text-align:center;margin-top:8px;font-style:italic}
+.k .lg .box ul,.k .lg.box ul{font-size:31px}.k .lg h3{font-size:36px}
+.k .two.lg .box ul li,.k .box.lg ul li{font-size:32px}.k .two.lg .box h3,.k .box.lg h3{font-size:38px}
+.k .flow{display:flex;align-items:center;justify-content:center;gap:14px}.k .flow span{background:var(--pale);border:3px solid var(--mid);border-radius:12px;padding:6px 18px;font-weight:700}.k .flow span.on{background:var(--soft)}.k .flow i{font-style:normal;font-weight:900;color:var(--mid)}
+.k .pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;column-gap:10px}.k .pairs figure{margin:0;text-align:center}.k .pairs figure:nth-child(2n){margin-right:20px}.k .pairs img{width:100%;display:block;border:2px solid #fff}
+/* Một cỡ chữ cho toàn bộ nội dung slide. Chỉ tiêu đề, số nổi bật, nhãn RQ, chữ trong sơ đồ SVG và chỉ số dưới được khác cỡ. */
+.k{--fs:34px}
+.k>:not(.h),.k>:not(.h) :not(svg,svg *,sub,sup,.big,.big *,.qs>b){font-size:var(--fs)!important}
+.k .cap{font-style:italic;color:#33584c}.k .note{color:#4b5a50}
+.k .flow span{white-space:nowrap;padding:6px 14px}.k .flow{gap:10px}
+.k .pairs{grid-template-columns:repeat(2,250px);justify-content:center;column-gap:16px}.k .pairs figure:nth-child(2n){margin-right:0}
+.k .pairs{grid-template-columns:repeat(2,225px)}
+.k table.kt td,.k table.kt th{padding-top:11px;padding-bottom:11px}
+
+/* Tên người trình bày ở góc trái dưới */
+.who{position:absolute;left:30px;bottom:12px;font:600 26px Montserrat;color:#5f7566;z-index:5}

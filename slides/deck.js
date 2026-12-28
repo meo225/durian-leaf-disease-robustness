@@ -1,4 +1,4 @@
-const SEC=["I. Đặt bài toán","II. Dữ liệu","III. Phương pháp","IV. Kết quả","V. Thảo luận","VI. Kết luận"];
+const SEC=["I. Đặt bài toán","II. Phương pháp","III. Dữ liệu","IV. Thực nghiệm","V. Kết luận","VI. Tài liệu tham khảo"];
 const $=s=>document.querySelector(s), slides=[...document.querySelectorAll('.slide')];
 let cur=0,lastSec='';
 slides.forEach((s,i)=>{
@@ -44,6 +44,7 @@ if(location.search.includes('check'))addEventListener('load',async()=>{await doc
   slides.forEach((s,i)=>{slides.forEach(x=>x.classList.remove('on'));s.classList.add('on');s.style.transform='none';s.style.left=s.style.top='0px';
     const b=s.querySelector('.body');if(!b)return;const B=b.getBoundingClientRect();let mb=0,mr=0;
     b.querySelectorAll('*').forEach(e=>{const r=e.getBoundingClientRect();mb=Math.max(mb,r.bottom);mr=Math.max(mr,r.right);if(e.scrollWidth>e.clientWidth+2&&e.clientWidth)out.push(`${i+1}: tràn ngang ${e.tagName}.${e.className}`)});
-    out.push(`${i+1}: đáy ${Math.round(mb-B.bottom)} phải ${Math.round(mr-B.right)}`);});
+    out.push(`${i+1}: đáy ${Math.round(mb-B.bottom)} phải ${Math.round(mr-B.right)}`);
+    b.querySelectorAll('*').forEach(e=>{if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))return;const sv=e.closest('svg');let px=parseFloat(getComputedStyle(e).fontSize);if(sv&&sv.viewBox.baseVal.width)px*=sv.getBoundingClientRect().width/sv.viewBox.baseVal.width;if(px<26)out.push(`${i+1}: chữ nhỏ ${px.toFixed(0)}px "${e.textContent.trim().slice(0,40)}"`)});});
   document.querySelectorAll('.slide img').forEach(m=>{if(!m.naturalWidth)out.push('ảnh hỏng '+m.src)});
   document.title='CHECK';document.body.innerHTML='<pre id="check">'+out.join('\n')+'</pre>'});

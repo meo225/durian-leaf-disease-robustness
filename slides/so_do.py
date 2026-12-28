@@ -139,7 +139,7 @@ def quy_trinh():
 
     def badge(c, y, label):
         w = len(label) * 14 + 34
-        return f'<rect x="{c - w / 2}" y="{y}" width="{w}" height="40" rx="8" fill="#14301c"/>' + text(c, y + 28, label, 23, "#fff", 700)
+        return f'<rect x="{c - w / 2}" y="{y}" width="{w}" height="40" rx="8" fill="#14301c"/>' + text(c, y + 28, label, 24, "#fff", 700)
 
     def step(i, title, label):
         return box(left[i], 118, widths[i], 452, title, 24) + (badge(cx[i], 520, label) if label else "")
@@ -189,7 +189,7 @@ def hai_huong():
         """Bộ chọn: ba ảnh có lỗi khác nhau, mỗi ảnh được gán một cách xử lý riêng."""
         o = focus(c, y, 292, 150)
         for dx, name, tag, color in ((-100, "s_noise", "khử nhiễu", BLUE), (0, "s_blur", "làm nét", AMBER), (100, "s_lowlight", "để nguyên", GRAY)):
-            o += photo(name, c + dx, y - 22, 74) + text(c + dx, y + 48, tag, 20, color, 800)
+            o += photo(name, c + dx, y - 22, 74) + text(c + dx, y + 48, tag, 24, color, 800)
         return o
 
     def strip(c, y, names, label):
@@ -207,7 +207,7 @@ def hai_huong():
     o += "".join(go(c + left, 2 + y1, d - right) for c, d, left, right in zip(cx, cx[1:], (100, 162, 100, 100), (162, 100, 100, 82)))
     o += leaf("s_blur")(cx[0], 2 + y1) + chon(cx[1], 2 + y1) + leaf("p_blur")(cx[2], 2 + y1) + model(cx[3], 2 + y1) + output(cx[4], 2 + y1)
     o += "".join(text(c, 2 + y1 + 100, t, 28, gap=1.12) for c, t in zip(cx, ("ảnh hỏng", "Bộ chọn", "ảnh đã xử lý", "mô hình giữ nguyên", "tên bệnh")))
-    o += text(cx[3], 2 + 271, "tham số cố định", 23, FROZEN[1], 700)
+    o += text(cx[3], 2 + 271, "tham số cố định", 24, FROZEN[1], 700)
 
     o += box(2, b, W - 4, h2, "HƯỚNG 2: HUẤN LUYỆN LẠI")
     ya, yb = b + 150, b + 290
@@ -219,7 +219,7 @@ def hai_huong():
     o += "".join(elbow(left, ym, right, y, xm1) for y in (ya, yb))
     o += "".join(f'<path d="M{cx[1] + 162} {y}H{xm2}V{ym}" stroke="{ORANGE}" stroke-width="4" fill="none" stroke-linejoin="round"/>' for y in (ya, yb))
     o += go(xm2, ym, cx[2] - 100 + 0) if False else f'<path d="M{xm2} {ym}H{cx[2] - 100}" stroke="{ORANGE}" stroke-width="4" fill="none" marker-end="url(#cam)"/>'
-    o += model(cx[2], ym, LEARNED) + text(cx[2], ym + 100, "mô hình học lại", 28) + text(cx[2], ym + 130, "tham số được huấn luyện lại", 23, LEARNED[1], 700)
+    o += model(cx[2], ym, LEARNED) + text(cx[2], ym + 100, "mô hình học lại", 28) + text(cx[2], ym + 130, "tham số được huấn luyện lại", 24, LEARNED[1], 700)
     o += go(cx[2] + 100, ym, cx[3] - 100) + leaf("s_blur")(cx[3], ym) + text(cx[3], ym + 100, "dự đoán trên ảnh hỏng", 28)
     o += go(cx[3] + 100, ym, cx[4] - 82) + output(cx[4], ym) + text(cx[4], ym + 100, "tên bệnh", 28)
     return wrap(b + h2 + 2, o, "Hướng 1 sửa ảnh trước khi đưa vào mô hình giữ nguyên. Hướng 2 tách thành hai cách tạo thêm ảnh, TrivialAugment và tăng cường suy giảm, rồi cho mô hình học lại và dự đoán trên ảnh hỏng")
