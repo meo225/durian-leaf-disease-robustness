@@ -181,21 +181,48 @@ def quy_trinh():
 
 
 def hai_huong():
-    h, b = 290, 316
+    h1, h2, b = 290, 402, 318
     cx = (170, 542, 914, 1286, 1658)
-    m = 140
-    def lane(top, title, drawings, notes):
-        y = top + m
-        out = box(2, top, W - 4, h, title) + "".join(text(c, top + 240, note, 28, gap=1.12) for c, note in zip(cx, notes))
-        out += "".join(go(c + left, y, d - right) for c, d, left, right in zip(cx, cx[1:], (100, 162, 100, 100), (162, 100, 100, 82)))
-        return out + "".join(draw(c, y) for c, draw in zip(cx, drawings))
     leaf = lambda name: lambda c, y: photo(name, c, y, 140)
-    step = lambda label: lambda c, y: focus(c, y, 280, 116) + text(c, y + 11, label, 32, "#1f6b2c", 900)
-    o = lane(2, "HƯỚNG 1: XỬ LÝ ẢNH", (leaf("s_blur"), step("Bộ chọn"), leaf("p_blur"), lambda c, y: model(c, y), output), ("ảnh hỏng", "sửa theo từng ảnh", "ảnh đã xử lý", "mô hình giữ nguyên", "tên bệnh"))
-    o += lane(b, "HƯỚNG 2: HUẤN LUYỆN LẠI", (leaf("s_sach"), step("Biến đổi ảnh"), lambda c, y: model(c, y, LEARNED), leaf("s_blur"), output),
-              ("ảnh để học", "tạo thêm ảnh để học", "mô hình học lại", "đưa thẳng ảnh hỏng vào", "tên bệnh"))
-    o += text(cx[3], 2 + 271, "trọng số không đổi", 23, FROZEN[1], 700) + text(cx[2], b + 271, "trọng số được cập nhật", 23, LEARNED[1], 700)
-    return wrap(b + h + 2, o, "Hướng 1 sửa ảnh trước khi đưa vào mô hình giữ nguyên. Hướng 2 cho mô hình học lại với ảnh biến đổi, rồi đưa thẳng ảnh hỏng vào")
+
+    def chon(c, y):
+        """Bộ chọn: ba ảnh có lỗi khác nhau, mỗi ảnh được gán một cách xử lý riêng."""
+        o = focus(c, y, 292, 150)
+        for dx, name, tag, color in ((-100, "s_noise", "khử nhiễu", BLUE), (0, "s_blur", "làm nét", AMBER), (100, "s_lowlight", "để nguyên", GRAY)):
+            o += photo(name, c + dx, y - 22, 74) + text(c + dx, y + 48, tag, 20, color, 800)
+        return o
+
+    def strip(c, y, names, label):
+        """Một cách tạo thêm ảnh: dải ảnh biến đổi và tên cách đó."""
+        o = focus(c, y, 292, 96)
+        for dx, name in zip((-108, -36, 36, 108), names):
+            o += photo(name, c + dx, y, 62)
+        return o + text(c, y + 76, label, 25, "#1f6b2c", 800)
+
+    def elbow(x1, y1, x2, y2, xm):
+        return f'<path d="M{x1} {y1}H{xm}V{y2}H{x2 - 4}" stroke="{ORANGE}" stroke-width="4" fill="none" stroke-linejoin="round" marker-end="url(#cam)"/>'
+
+    y1 = 140
+    o = box(2, 2, W - 4, h1, "HƯỚNG 1: XỬ LÝ ẢNH")
+    o += "".join(go(c + left, 2 + y1, d - right) for c, d, left, right in zip(cx, cx[1:], (100, 162, 100, 100), (162, 100, 100, 82)))
+    o += leaf("s_blur")(cx[0], 2 + y1) + chon(cx[1], 2 + y1) + leaf("p_blur")(cx[2], 2 + y1) + model(cx[3], 2 + y1) + output(cx[4], 2 + y1)
+    o += "".join(text(c, 2 + y1 + 100, t, 28, gap=1.12) for c, t in zip(cx, ("ảnh hỏng", "Bộ chọn", "ảnh đã xử lý", "mô hình giữ nguyên", "tên bệnh")))
+    o += text(cx[3], 2 + 271, "tham số cố định", 23, FROZEN[1], 700)
+
+    o += box(2, b, W - 4, h2, "HƯỚNG 2: HUẤN LUYỆN LẠI")
+    ya, yb = b + 150, b + 290
+    ym = (ya + yb) // 2
+    o += leaf("s_sach")(cx[0], ym) + text(cx[0], ym + 100, "ảnh để học", 28)
+    o += strip(cx[1], ya, ("s_color_cast", "s_contrast_high", "s_glare", "s_shadow"), "TrivialAugment") + strip(cx[1], yb, ("s_noise", "s_blur", "s_lowlight", "s_jpeg"), "Tăng cường suy giảm")
+    o += text(cx[1], b + 74, "Data augmentation", 27, GREEN, 900, gap=1)
+    left, right, xm1, xm2 = cx[0] + 100, cx[1] - 162, cx[0] + 160, cx[2] - 175
+    o += "".join(elbow(left, ym, right, y, xm1) for y in (ya, yb))
+    o += "".join(f'<path d="M{cx[1] + 162} {y}H{xm2}V{ym}" stroke="{ORANGE}" stroke-width="4" fill="none" stroke-linejoin="round"/>' for y in (ya, yb))
+    o += go(xm2, ym, cx[2] - 100 + 0) if False else f'<path d="M{xm2} {ym}H{cx[2] - 100}" stroke="{ORANGE}" stroke-width="4" fill="none" marker-end="url(#cam)"/>'
+    o += model(cx[2], ym, LEARNED) + text(cx[2], ym + 100, "mô hình học lại", 28) + text(cx[2], ym + 130, "tham số được huấn luyện lại", 23, LEARNED[1], 700)
+    o += go(cx[2] + 100, ym, cx[3] - 100) + leaf("s_blur")(cx[3], ym) + text(cx[3], ym + 100, "dự đoán trên ảnh hỏng", 28)
+    o += go(cx[3] + 100, ym, cx[4] - 82) + output(cx[4], ym) + text(cx[4], ym + 100, "tên bệnh", 28)
+    return wrap(b + h2 + 2, o, "Hướng 1 sửa ảnh trước khi đưa vào mô hình giữ nguyên. Hướng 2 tách thành hai cách tạo thêm ảnh, TrivialAugment và tăng cường suy giảm, rồi cho mô hình học lại và dự đoán trên ảnh hỏng")
 
 
 def bo_chon():

@@ -111,23 +111,13 @@ RQS = qs = [('RQ1', 'Khi chất lượng ảnh suy giảm, kết quả phân lo�
       ('RQ4', 'Các kết quả trên có còn đúng khi gặp <b>kiểu ảnh hỏng mới</b> hoặc ảnh từ <b>nguồn khác</b> không?')]
 SLIDES.append(slide(0, 'Khoảng trống và câu hỏi', 'Khoảng trống và câu hỏi nghiên cứu',
            [f'<b>Bệnh lá sầu riêng:</b> các nghiên cứu như {link("DurianLSNet (2026)", DLDD)} chủ yếu nâng độ chính xác trên ảnh cùng nguồn huấn luyện',
-            f'<b>Ảnh tự nhiên:</b> {link("Pei và cộng sự (2018)", PEI)} thấy huấn luyện lại hiệu quả hơn khôi phục ảnh'],
-           '    <div class="gap"><b>Khoảng trống:</b> với bệnh lá sầu riêng, nhóm chưa tìm thấy nghiên cứu nào làm cả hai việc:<ul><li><b>Đo ảnh hưởng</b> của từng mức suy giảm chất lượng ảnh</li><li><b>So sánh</b> xử lý ảnh với huấn luyện lại</li></ul></div>\n'
+            f'<b>Ảnh tự nhiên:</b> {link("Pei và cộng sự (2018)", PEI)} ghi nhận huấn luyện lại hiệu quả hơn khôi phục ảnh'],
+           '    <div class="gap"><b>Khoảng trống:</b> với bệnh lá sầu riêng, chưa có nghiên cứu nào thực hiện cả hai nội dung:<ul><li><b>Định lượng ảnh hưởng</b> của từng mức suy giảm chất lượng ảnh</li><li><b>So sánh</b> xử lý ảnh với huấn luyện lại mô hình</li></ul></div>\n'
            '    <div class="qs">' + ''.join(f'<b>{a}</b><span>{b}</span>' for a, b in qs) + '</div>', '',
            ['Trước khi nêu câu hỏi, nhóm em trình bày khoảng trống nghiên cứu. Các nghiên cứu về bệnh lá sầu riêng mà nhóm em khảo sát chủ yếu tập trung nâng độ chính xác, và đánh giá trên ảnh cùng nguồn với ảnh huấn luyện. Trên ảnh tự nhiên, Pei và cộng sự đã so sánh khôi phục ảnh với huấn luyện lại, và thấy huấn luyện lại hiệu quả hơn.',
             'Trong phạm vi tài liệu đã khảo sát, nhóm em chưa tìm thấy nghiên cứu nào trên lá sầu riêng vừa đo ảnh hưởng theo từng mức suy giảm, vừa so sánh hai hướng khắc phục này. Từ khoảng trống đó, đồ án đặt ra bốn câu hỏi.',
             'Câu thứ nhất đo mức ảnh hưởng của chất lượng ảnh. Câu thứ hai so sánh xử lý ảnh với huấn luyện lại. Câu thứ ba xét riêng hướng xử lý ảnh, xem việc chọn kỹ thuật theo từng ảnh có hơn dùng một kỹ thuật cố định hay không.',
             'Câu thứ tư được bổ sung sau giữa kỳ, nhằm kiểm tra các kết quả trên với kiểu ảnh hỏng chưa học và với một nguồn ảnh khác.']))
-
-SLIDES.append(slide(0, 'Phương pháp nghiên cứu', 'Phương pháp nghiên cứu',
-           '',
-           quy_trinh(),
-           ['<b>Macro F1</b>: F1 tính riêng cho từng lớp bệnh rồi lấy trung bình, càng gần 1 càng tốt',
-            'ECE: độ lệch giữa độ tin cậy và tỉ lệ đúng của mô hình, càng gần 0 càng tốt'],
-           ['Đây là phương pháp nghiên cứu của đồ án, đọc từ trái sang phải. Các nhãn RQ cho biết mỗi câu hỏi được trả lời ở bước nào.',
-            'Từ bộ DurianLDD, nhóm em gom các ảnh gần trùng rồi chia thành tập train, validation và test. Tiếp theo, nhóm em tạo 42 điều kiện ảnh hỏng để đo mức ảnh hưởng.',
-            'Sau đó quy trình tách thành hai nhánh. Nhánh trên là xử lý ảnh: bộ chọn xử lý từng ảnh rồi đưa vào mô hình giữ nguyên. Nhánh dưới là huấn luyện lại mô hình bằng TrivialAugment hoặc tăng cường suy giảm.',
-            'Hai nhánh được đánh giá trên cùng 888 ảnh test. Độ đo chính là macro F1, tức trung bình F1 của năm lớp, nên mỗi lớp có trọng số như nhau. Độ đo phụ là ECE, cho biết độ tin cậy của mô hình có sát với tỉ lệ dự đoán đúng hay không. Bước cuối kiểm chứng kết quả với kiểu ảnh hỏng chưa học và với một nguồn ảnh khác.']))
 
 SLIDES.append(slide(1, 'Dữ liệu', 'Dữ liệu thực nghiệm',
            'Hai bộ ảnh lá sầu riêng tại Việt Nam, lấy từ <b>hai nguồn khác nhau</b>.',
@@ -153,59 +143,84 @@ SLIDES.append(slide(1, '42 điều kiện ảnh hỏng', 'Tạo ảnh hỏng có
             'Hạn chế của cách làm này là ảnh hỏng được mô phỏng, nên chưa chắc phản ánh đúng ảnh hỏng ngoài thực địa.',
             'Ngoài 14 kiểu trên, nhóm em giữ riêng 4 kiểu từ ImageNet-C, không dùng khi huấn luyện, để trả lời câu hỏi thứ tư.']))
 
+SLIDES.append(slide(2, 'Phương pháp nghiên cứu', 'Phương pháp nghiên cứu',
+           '',
+           quy_trinh(),
+           '',
+           ['Đây là phương pháp nghiên cứu của đồ án, đọc từ trái sang phải. Các nhãn RQ cho biết mỗi câu hỏi được trả lời ở bước nào.',
+            'Từ bộ DurianLDD, nhóm em gom các ảnh gần trùng rồi chia thành tập train, validation và test. Tiếp theo, nhóm em tạo 42 điều kiện ảnh hỏng để đo mức ảnh hưởng.',
+            'Sau đó quy trình tách thành hai nhánh. Nhánh trên là xử lý ảnh: bộ chọn xử lý từng ảnh rồi đưa vào mô hình giữ nguyên. Nhánh dưới là huấn luyện lại mô hình bằng TrivialAugment hoặc tăng cường suy giảm.',
+            'Hai nhánh được đánh giá trên cùng 888 ảnh test. Độ đo chính là macro F1, tức trung bình F1 của năm lớp, nên mỗi lớp có trọng số như nhau. Độ đo phụ là ECE, cho biết độ tin cậy của mô hình có sát với tỉ lệ dự đoán đúng hay không. Bước cuối kiểm chứng kết quả với kiểu ảnh hỏng chưa học và với một nguồn ảnh khác.']))
+
 SLIDES.append(slide(2, 'Hai hướng tiếp cận', 'Hai hướng tiếp cận: xử lý ảnh và huấn luyện lại mô hình',
-           'Hai hướng can thiệp ở <b>hai vị trí khác nhau</b>, đánh dấu bằng nền xanh lá.',
+           '',
            hai_huong(),
-           [f'Hướng 2, cách 1: {link("<b>TrivialAugment</b>", TA)}, biến đổi ảnh ngẫu nhiên',
-            'Hướng 2, cách 2: <b>tăng cường suy giảm</b>, học trước các kiểu ảnh hỏng'],
+           '',
            ['Nhóm em so sánh hai hướng khắc phục, khác nhau ở vị trí can thiệp.',
             'Ở hướng thứ nhất, ảnh hỏng được bộ chọn xử lý trước khi phân loại. Mô hình được giữ nguyên, trọng số không thay đổi.',
             'Ở hướng thứ hai, phép biến đổi được áp dụng lên ảnh huấn luyện và mô hình được huấn luyện lại, nên trọng số thay đổi, thể hiện bằng mũi tên vòng trên sơ đồ. Khi dự đoán, ảnh hỏng được đưa thẳng vào mô hình.',
             'Hướng thứ hai có hai phương án. TrivialAugment chọn ngẫu nhiên một phép biến đổi tổng quát cho mỗi ảnh. Tăng cường suy giảm dùng chính 14 kiểu ảnh hỏng vừa trình bày.']))
 
 SLIDES.append(slide(2, 'Bộ chọn', 'Bộ chọn xử lý ảnh thích ứng',
-           'Bộ chọn <b>đo chất lượng ảnh</b> trước, rồi chọn một trong ba cách xử lý.',
+           'Bộ chọn <b>đo các đặc trưng chất lượng</b> của ảnh, rồi chọn một trong ba cách xử lý: khử nhiễu, làm nét hoặc giữ nguyên.',
            bo_chon(),
-           ['<b class="r">Chọn nhầm còn hại hơn để yên:</b> làm nét ảnh nhiễu khiến hạt nhiễu rõ hơn',
-            'Vì vậy, <b>nhiễu được xét trước</b>'],
+           ['<b class="r">Áp dụng sai kỹ thuật làm giảm chất lượng ảnh:</b> làm nét ảnh nhiễu sẽ khuếch đại nhiễu',
+            'Do đó, quy tắc về <b>nhiễu được kiểm tra trước tiên</b>'],
            ['Bộ chọn là một tập luật, không phải mô hình học sâu. Với mỗi ảnh, bộ chọn đo mức nhiễu, độ sáng và độ mờ, rồi xét lần lượt ba trường hợp.',
             'Nếu ảnh có nhiễu cao và đủ sáng, bộ chọn khử nhiễu bằng lọc song phương. Nếu ảnh mờ và ít nhiễu, bộ chọn làm nét bằng unsharp mask. Các trường hợp còn lại được giữ nguyên.',
             'Điều kiện nhiễu được xét trước vì làm nét sẽ khuếch đại nhiễu. Trong thí nghiệm, làm nét mạnh khiến macro F1 trên ảnh nhiễu giảm 0,38.',
             '<i>Nếu thầy hỏi ngưỡng:</i> khử nhiễu khi mức nhiễu từ 0,0106 và độ sáng từ 0,3078. Làm nét khi phương sai MSCN không quá 0,180 và mức nhiễu không quá 0,0034. Bốn ngưỡng đều được chọn trên validation.']))
 
-SLIDES.append(slide(3, 'Mô hình tham chiếu', 'Lựa chọn mô hình tham chiếu',
-           ['Trên ảnh sạch, ba mạng <b>gần như ngang điểm</b>',
-            'Tiêu chí chọn là <b>mức giảm khi ảnh bị hỏng</b>'],
-           '''    <table class="kt"><tr><th>Mô hình</th><th style="width:330px">F1 trên ảnh sạch</th><th style="width:900px">F1 mất đi khi ảnh hỏng (càng ngắn càng tốt)</th></tr>
+SLIDES.append(slide(2, 'Mô hình tham chiếu', 'Lựa chọn mô hình tham chiếu',
+           ['Trên ảnh sạch, ba kiến trúc có <b>F1 tương đương</b>',
+            'Tiêu chí chọn là <b>mức suy giảm khi ảnh bị hỏng</b>'],
+           '''    <table class="kt"><tr><th>Mô hình</th><th style="width:330px">F1 trên ảnh sạch</th><th style="width:900px">Mức giảm F1 khi ảnh hỏng (càng thấp càng tốt)</th></tr>
 ''' + ''.join(f'      <tr{h}><td>{a}</td><td>{f}</td><td><div class="bars" style="display:block"><div class="v"><i class="{c}" style="width:{w * 2300:.0f}px"></i><b>{t}</b></div></div></td></tr>\n'
               for a, f, w, t, c, h in ((link('Swin-Tiny', SWIN), '0,962', .136, '0,136', '', ' class="hot"'), ('ConvNeXt-Tiny', '0,964', .219, '0,219', 'gray', ''), ('ResNet-50', '0,964', .260, '0,260', 'gray', ''))) + '''    </table>
-    <div class="note">Ảnh sạch: tập test. Mức mất đi: tập validation, 5 kiểu ảnh hỏng, trung bình 3 lần chạy.</div>''',
-           ['<b>Swin-Tiny</b> giảm ít nhất nên được chọn',
-            'MobileNetV3-Small (0,937) và HOG + SVM (0,407) kém hơn ngay trên ảnh sạch'],
+    <div class="note">Ảnh sạch: tập test. Mức giảm: tập validation, 5 kiểu ảnh hỏng, trung bình 3 lần chạy.</div>''',
+           ['<b>Swin-Tiny</b> có mức giảm thấp nhất nên được chọn',
+            'MobileNetV3-Small (0,937) và HOG + SVM (0,407) thấp hơn ngay trên ảnh sạch'],
            ['Trước khi so sánh hai hướng, nhóm em chọn một mô hình tham chiếu.',
             'Trên ảnh sạch của tập test, ba mạng đạt từ 0,962 đến 0,964. Khoảng tin cậy của chúng chồng lên nhau, nên không xếp hạng được bằng tiêu chí này.',
             'Do đó, nhóm em xét thêm mức giảm trên 5 kiểu ảnh hỏng, đo trên validation và lấy trung bình 3 lần chạy. Swin-Tiny giảm 0,136, thấp hơn ConvNeXt-Tiny với 0,219 và ResNet-50 với 0,260, nên được chọn.',
             'MobileNetV3-Small và HOG kết hợp SVM có điểm trên ảnh sạch thấp hơn nên không được chọn. Các kết quả tiếp theo đều dùng kiến trúc Swin-Tiny.']))
 
+SLIDES.append(slide(2, 'Độ đo đánh giá', 'Độ đo đánh giá: macro F1 và ECE',
+           'Hai độ đo được dùng xuyên suốt phần kết quả.',
+           '''    <div class="two" style="grid-template-columns:1fr 1fr;gap:40px;align-items:stretch">
+      <div class="box"><h3>Macro F1: độ chính xác theo từng lớp bệnh</h3>
+        <div class="fm">F1<sub>c</sub> = 2 · P<sub>c</sub> · R<sub>c</sub> / (P<sub>c</sub> + R<sub>c</sub>)<br>Macro F1 = (F1<sub>1</sub> + … + F1<sub>5</sub>) / 5</div>
+        <ul><li><b>P</b>: trong số ảnh đoán là lớp c, bao nhiêu ảnh đúng</li><li><b>R</b>: trong số ảnh thật sự thuộc lớp c, bao nhiêu ảnh được nhận ra</li><li><b>Ví dụ</b>: F1 của 5 lớp là 0,97; 0,95; 0,98; 0,96; 0,94 thì macro F1 = 0,96</li></ul></div>
+      <div class="box"><h3>ECE: độ tin cậy của mô hình có sát thực tế không</h3>
+        <div class="fm">ECE = Σ<sub>b</sub> (n<sub>b</sub> / N) · | đúng<sub>b</sub> − tin cậy<sub>b</sub> |</div>
+        <ul><li>Chia ảnh thành <b>15 nhóm</b> theo độ tin cậy cao nhất của mô hình; n<sub>b</sub> là số ảnh của nhóm</li><li><b>Ví dụ</b>: 100 ảnh mô hình tin 90%, nhưng chỉ đúng 80 ảnh thì nhóm này lệch |0,80 − 0,90| = <b class="r">0,10</b></li><li>ECE là trung bình có trọng số của độ lệch ở các nhóm</li></ul></div>
+    </div>''',
+           ['<b>Macro F1</b> càng gần 1 càng tốt, mỗi lớp có trọng số như nhau',
+            '<b>ECE</b> càng gần 0 càng tốt: mô hình tin bao nhiêu thì đúng chừng đó'],
+           ['Trước khi trình bày kết quả, nhóm em nêu hai độ đo được dùng.',
+            'Macro F1 tính F1 riêng cho từng lớp bệnh rồi lấy trung bình. F1 của một lớp là trung bình điều hòa của precision và recall. Precision là tỉ lệ ảnh đúng trong số ảnh được dự đoán thuộc lớp đó, recall là tỉ lệ ảnh của lớp đó được nhận ra. Mỗi lớp có trọng số như nhau nên lớp ít ảnh không bị lấn át.',
+            'ECE đo mức độ sai lệch giữa độ tin cậy mô hình báo và tỉ lệ đúng thực tế. Nhóm em chia ảnh thành 15 khoảng đều theo độ tin cậy cao nhất, tính độ lệch giữa tỉ lệ đúng và độ tin cậy trung bình ở mỗi khoảng, rồi lấy trung bình có trọng số theo số ảnh. Ví dụ, nếu 100 ảnh được mô hình tin 90% nhưng chỉ đúng 80 ảnh thì khoảng này lệch 0,10.',
+            'ECE càng gần 0 thì độ tin cậy mô hình báo càng đáng tin. Độ đo này chỉ cho biết mức hiệu chỉnh, không thay cho độ chính xác.']))
+
 SLIDES.append(slide(3, 'RQ1: ảnh hưởng của chất lượng ảnh', 'Ảnh hưởng của chất lượng ảnh đến kết quả phân loại',
            ['Macro F1 trung bình trên 42 điều kiện: 0,962 → <b class="r">0,869</b>',
             '<b>34/42</b> điều kiện giảm có ý nghĩa thống kê'],
            '''    <div class="two" style="grid-template-columns:1160px 1fr;gap:60px;align-items:center">
-      <div class="col"><div class="sub">F1 mất đi ở mức nặng: 5 kiểu hại nhất và kiểu nhẹ nhất</div>''' + bars(
+      <div class="col"><div class="sub">Mức giảm macro F1 ở mức nặng: 5 kiểu ảnh hưởng nhiều nhất và kiểu ít nhất</div>''' + bars(
                [('Nén JPEG', .375, '0,375', 'neg'), ('Mờ', .304, '0,304', 'neg'), ('Quá sáng', .259, '0,259', 'neg'), ('Mờ chuyển động', .204, '0,204', 'neg'), ('Nhiễu', .196, '0,196', 'neg'), ('Tương phản thấp', .011, '0,011', 'gray')], 1750, 300, 'gon') + '''</div>
-      <div><div class="big xxl r" style="margin-bottom:0">9%</div>là số lá bị rầy mà mô hình còn nhận ra khi ảnh mờ nặng</div>
+      <div><div class="big xxl r" style="margin-bottom:0">9%</div>là tỉ lệ nhận đúng lá bị rầy (recall) khi ảnh mờ nặng</div>
     </div>''',
-           'Dấu hiệu nhỏ như vết rầy chích <b>dễ bị bỏ sót nhất</b>, có thể do mất chi tiết khi ảnh mờ.',
+           'Lá bị rầy <b>chịu ảnh hưởng lớn nhất</b>; một giải thích khả dĩ là chi tiết nhỏ bị mất khi ảnh mờ (chưa kiểm chứng).',
            ['Với câu hỏi thứ nhất, macro F1 trung bình trên 42 điều kiện là 0,869, giảm 0,093 so với 0,962 trên ảnh sạch. Có 34 trên 42 điều kiện giảm có ý nghĩa thống kê, theo kiểm định McNemar với hiệu chỉnh Holm.',
             'Mức giảm khác nhau giữa các kiểu. Ở mức nặng, nén JPEG giảm nhiều nhất với 0,375, tiếp theo là mờ với 0,304. Tương phản thấp chỉ giảm 0,011 và không có ý nghĩa thống kê. Thứ tự này phụ thuộc vào các mức mà nhóm em đã chọn cho từng kiểu.',
             'Xét theo lớp, lá bị rầy chịu ảnh hưởng lớn nhất khi ảnh mờ. Ở mức mờ nặng, tỉ lệ nhận ra lớp này giảm từ khoảng 97% còn 9%. Một cách giải thích hợp lý là vết chích nhỏ bị mất chi tiết khi ảnh mờ, nhưng nhóm em chưa kiểm chứng trực tiếp nguyên nhân này.'], 'RQ1'))
 
 SLIDES.append(slide(3, 'Nhầm lẫn theo lớp', 'Ảnh hỏng làm mô hình nhầm lớp bệnh nào',
            ['Hàng thật, cột dự đoán: <b>càng đậm ở đường chéo càng đúng</b>',
-            'Lá bị rầy và đốm tảo mất nhiều nhất; lá khỏe gần như không đổi'],
+            'Lá bị rầy và đốm tảo giảm nhiều nhất; lá khỏe gần như không đổi'],
            '''    <img class="fig" src="assets/img/cm_top.png" style="width:1060px;padding:8px" alt="Ma trận nhầm lẫn trên ảnh sạch và trên 42 điều kiện ảnh hỏng">''',
            ['Tỉ lệ đúng của lá bị rầy giảm từ 97% xuống 79%, của đốm tảo từ 92% xuống 80%',
-            'Phần lớn lỗi rơi vào <b>Phomopsis</b>: 13% ảnh đốm tảo và 9% ảnh bị rầy bị đoán nhầm thành lớp này'],
+            'Phần lớn lỗi rơi vào <b>Phomopsis</b>: 13% ảnh đốm tảo và 9% ảnh bị rầy bị phân loại nhầm thành lớp này'],
            ['Hình này bổ sung cho câu hỏi thứ nhất bằng cách chỉ ra mô hình nhầm lớp nào. Bên trái là ảnh sạch, bên phải là gộp cả 42 điều kiện ảnh hỏng, mỗi hàng là lớp thật và mỗi cột là lớp được dự đoán.',
             'Lá khỏe và lá cháy gần như không đổi, lần lượt 98% còn 97% và 96% còn 89%. Lá bị rầy giảm từ 97% còn 79%, đốm tảo từ 92% còn 80%.',
             'Phần lớn lỗi dồn về lớp Phomopsis: 13% ảnh đốm tảo và 9% ảnh bị rầy bị đoán nhầm thành lớp này. Đây là mô tả kết quả, nhóm em chưa kiểm chứng nguyên nhân, ví dụ vì sao Phomopsis là lớp bị nhầm vào nhiều nhất.',
@@ -214,13 +229,13 @@ SLIDES.append(slide(3, 'Nhầm lẫn theo lớp', 'Ảnh hỏng làm mô hình n
 SLIDES.append(slide(3, 'RQ3: hiệu quả của bộ chọn', 'Hiệu quả của bộ chọn xử lý theo từng ảnh',
            'Ba cách xử lý ảnh được so với việc để nguyên ảnh, trên cùng mô hình tham chiếu.',
            '''    <div class="gain">
-      <div class="gr"><span>Một kỹ thuật cố định (gamma)</span><div class="v"><i style="width:14px"></i>+0,001 <small>chưa khác với để nguyên ảnh</small></div></div>
+      <div class="gr"><span>Một kỹ thuật cố định (gamma)</span><div class="v"><i style="width:14px"></i>+0,001 <small>không khác biệt có ý nghĩa so với để nguyên ảnh</small></div></div>
       <div class="gr hot"><span><b>Bộ chọn theo từng ảnh</b></span><div class="v"><div class="bw"><i style="width:238px"></i><u style="left:196px;width:84px"></u></div><span class="r">+0,017</span> <small>đoạn đen: khoảng tin cậy 95%, 0,014 đến 0,020</small></div></div>
-      <div class="gr"><span>Mốc lý tưởng (biết trước kiểu ảnh hỏng)</span><div class="v"><i style="width:280px"></i>+0,020 <small>không triển khai được</small></div></div>
+      <div class="gr"><span>Mốc lý tưởng (biết trước kiểu ảnh hỏng)</span><div class="v"><i style="width:280px"></i>+0,020 <small>không áp dụng được trong thực tế</small></div></div>
     </div>
-    <div class="note">Mức tăng macro F1 so với để nguyên ảnh (0,869), trung bình 42 điều kiện, tập test. Khoảng tin cậy 95% là khoảng chứa mức tăng thật với độ tin cậy 95%; khoảng này không chứa 0 nên mức tăng có ý nghĩa thống kê.</div>''',
-           ['Bộ chọn đạt khoảng <b>86%</b> mức lý tưởng, rõ nhất ở ảnh mờ và nhiễu',
-            'Khi nhầm ảnh bóng đổ hoặc tương phản thấp là ảnh mờ, điểm <b>giảm khoảng 0,01</b>'],
+    <div class="note">Mức tăng macro F1 so với để nguyên ảnh (0,869), trung bình 42 điều kiện, tập test. Khoảng tin cậy 95% tính bằng bootstrap theo ảnh; khoảng không chứa 0 thì mức tăng có ý nghĩa thống kê.</div>''',
+           ['Bộ chọn đạt khoảng <b>86%</b> mức cải thiện của mốc lý tưởng, rõ nhất với ảnh mờ và nhiễu',
+            'Phân loại nhầm ảnh bóng đổ hoặc tương phản thấp thành ảnh mờ làm macro F1 <b>giảm khoảng 0,01</b>'],
            ['Với câu hỏi thứ ba, nhóm em so sánh ba cách xử lý ảnh trên cùng mô hình tham chiếu.',
             'Khi áp dụng một kỹ thuật cho mọi ảnh, gamma cho kết quả cao nhất nhưng chỉ tăng 0,001, chưa phân biệt được với việc để nguyên ảnh.',
             'Bộ chọn tăng 0,017, với khoảng tin cậy 95% từ 0,014 đến 0,020, và không làm giảm điểm trên ảnh sạch. Mức tăng này có ý nghĩa thống kê nhưng nhỏ.',
@@ -229,12 +244,12 @@ SLIDES.append(slide(3, 'RQ3: hiệu quả của bộ chọn', 'Hiệu quả củ
             '<i>Nếu thầy hỏi đây có phải giới hạn tuyệt đối không:</i> không. Nếu dùng nhãn thật để chọn cách tốt nhất cho từng ảnh, macro F1 đạt 0,925. Mốc này không triển khai được vì cần biết trước đáp án, nhưng cho thấy về lý thuyết vẫn còn khả năng cải thiện.'], 'RQ3'))
 
 SLIDES.append(slide(3, 'RQ2: so sánh hai hướng', 'So sánh hiệu quả của huấn luyện lại và xử lý ảnh',
-           'Huấn luyện lại có mức tăng gấp khoảng <b>2,6 đến 4 lần</b> bộ chọn.',
+           'Mức tăng của huấn luyện lại cao gấp khoảng <b>2,6 đến 4 lần</b> bộ chọn.',
            '    ' + bars([('Tăng cường suy giảm', .070, '<span class="r">+0,070</span> <small>0,898 → 0,968</small>', ''), ('TrivialAugment', .045, '+0,045 <small>0,898 → 0,943</small>', ''),
                        ('Bộ chọn (xử lý ảnh)', .017, '+0,017 <small>0,869 → 0,886</small>', 'gray')], 12500, 430, 'xl') + '''
     <div class="note">Trung bình 42 điều kiện, tập test. Mỗi hướng so với mô hình gốc của riêng nó; huấn luyện lại lấy trung bình 3 lần chạy.</div>''',
-           ['Hiệu quả nhất là <b>học trước đúng kiểu ảnh hỏng</b> sẽ gặp',
-            'Đính chính số giữa kỳ: +0,096 thành <b>+0,070</b> khi so trong cùng cấu hình'],
+           ['Hiệu quả cao nhất khi <b>huấn luyện đúng các kiểu ảnh hỏng</b> sẽ gặp lúc kiểm tra',
+            'Hiệu chỉnh số liệu giữa kỳ: +0,096 thành <b>+0,070</b> khi so sánh trong cùng cấu hình huấn luyện'],
            ['Với câu hỏi thứ hai, cả hai phương án huấn luyện lại đều có mức tăng lớn hơn bộ chọn. TrivialAugment tăng 0,045, tăng cường suy giảm tăng 0,070, còn bộ chọn tăng 0,017.',
             'Mỗi phương án huấn luyện lại được chạy 3 lần. Nhóm em chỉ kết luận khi chênh lệch lớn hơn 2,5 lần độ lệch chuẩn giữa các lần chạy, và cả hai mức tăng đều đạt điều kiện này.',
             'Kết quả của tăng cường suy giảm được đo trên chính 14 kiểu đã dùng khi huấn luyện, nên đây là điều kiện thuận lợi cho phương án này. Trường hợp kiểu ảnh hỏng chưa học được trình bày ở slide sau.',
@@ -244,9 +259,9 @@ SLIDES.append(slide(3, 'RQ2: so sánh hai hướng', 'So sánh hiệu quả củ
 SLIDES.append(slide(3, 'Tổng hợp các hệ thống', 'Tổng hợp sáu hệ thống trên kiểu ảnh hỏng đã học và chưa học',
            'Macro F1 trên tập test. Huấn luyện lại lấy trung bình 3 lần chạy, khoảng ngang là độ lệch chuẩn.',
            '''    <img class="fig" src="assets/img/he_thong.png" style="width:1380px;padding:8px" alt="Macro F1 của sáu hệ thống trên 14 họ đã thấy và 4 họ chưa thấy">''',
-           ['Thứ tự giữ nguyên ở cả hai nhóm: <b>huấn luyện lại &gt; bộ chọn &gt; để nguyên ảnh</b>',
+           ['Thứ tự được duy trì ở cả hai nhóm: <b>huấn luyện lại &gt; bộ chọn &gt; để nguyên ảnh</b>',
             'Trên 4 kiểu chưa học, khoảng cách <b>thu hẹp</b>: 0,921 đến 0,927 so với 0,861 của bộ chọn',
-            'Giữa tăng cường suy giảm và TrivialAugment <b>chưa phân biệt được</b>'],
+            'Giữa tăng cường suy giảm và TrivialAugment <b>chưa có khác biệt có ý nghĩa</b>'],
            ['Hình này gom lại kết quả của câu hỏi thứ hai và phần đầu của câu hỏi thứ tư. Bên trái là 14 kiểu ảnh hỏng đã dùng khi huấn luyện, bên phải là 4 kiểu chưa học.',
             'Trên 14 kiểu đã học, thứ tự từ thấp đến cao là: để nguyên ảnh 0,869, bộ chọn 0,886, mô hình huấn luyện lại thường 0,898, TrivialAugment 0,943 và tăng cường suy giảm 0,968. Hai mốc 0,869 và 0,898 thuộc hai mô hình khác cấu hình, nên mỗi hướng chỉ so với mốc của riêng nó.',
             'Trên 4 kiểu chưa học, thứ tự được giữ nguyên nhưng khoảng cách nhỏ hơn: bộ chọn 0,861, baseline 0,897, TrivialAugment 0,927 và tăng cường suy giảm 0,921. Hai phương án huấn luyện lại không phân biệt được với nhau trên nhóm này.',
@@ -258,26 +273,26 @@ SLIDES.append(slide(3, 'RQ4: kiểu ảnh hỏng mới', 'Khả năng tổng qu�
       <table class="kt"><tr><th style="width:420px">Mức tăng macro F1</th><th>TrivialAugment</th><th>Tăng cường suy giảm</th></tr>
       <tr><td>14 kiểu đã học</td><td>+0,045</td><td>+0,070</td></tr>
       <tr class="hot"><td>4 kiểu chưa học</td><td>+0,030</td><td>+0,024 *</td></tr>
-      <tr><td>Nếu bỏ tuyết ra</td><td>+0,040</td><td>+0,045</td></tr></table>
+      <tr><td>Loại kiểu tuyết</td><td>+0,040</td><td>+0,045</td></tr></table>
   ''' + tiles([('u_brightness', 'Độ sáng'), ('u_impulse', 'Nhiễu xung'), ('u_motion', 'Mờ chuyển động'), ('u_snow', '<span class="r">Tuyết</span>')], 2, 'gap:10px 14px;width:360px;margin:0 auto;font-size:26px') + '''
     </div>
-    <div class="note">* Chưa đủ căn cứ để kết luận là tăng thật. Dòng cuối là phân tích thêm sau khi đã có kết quả.</div>''',
+    <div class="note">* Chưa đủ bằng chứng thống kê để kết luận mức tăng. Dòng cuối là phân tích bổ sung sau khi đã có kết quả (post hoc).</div>''',
            ['Mức tăng <b>nhỏ hơn</b> so với các kiểu đã học',
-            '<b>Tuyết</b> kéo điểm xuống nhiều, nhưng không có ở vườn sầu riêng'],
+            '<b>Tuyết</b> làm giảm điểm nhiều nhất, và không phải điều kiện thực tế ở vườn sầu riêng'],
            ['Phần đầu của câu hỏi thứ tư xét 4 kiểu ảnh hỏng không có trong tăng cường suy giảm: độ sáng, nhiễu xung, mờ chuyển động và tuyết, lấy từ ImageNet-C.',
             'Mức tăng giảm xuống ở cả hai phương án. TrivialAugment tăng 0,030 và đạt ngưỡng kết luận. Tăng cường suy giảm tăng 0,024 nhưng chưa đạt ngưỡng, nên nhóm em chưa kết luận phương án này có hiệu quả trên cả 4 kiểu.',
             'Khi xét từng kiểu, ảnh tuyết có kết quả thấp nhất. Nếu bỏ tuyết, mức tăng lần lượt là 0,040 và 0,045. Đây là phân tích bổ sung sau khi đã có kết quả, không nằm trong kế hoạch ban đầu, nên chỉ có giá trị tham khảo. Kết quả chính vẫn là kết quả trên đủ 4 kiểu.',
             'Riêng bộ chọn chỉ có lợi rõ với mờ chuyển động, tăng 0,046, và làm giảm 0,010 với nhiễu xung.'], 'RQ4'))
 
 SLIDES.append(slide(3, 'RQ4: nguồn ảnh khác', 'Khả năng tổng quát hóa sang nguồn ảnh khác',
-           'Mô hình học từ DurianLDD, chấm thẳng trên ảnh Mendeley với <b>4 lớp chung</b>.',
+           'Mô hình học từ DurianLDD, đánh giá trực tiếp trên ảnh Mendeley với <b>4 lớp chung</b>.',
            '''    <div class="two" style="grid-template-columns:600px 1fr;gap:70px;align-items:center">
       <div><div class="hot" style="padding:10px 22px"><div class="big xxl" style="margin-bottom:0;font-size:110px">0,969<br><span class="r">→ 0,756</span></div></div><div style="margin-top:22px">macro F1 của mô hình gốc</div></div>
-      <div class="col"><div class="sub">Macro F1 trên Mendeley: cách nào cũng quanh 0,75 đến 0,77</div>''' + bars(
-               [('Để nguyên ảnh', .756, '0,756', 'gray'), ('Bộ chọn', .748, '0,748', 'gray'), ('Huấn luyện thường', .749, '0,749', 'gray'), ('TrivialAugment', .770, '0,770', 'gray'), ('Tăng cường suy giảm', .764, '0,764', 'gray')], 740, 400, 'gon') + '''</div>
+      <div class="col"><div class="sub">Macro F1 trên Mendeley: các phương pháp đều trong khoảng 0,75 đến 0,77</div>''' + bars(
+               [('Để nguyên ảnh', .756, '0,756', 'gray'), ('Bộ chọn', .748, '0,748', 'gray'), ('Huấn luyện thông thường', .749, '0,749', 'gray'), ('TrivialAugment', .770, '0,770', 'gray'), ('Tăng cường suy giảm', .764, '0,764', 'gray')], 700, 470, 'gon') + '''</div>
     </div>''',
-           ['<b>Chưa cách nào</b> khắc phục được việc đổi nguồn ảnh',
-            'Khi làm lại từ đầu trên Mendeley, thứ tự các cách giữ nguyên, <b>4/5 kỳ vọng</b> được lặp lại'],
+           ['<b>Chưa phương pháp nào</b> khắc phục được sự chênh lệch giữa hai nguồn ảnh',
+            'Khi lặp lại toàn bộ quy trình trên Mendeley, thứ tự các phương pháp được giữ nguyên và <b>4/5 kỳ vọng</b> ghi trước được tái lập'],
            ['Phần thứ hai của câu hỏi này xét nguồn ảnh khác. Mô hình huấn luyện trên DurianLDD được đánh giá trực tiếp trên 1.676 ảnh Mendeley thuộc 4 lớp chung.',
             'Macro F1 của mô hình tham chiếu là 0,756, so với 0,969 trên validation của DurianLDD với cùng 4 lớp. Mức giảm này gồm cả ảnh hưởng của việc ảnh Mendeley đã được tách nền, và nhóm em chưa tách riêng được hai yếu tố.',
             'Không phương án nào khắc phục được mức giảm. Bộ chọn làm điểm giảm thêm 0,007, cho thấy các ngưỡng không còn phù hợp với nguồn ảnh mới. Hai phương án huấn luyện lại cao hơn mô hình huấn luyện thường 0,016 và 0,021, nhưng chưa đủ căn cứ kết luận.',
@@ -288,7 +303,7 @@ SLIDES.append(slide(4, 'Phân tích lỗi', 'Phân tích lỗi bằng Grad-CAM',
             'Ba ví dụ đều là lá bị rầy, ảnh hỏng ở mức nặng'],
            '''    <div class="two" style="grid-template-columns:690px 1fr;gap:60px">
       <img class="fig" src="assets/img/gradcam.jpg" style="width:690px;margin:0;padding:6px" alt="Grad-CAM trên ba ảnh lá bị rầy">
-      <div class="gc"><div><b style="color:#1f6b2c">Xử lý có ích</b><br>Ảnh phân giải thấp được làm nét, nhờ vậy mô hình đoán đúng trở lại.</div><div><b class="r">Xử lý gây hại</b><br>Ảnh tương phản thấp bị nhầm là ảnh mờ. Sau khi làm nét, mô hình nhìn sang cành cây và đoán sai.</div><div><b>Không phục hồi được</b><br>Tương phản quá cao đã xóa mất chi tiết, nên cách nào cũng đoán sai.</div></div>
+      <div class="gc"><div><b style="color:#1f6b2c">Xử lý có ích</b><br>Ảnh phân giải thấp được làm nét, nên mô hình dự đoán đúng trở lại.</div><div><b class="r">Xử lý gây hại</b><br>Ảnh tương phản thấp bị bộ chọn nhận nhầm là ảnh mờ. Sau khi làm nét, vùng chú ý chuyển sang cành cây và dự đoán sai.</div><div><b>Không phục hồi được</b><br>Tương phản quá cao đã xóa mất chi tiết, nên cả hai phương pháp đều dự đoán sai.</div></div>
     </div>''', '',
            ['Để phân tích các trường hợp bộ chọn xử lý đúng và sai, nhóm em dùng Grad-CAM. Vùng màu đỏ là vùng có ảnh hưởng lớn đến dự đoán.',
             'Ở hàng thứ nhất, ảnh phân giải thấp bị dự đoán sai. Sau khi làm nét, dự đoán đúng trở lại.',
@@ -297,9 +312,9 @@ SLIDES.append(slide(4, 'Phân tích lỗi', 'Phân tích lỗi bằng Grad-CAM',
             'Ba ví dụ này được chọn để minh họa, không đại diện cho toàn bộ tập test. Grad-CAM cũng chỉ định vị ở mức thô, nên nhóm em không dùng để kết luận về nguyên nhân.']))
 
 SLIDES.append(slide(5, 'Kết luận', 'Kết luận và hướng phát triển',
-           'Khi có điều kiện, <b>nên huấn luyện lại mô hình</b>.',
-           '''    <div class="qs sm"><b>RQ1</b><span>Ảnh hỏng làm macro F1 giảm trung bình <b>0,093</b>, nặng nhất là nén JPEG và mờ.</span><b>RQ2</b><span>Huấn luyện lại tăng <b>0,070</b>, hơn hẳn xử lý ảnh chỉ tăng 0,017.</span><b>RQ3</b><span>Nên chọn cách xử lý theo từng ảnh, nhưng hướng này chỉ tăng được <b>khoảng 0,02</b>.</span><b>RQ4</b><span>Huấn luyện lại vẫn có ích với kiểu ảnh hỏng mới, nhưng <b class="r">chưa giúp được</b> khi đổi nguồn ảnh.</span></div>
-    <div class="two" style="align-items:stretch"><div class="box"><h3>Hạn chế</h3><ul><li>Ảnh hỏng đều do mô phỏng</li><li>Các cách khắc phục mới thử trên Swin-Tiny</li></ul></div><div class="box g"><h3>Hướng phát triển</h3><ul><li>Thu thập ảnh thực địa</li><li>Kết hợp hai cách huấn luyện lại</li></ul></div></div>''', '',
+           'Khuyến nghị: <b>ưu tiên huấn luyện lại mô hình</b> khi có điều kiện.',
+           '''    <div class="qs sm"><b>RQ1</b><span>Ảnh hỏng làm macro F1 giảm trung bình <b>0,093</b>, nặng nhất là nén JPEG và mờ.</span><b>RQ2</b><span>Huấn luyện lại tăng <b>0,070</b>, cao hơn đáng kể so với xử lý ảnh (0,017).</span><b>RQ3</b><span>Chọn cách xử lý theo từng ảnh hiệu quả hơn kỹ thuật cố định, nhưng mức tăng chỉ <b>khoảng 0,02</b>.</span><b>RQ4</b><span>Huấn luyện lại vẫn có ích với kiểu ảnh hỏng mới, nhưng <b class="r">chưa cải thiện được</b> khi đổi nguồn ảnh.</span></div>
+    <div class="two" style="align-items:stretch"><div class="box"><h3>Hạn chế</h3><ul><li>Ảnh hỏng đều được mô phỏng</li><li>Các phương pháp khắc phục mới được thử trên Swin-Tiny</li></ul></div><div class="box g"><h3>Hướng phát triển</h3><ul><li>Thu thập ảnh thực địa</li><li>Kết hợp hai phương pháp huấn luyện lại</li></ul></div></div>''', '',
            ['Tóm lại, ảnh hỏng làm macro F1 giảm trung bình 0,093. Huấn luyện lại có mức tăng cao nhất là 0,070, lớn hơn mức 0,017 của bộ chọn.',
             'Khi có thể huấn luyện lại, nhóm em đề xuất chọn hướng này. Nếu biết trước kiểu ảnh hỏng, tăng cường suy giảm là phương án phù hợp. Nếu không biết trước, TrivialAugment có căn cứ hơn, vì mức tăng trên các kiểu chưa học đã đạt ngưỡng kết luận.',
             'Khi phải giữ nguyên mô hình, bộ chọn là phương án có chi phí thấp, thêm tối đa khoảng 7 mili giây mỗi ảnh. Tuy nhiên, mức tăng nhỏ và các ngưỡng cần được hiệu chỉnh lại khi đổi nguồn ảnh.',

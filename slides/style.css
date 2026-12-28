@@ -124,3 +124,5 @@ tr.hl td{background:var(--pale);font-weight:800}
 .k .gr .v{display:flex;align-items:center;gap:16px;font-weight:800}.k .gr small{font-weight:500;font-size:29px;color:#4b5a50}
 .k .bw{position:relative;display:block;width:300px}.k .bw u{position:absolute;top:50%;height:5px;margin-top:-2.5px;background:#10241a}
 .k .bw u::before,.k .bw u::after{content:"";position:absolute;top:-10px;width:5px;height:25px;background:#10241a}.k .bw u::before{left:0}.k .bw u::after{right:0}
+.k .fm{font:600 34px/1.7 "Times New Roman",Cambria,serif;background:#ecf6e2;border-left:8px solid var(--mid);padding:12px 22px;margin:8px 0 16px;font-style:italic}.k .fm sub{font-size:.65em}
+.k .box ul{font-size:31px}
