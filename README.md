@@ -240,6 +240,7 @@ kaggle kernels push --no-run -p <thư-mục-tạm>
 | `notebooks/15_retrain_controls.ipynb` | `15_retrain_controls` | `TEN_KAGGLE/15-retrain-controls` |
 | `notebooks/16_robustness_v2.ipynb` | `16_robustness_v2` | `TEN_KAGGLE/16-robustness-v2` |
 | `notebooks/17_external_durian.ipynb` | `17_external_durian` | `TEN_KAGGLE/17-external-durian` |
+| `notebooks/17_external_durian_v2.ipynb` | `17_external_durian_v2` | `TEN_KAGGLE/17-external-durian-v2` |
 | `notebooks/18_final_test_eval.ipynb` | `18_final_test_eval` | `TEN_KAGGLE/18-final-test-eval` |
 | `notebooks/19_replication_data.ipynb` | `19_replication_data` | `TEN_KAGGLE/19-replication-data` |
 | `notebooks/20_replication_run.ipynb` | `20_replication_run` | `TEN_KAGGLE/20-replication-run` |
@@ -253,6 +254,8 @@ Ba notebook kiểm tra dữ liệu và `03_train_hog_svm` dùng Accelerator None
 `16_robustness_v2` (task 5.11) bật GPU và cần thêm một dataset chứa checkpoint của reference 4.4 và 11 lần train của 5.9, 5.10 (danh sách ở mục 1 của notebook). Chỉ đọc validation và họ vai trò train, val của bộ v2, không mở test.
 
 `17_external_durian` (task 6.2) bật GPU, dùng cùng dataset checkpoint với notebook 16, và cần thêm bộ lá sầu riêng Việt Nam của Mendeley (https://data.mendeley.com/datasets/pxzvksbwnj, bản v4) đưa lên Kaggle thành dataset private. Chỉ đo, không fine-tune hay chọn gì bằng bộ này. Mốc trong miền là validation DurianLDD, không mở test.
+
+`17_external_durian_v2` (task 6.2 v2, phân tích bổ sung sau v1) bật GPU, dùng cùng Input với `17_external_durian`. Đo lại chiều xuôi với ảnh Mendeley đưa về cùng điều kiện lưu ảnh với DurianLDD (JPEG 75, 224×224), và train chiều ngược trên Mendeley 4 lớp rồi đo trên validation DurianLDD. Chạy cả ba phiên (`RUN_STAGES`) mất khoảng 2 đến 2,5 giờ. Đặc tả và quy tắc đọc kết quả ở `docs/task-6.2-external-durian-v2.md`. Không mở test.
 
 `18_final_test_eval` (task 6.1) bật GPU, dùng cùng dataset checkpoint với notebook 16, và **mở tập test**. Trước khi chạy, thêm dòng `| 6.1 ...` vào nhật ký mở test ở `manifests/SPLIT_PROTOCOL.md` rồi commit. Thiếu dòng này thì notebook dừng. Không đủ 12 giờ thì chia phiên bằng `RUN_STAGES` (`seen`, `unseen_v2`, `report`). Phiên sau thêm output của phiên trước làm input.
 
@@ -298,6 +301,7 @@ Model đưa lên Hugging Face khi đã chọn bản phát hành. Ảnh suy giả
 | Đối chứng huấn luyện lại cùng giao thức, nhiều seed (5.9, 5.10) | `configs/controls/` (giao thức chung `protocol.yaml`, mỗi nhánh một file) |
 | Đo bốn hệ trên bộ họ v2 (5.11, khóa trước khi chạy) | `configs/robustness_v2.yaml` |
 | Đánh giá ngoài miền trên bộ Mendeley (6.2, khóa trước khi chạy) | `configs/external_durian.yaml` |
+| Đánh giá ngoài miền v2: ảnh cùng điều kiện và chiều ngược (6.2 v2) | `configs/external_durian_v2.yaml`, `manifests/external_durian_v2/` |
 | Đánh giá cuối trên test (6.1, khóa trước khi mở test) | `configs/final_eval.yaml` |
 | Kiểm chứng lại trên bộ dữ liệu độc lập (6.2b) | `configs/replication.yaml`, `manifests/replication/` |
 | Phân tích lỗi và Grad-CAM (6.3) | `configs/gradcam.yaml` |
