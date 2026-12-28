@@ -11,7 +11,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from so_do import bo_chon, hai_huong, quy_trinh
+from so_do import hai_huong, quy_trinh
 
 XIANG = 'https://doi.org/10.3389/fpls.2026.1826962'
 PEI = 'https://arxiv.org/abs/1810.05552'
@@ -103,19 +103,27 @@ SLIDES.append(slide(0, 'Đặt vấn đề', 'Đặt vấn đề',
             'Đồ án <b>đo ảnh hưởng của chất lượng ảnh</b> và <b>so sánh các cách khắc phục</b>'],
            ['Bốn ảnh trên slide là cùng một chiếc lá. Ảnh đầu là ảnh gốc, ba ảnh còn lại được mô phỏng mờ, thiếu sáng và nhiễu. Đây là những lỗi có thể gặp khi chụp bằng điện thoại ngoài vườn, và chúng làm dấu hiệu bệnh khó quan sát hơn.',
             'Các mô hình phân loại bệnh lá thường được đánh giá trên ảnh cùng nguồn với ảnh huấn luyện, nên điểm số chưa phản ánh đầy đủ điều kiện sử dụng thực tế. Nghiên cứu của Xiang và cộng sự, đăng trên Frontiers in Plant Science năm 2026, đánh giá các mô hình phân loại bệnh cây khi đổi nguồn ảnh. Độ chính xác của ResNet-50 giảm từ 99,73% trên bộ PlantVillage, chụp trong phòng thí nghiệm, xuống 32,05% trên bộ PlantDoc, chụp ngoài thực địa.',
-            'Kết quả đó phản ánh việc thay đổi nguồn ảnh nói chung, không riêng chất lượng ảnh. Vì vậy, nhóm em tách hai yếu tố này ra để đo riêng trên lá sầu riêng.']))
+            'Kết quả đó phản ánh việc thay đổi nguồn ảnh nói chung, không riêng chất lượng ảnh. Vì vậy, nhóm em tách hai yếu tố này ra để đo riêng trên lá sầu riêng. Kết quả của Xiang và cộng sự cũng là cơ sở cho câu hỏi thứ tư về đổi nguồn ảnh.']))
 
 RQS = qs = [('RQ1', 'Khi chất lượng ảnh suy giảm, kết quả phân loại bệnh lá sầu riêng bị <b>ảnh hưởng ở mức độ nào</b>?'),
       ('RQ2', 'Để khắc phục ảnh hưởng đó, <b>xử lý ảnh</b> hay <b>huấn luyện lại</b> mô hình mang lại hiệu quả cao hơn?'),
       ('RQ3', 'Trong hướng xử lý ảnh, chọn kỹ thuật <b>theo từng ảnh</b> có hiệu quả hơn dùng một kỹ thuật cho mọi ảnh không?'),
       ('RQ4', 'Các kết quả trên có còn đúng khi gặp <b>kiểu ảnh hỏng mới</b> hoặc ảnh từ <b>nguồn khác</b> không?')]
-SLIDES.append(slide(0, 'Khoảng trống và câu hỏi', 'Khoảng trống và câu hỏi nghiên cứu',
-           [f'<b>Bệnh lá sầu riêng:</b> các nghiên cứu như {link("DurianLSNet (2026)", DLDD)} chủ yếu nâng độ chính xác trên ảnh cùng nguồn huấn luyện',
-            f'<b>Ảnh tự nhiên:</b> {link("Pei và cộng sự (2018)", PEI)} ghi nhận huấn luyện lại hiệu quả hơn khôi phục ảnh'],
-           '    <div class="gap"><b>Khoảng trống:</b> với bệnh lá sầu riêng, chưa có nghiên cứu nào thực hiện cả hai nội dung:<ul><li><b>Định lượng ảnh hưởng</b> của từng mức suy giảm chất lượng ảnh</li><li><b>So sánh</b> xử lý ảnh với huấn luyện lại mô hình</li></ul></div>\n'
-           '    <div class="qs">' + ''.join(f'<b>{a}</b><span>{b}</span>' for a, b in qs) + '</div>', '',
-           ['Trước khi nêu câu hỏi, nhóm em trình bày khoảng trống nghiên cứu. Các nghiên cứu về bệnh lá sầu riêng mà nhóm em khảo sát chủ yếu tập trung nâng độ chính xác, và đánh giá trên ảnh cùng nguồn với ảnh huấn luyện. Trên ảnh tự nhiên, Pei và cộng sự đã so sánh khôi phục ảnh với huấn luyện lại, và thấy huấn luyện lại hiệu quả hơn.',
-            'Trong phạm vi tài liệu đã khảo sát, nhóm em chưa tìm thấy nghiên cứu nào trên lá sầu riêng vừa đo ảnh hưởng theo từng mức suy giảm, vừa so sánh hai hướng khắc phục này. Từ khoảng trống đó, đồ án đặt ra bốn câu hỏi.',
+SLIDES.append(slide(0, 'Nghiên cứu liên quan', 'Nghiên cứu liên quan',
+           [f'{link("<b>DurianLSNet (2026)</b>", DLDD)}: mô hình nhẹ đạt độ chính xác <b>93,82%</b> trên tập kiểm tra của chính bộ ảnh đã dùng để huấn luyện, một ca sai được ghi nhận do <b>thiếu sáng</b>',
+            f'{link("<b>ImageNet-C (2019)</b>", INC)}: <b>15 kiểu</b> suy giảm, mỗi kiểu <b>5 mức</b>, trên ảnh tự nhiên<span class="use">Mẫu thiết kế bộ ảnh hỏng theo kiểu và mức; 4 kiểu được dùng làm kiểm tra chưa học</span>',
+            f'{link("<b>Pei và cộng sự (2018)</b>", PEI)}: suy giảm ảnh làm giảm độ chính xác của CNN, <b>huấn luyện trên ảnh suy giảm</b> hiệu quả hơn chỉ xử lý ảnh<span class="use">Gợi ý so sánh hai hướng khắc phục: xử lý ảnh và huấn luyện lại mô hình</span>'],
+           '    <div class="gap"><b>Khoảng trống:</b> các xu hướng trên chủ yếu được xác lập với ảnh tự nhiên. Với bệnh lá sầu riêng, nơi dấu hiệu bệnh nhỏ và khó phân biệt, cần kiểm tra lại:<ul><li><b>Mức ảnh hưởng</b> của từng kiểu và mức suy giảm đến từng lớp bệnh</li><li><b>Hiệu quả tương đối</b> của xử lý ảnh và huấn luyện lại, so trong cùng một giao thức</li></ul></div>', '',
+           ['Nhóm em điểm lại ba nghiên cứu và cho biết mỗi nghiên cứu đóng góp gì cho đồ án.',
+            'DurianLSNet là một mô hình nhẹ, gồm khoảng 1,2 triệu tham số, nhận diện 5 lớp bệnh lá sầu riêng trên bộ ảnh 4.437 ảnh. Mô hình đạt độ chính xác 93,82% trên tập kiểm tra tách từ chính bộ ảnh đó, tức cùng nguồn với ảnh huấn luyện. Bài cũng mô tả một ca nhận diện sai do thiếu sáng. Bộ ảnh này là dữ liệu chính của nhóm em.',
+            'ImageNet-C gồm 15 kiểu suy giảm, mỗi kiểu 5 mức, xây dựng trên ảnh tự nhiên. Nhóm em lấy cách thiết kế theo kiểu và mức này để dựng bộ ảnh hỏng cho lá sầu riêng, và dùng 4 kiểu từ bộ này làm kiểm tra chưa học.',
+            'Pei và cộng sự nghiên cứu ảnh hưởng của suy giảm ảnh đến CNN và thấy huấn luyện trên ảnh suy giảm hiệu quả hơn chỉ xử lý ảnh. Đây là cơ sở cho việc nhóm em so sánh hai hướng khắc phục.',
+            'Các nghiên cứu này chủ yếu được thực hiện trên ảnh tự nhiên hoặc ảnh cùng nguồn. Với lá sầu riêng, nơi dấu hiệu bệnh nhỏ như vết rầy chích, nhóm em kiểm tra lại các xu hướng đó và so hai hướng khắc phục trong cùng một giao thức.']))
+
+SLIDES.append(slide(0, 'Câu hỏi nghiên cứu', 'Câu hỏi nghiên cứu',
+           '',
+           '    <div class="qs" style="font-size:44px;gap:44px 24px;grid-template-columns:190px 1fr">' + ''.join(f'<b>{a}</b><span>{b}</span>' for a, b in qs) + '</div>', '',
+           ['Từ khoảng trống đó, đồ án đặt ra bốn câu hỏi nghiên cứu.',
             'Câu thứ nhất đo mức ảnh hưởng của chất lượng ảnh. Câu thứ hai so sánh xử lý ảnh với huấn luyện lại. Câu thứ ba xét riêng hướng xử lý ảnh, xem việc chọn kỹ thuật theo từng ảnh có hơn dùng một kỹ thuật cố định hay không.',
             'Câu thứ tư được bổ sung sau giữa kỳ, nhằm kiểm tra các kết quả trên với kiểu ảnh hỏng chưa học và với một nguồn ảnh khác.']))
 
@@ -152,39 +160,6 @@ SLIDES.append(slide(2, 'Phương pháp nghiên cứu', 'Phương pháp nghiên c
             'Sau đó quy trình tách thành hai nhánh. Nhánh trên là xử lý ảnh: bộ chọn xử lý từng ảnh rồi đưa vào mô hình giữ nguyên. Nhánh dưới là huấn luyện lại mô hình bằng TrivialAugment hoặc tăng cường suy giảm.',
             'Hai nhánh được đánh giá trên cùng 888 ảnh test. Độ đo chính là macro F1, tức trung bình F1 của năm lớp, nên mỗi lớp có trọng số như nhau. Độ đo phụ là ECE, cho biết độ tin cậy của mô hình có sát với tỉ lệ dự đoán đúng hay không. Bước cuối kiểm chứng kết quả với kiểu ảnh hỏng chưa học và với một nguồn ảnh khác.']))
 
-SLIDES.append(slide(2, 'Hai hướng tiếp cận', 'Hai hướng tiếp cận: xử lý ảnh và huấn luyện lại mô hình',
-           '',
-           hai_huong(),
-           '',
-           ['Nhóm em so sánh hai hướng khắc phục, khác nhau ở vị trí can thiệp.',
-            'Ở hướng thứ nhất, ảnh hỏng được bộ chọn xử lý trước khi phân loại. Mô hình được giữ nguyên, trọng số không thay đổi.',
-            'Ở hướng thứ hai, phép biến đổi được áp dụng lên ảnh huấn luyện và mô hình được huấn luyện lại, nên trọng số thay đổi, thể hiện bằng mũi tên vòng trên sơ đồ. Khi dự đoán, ảnh hỏng được đưa thẳng vào mô hình.',
-            'Hướng thứ hai có hai phương án. TrivialAugment chọn ngẫu nhiên một phép biến đổi tổng quát cho mỗi ảnh. Tăng cường suy giảm dùng chính 14 kiểu ảnh hỏng vừa trình bày.']))
-
-SLIDES.append(slide(2, 'Bộ chọn', 'Bộ chọn xử lý ảnh thích ứng',
-           'Bộ chọn <b>đo các đặc trưng chất lượng</b> của ảnh, rồi chọn một trong ba cách xử lý: khử nhiễu, làm nét hoặc giữ nguyên.',
-           bo_chon(),
-           ['<b class="r">Áp dụng sai kỹ thuật làm giảm chất lượng ảnh:</b> làm nét ảnh nhiễu sẽ khuếch đại nhiễu',
-            'Do đó, quy tắc về <b>nhiễu được kiểm tra trước tiên</b>'],
-           ['Bộ chọn là một tập luật, không phải mô hình học sâu. Với mỗi ảnh, bộ chọn đo mức nhiễu, độ sáng và độ mờ, rồi xét lần lượt ba trường hợp.',
-            'Nếu ảnh có nhiễu cao và đủ sáng, bộ chọn khử nhiễu bằng lọc song phương. Nếu ảnh mờ và ít nhiễu, bộ chọn làm nét bằng unsharp mask. Các trường hợp còn lại được giữ nguyên.',
-            'Điều kiện nhiễu được xét trước vì làm nét sẽ khuếch đại nhiễu. Trong thí nghiệm, làm nét mạnh khiến macro F1 trên ảnh nhiễu giảm 0,38.',
-            '<i>Nếu thầy hỏi ngưỡng:</i> khử nhiễu khi mức nhiễu từ 0,0106 và độ sáng từ 0,3078. Làm nét khi phương sai MSCN không quá 0,180 và mức nhiễu không quá 0,0034. Bốn ngưỡng đều được chọn trên validation.']))
-
-SLIDES.append(slide(2, 'Mô hình tham chiếu', 'Lựa chọn mô hình tham chiếu',
-           ['Trên ảnh sạch, ba kiến trúc có <b>F1 tương đương</b>',
-            'Tiêu chí chọn là <b>mức suy giảm khi ảnh bị hỏng</b>'],
-           '''    <table class="kt"><tr><th>Mô hình</th><th style="width:330px">F1 trên ảnh sạch</th><th style="width:900px">Mức giảm F1 khi ảnh hỏng (càng thấp càng tốt)</th></tr>
-''' + ''.join(f'      <tr{h}><td>{a}</td><td>{f}</td><td><div class="bars" style="display:block"><div class="v"><i class="{c}" style="width:{w * 2300:.0f}px"></i><b>{t}</b></div></div></td></tr>\n'
-              for a, f, w, t, c, h in ((link('Swin-Tiny', SWIN), '0,962', .136, '0,136', '', ' class="hot"'), ('ConvNeXt-Tiny', '0,964', .219, '0,219', 'gray', ''), ('ResNet-50', '0,964', .260, '0,260', 'gray', ''))) + '''    </table>
-    <div class="note">Ảnh sạch: tập test. Mức giảm: tập validation, 5 kiểu ảnh hỏng, trung bình 3 lần chạy.</div>''',
-           ['<b>Swin-Tiny</b> có mức giảm thấp nhất nên được chọn',
-            'MobileNetV3-Small (0,937) và HOG + SVM (0,407) thấp hơn ngay trên ảnh sạch'],
-           ['Trước khi so sánh hai hướng, nhóm em chọn một mô hình tham chiếu.',
-            'Trên ảnh sạch của tập test, ba mạng đạt từ 0,962 đến 0,964. Khoảng tin cậy của chúng chồng lên nhau, nên không xếp hạng được bằng tiêu chí này.',
-            'Do đó, nhóm em xét thêm mức giảm trên 5 kiểu ảnh hỏng, đo trên validation và lấy trung bình 3 lần chạy. Swin-Tiny giảm 0,136, thấp hơn ConvNeXt-Tiny với 0,219 và ResNet-50 với 0,260, nên được chọn.',
-            'MobileNetV3-Small và HOG kết hợp SVM có điểm trên ảnh sạch thấp hơn nên không được chọn. Các kết quả tiếp theo đều dùng kiến trúc Swin-Tiny.']))
-
 SLIDES.append(slide(2, 'Độ đo đánh giá', 'Độ đo đánh giá: macro F1 và ECE',
            'Hai độ đo được dùng xuyên suốt phần kết quả.',
            '''    <div class="two" style="grid-template-columns:1fr 1fr;gap:40px;align-items:stretch">
@@ -201,6 +176,47 @@ SLIDES.append(slide(2, 'Độ đo đánh giá', 'Độ đo đánh giá: macro F1
             'Macro F1 tính F1 riêng cho từng lớp bệnh rồi lấy trung bình. F1 của một lớp là trung bình điều hòa của precision và recall. Precision là tỉ lệ ảnh đúng trong số ảnh được dự đoán thuộc lớp đó, recall là tỉ lệ ảnh của lớp đó được nhận ra. Mỗi lớp có trọng số như nhau nên lớp ít ảnh không bị lấn át.',
             'ECE đo mức độ sai lệch giữa độ tin cậy mô hình báo và tỉ lệ đúng thực tế. Nhóm em chia ảnh thành 15 khoảng đều theo độ tin cậy cao nhất, tính độ lệch giữa tỉ lệ đúng và độ tin cậy trung bình ở mỗi khoảng, rồi lấy trung bình có trọng số theo số ảnh. Ví dụ, nếu 100 ảnh được mô hình tin 90% nhưng chỉ đúng 80 ảnh thì khoảng này lệch 0,10.',
             'ECE càng gần 0 thì độ tin cậy mô hình báo càng đáng tin. Độ đo này chỉ cho biết mức hiệu chỉnh, không thay cho độ chính xác.']))
+
+SLIDES.append(slide(2, 'Mô hình tham chiếu', 'Lựa chọn mô hình tham chiếu',
+           ['Trên ảnh sạch, ba kiến trúc có <b>F1 tương đương</b>',
+            'Tiêu chí chọn là <b>mức suy giảm khi ảnh bị hỏng</b>'],
+           '''    <table class="kt"><tr><th>Mô hình</th><th style="width:330px">F1 trên ảnh sạch</th><th style="width:900px">Mức giảm F1 khi ảnh hỏng (càng thấp càng tốt)</th></tr>
+''' + ''.join(f'      <tr{h}><td>{a}</td><td>{f}</td><td><div class="bars" style="display:block"><div class="v"><i class="{c}" style="width:{w * 2300:.0f}px"></i><b>{t}</b></div></div></td></tr>\n'
+              for a, f, w, t, c, h in ((link('Swin-Tiny', SWIN), '0,962', .136, '0,136', '', ' class="hot"'), ('ConvNeXt-Tiny', '0,964', .219, '0,219', 'gray', ''), ('ResNet-50', '0,964', .260, '0,260', 'gray', ''))) + '''    </table>
+    <div class="note">Ảnh sạch: tập test. Mức giảm: tập validation, 5 kiểu ảnh hỏng, trung bình 3 lần chạy.</div>''',
+           ['<b>Swin-Tiny</b> có mức giảm thấp nhất nên được chọn',
+            'MobileNetV3-Small (0,937) và HOG + SVM (0,407) thấp hơn ngay trên ảnh sạch'],
+           ['Trước khi so sánh hai hướng, nhóm em chọn một mô hình tham chiếu.',
+            'Trên ảnh sạch của tập test, ba mạng đạt từ 0,962 đến 0,964. Khoảng tin cậy của chúng chồng lên nhau, nên không xếp hạng được bằng tiêu chí này.',
+            'Do đó, nhóm em xét thêm mức giảm trên 5 kiểu ảnh hỏng, đo trên validation và lấy trung bình 3 lần chạy. Swin-Tiny giảm 0,136, thấp hơn ConvNeXt-Tiny với 0,219 và ResNet-50 với 0,260, nên được chọn.',
+            'MobileNetV3-Small và HOG kết hợp SVM có điểm trên ảnh sạch thấp hơn nên không được chọn. Các kết quả tiếp theo đều dùng kiến trúc Swin-Tiny.']))
+
+SLIDES.append(slide(2, 'Hai hướng tiếp cận', 'Hai hướng tiếp cận: xử lý ảnh và huấn luyện lại mô hình',
+           '',
+           hai_huong(),
+           '',
+           ['Nhóm em so sánh hai hướng khắc phục, khác nhau ở vị trí can thiệp.',
+            'Ở hướng thứ nhất, ảnh hỏng được bộ chọn xử lý trước khi phân loại. Mô hình được giữ nguyên, trọng số không thay đổi.',
+            'Ở hướng thứ hai, phép biến đổi được áp dụng lên ảnh huấn luyện và mô hình được huấn luyện lại, nên trọng số thay đổi, thể hiện bằng mũi tên vòng trên sơ đồ. Khi dự đoán, ảnh hỏng được đưa thẳng vào mô hình.',
+            'Hướng thứ hai có hai phương án. TrivialAugment chọn ngẫu nhiên một phép biến đổi tổng quát cho mỗi ảnh. Tăng cường suy giảm dùng chính 14 kiểu ảnh hỏng vừa trình bày.']))
+
+SLIDES.append(slide(2, 'Bộ chọn', 'Bộ chọn xử lý ảnh dựa trên luật ngưỡng',
+           '',
+           '''    <table class="kt sel"><tr><th style="width:170px">Luật</th><th>Điều kiện chính</th><th>Điều kiện chặn xử lý nhầm</th><th>Cách xử lý</th></tr>
+      <tr><td><b>1. Nhiễu</b></td><td>mức nhiễu <b>≥ 0,0106</b></td><td>độ sáng trung bình <b>≥ 0,308</b></td><td>lọc song phương<br><small>d = 7, σ màu 30, σ không gian 5</small></td></tr>
+      <tr><td><b>2. Mờ</b></td><td>phương sai MSCN <b>≤ 0,180</b></td><td>mức nhiễu <b>≤ 0,0034</b></td><td>unsharp mask<br><small>σ = 1,0, amount = 3,0</small></td></tr>
+      <tr><td><b>3. Còn lại</b></td><td colspan="2">không thỏa luật nào</td><td>giữ nguyên ảnh</td></tr></table>
+    <div class="two" style="grid-template-columns:1fr 1fr;gap:50px;align-items:start;margin-top:0">
+      <div><div class="sub">Ba đặc trưng đo trên ảnh chưa xử lý</div><ul><li><b>Mức nhiễu</b>: ước lượng theo Immerkær (1996)</li><li><b>Độ sáng trung bình</b>: trung bình độ sáng, trong khoảng 0 đến 1</li><li><b>Phương sai MSCN</b>: thống kê nền của BRISQUE, giảm khi ảnh mờ</li></ul></div>
+      <div><div class="sub">Cách chọn ngưỡng</div><ul><li>Luật xét theo thứ tự, luật đầu tiên khớp thì áp dụng</li><li>Bốn ngưỡng chọn trên validation để macro F1 trung bình cao nhất, ảnh sạch giảm không quá 0,005</li><li>Ngưỡng khóa trước khi mở tập test</li></ul></div>
+    </div>''',
+           ['<b class="r">Áp dụng sai kỹ thuật làm giảm chất lượng ảnh:</b> làm nét ảnh nhiễu sẽ khuếch đại nhiễu',
+            'Do đó, luật về <b>nhiễu được xét trước</b>'],
+           ['Bộ chọn là một tập luật ngưỡng, không phải mô hình học sâu. Với mỗi ảnh, bộ chọn đo ba đặc trưng: mức nhiễu theo phương pháp Immerkær, độ sáng trung bình, và phương sai của hệ số MSCN, là thống kê nền của thuật toán BRISQUE và giảm khi ảnh bị mờ.',
+            'Luật được xét theo thứ tự. Luật nhiễu: nếu mức nhiễu từ 0,0106 trở lên và độ sáng trung bình từ 0,308 trở lên thì lọc song phương. Luật mờ: nếu phương sai MSCN không quá 0,180 và mức nhiễu không quá 0,0034 thì làm nét bằng unsharp mask. Các trường hợp còn lại được giữ nguyên. Điều kiện thứ hai của mỗi luật là điều kiện chặn, nhằm hạn chế xử lý nhầm.',
+            'Luật nhiễu được xét trước vì làm nét ảnh nhiễu gây hại nặng: trong thí nghiệm, làm nét mạnh khiến macro F1 trên ảnh nhiễu giảm 0,38.',
+            'Bốn ngưỡng được chọn trên tập validation để macro F1 trung bình trên 42 điều kiện cao nhất, với ràng buộc điểm trên ảnh sạch giảm không quá 0,005, rồi khóa trước khi mở tập test. Cách chọn này nên được đọc cùng lưu ý rằng validation đã được dùng cả để chọn cấu hình xử lý và để chọn ngưỡng.',
+            'Trong quá trình hiệu chỉnh, hai cấu hình xử lý còn lại là unsharp nhẹ và lọc song phương hẹp không còn được luật nào chọn.']))
 
 SLIDES.append(slide(3, 'RQ1: ảnh hưởng của chất lượng ảnh', 'Ảnh hưởng của chất lượng ảnh đến kết quả phân loại',
            ['Macro F1 trung bình trên 42 điều kiện: 0,962 → <b class="r">0,869</b>',
@@ -331,7 +347,7 @@ REFERENCES = [
     ('Y. Pei et al', 'Effects of image degradations to CNN-based image classification', PEI, 'arXiv:1810.05552, 2018'),
     ('K. Xiang, D. Shi, X. Zhu', 'Quantifying the reliability gap in cross-domain plant disease classification', XIANG, '<i>Frontiers in Plant Science</i>, 17, 1826962, 2026'),
 ]
-SLIDES.append(slide(5, 'Tài liệu tham khảo', 'Tài liệu tham khảo', 'Bấm vào tên bài để mở. Danh sách đầy đủ nằm trong báo cáo.',
+SLIDES.append(slide(5, 'Tài liệu tham khảo', 'Tài liệu tham khảo', '',
            '    <div id="refs">' + ''.join(f'<p>{authors}. {link(name, url)}. {venue}.</p>' for authors, name, url, venue in REFERENCES) + '</div>', '',
            ['Đây là các tài liệu chính được nhắc đến trong phần trình bày, gồm hai bộ dữ liệu, mô hình Swin Transformer, TrivialAugment, bộ chuẩn ImageNet-C và hai nghiên cứu liên quan. Danh sách đầy đủ nằm trong báo cáo.']))
 

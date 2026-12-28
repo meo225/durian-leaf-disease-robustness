@@ -225,20 +225,7 @@ def hai_huong():
     return wrap(b + h2 + 2, o, "Hướng 1 sửa ảnh trước khi đưa vào mô hình giữ nguyên. Hướng 2 tách thành hai cách tạo thêm ảnh, TrivialAugment và tăng cường suy giảm, rồi cho mô hình học lại và dự đoán trên ảnh hỏng")
 
 
-def bo_chon():
-    rows, mid = (134, 246, 358), 246
-    o = photo("s_noise", 92, mid, 180) + text(92, mid + 130, "ảnh vào", 28) + link(f"M184 {mid}H232")
-    o += box(238, 2, 262, 440, "ĐẶC TRƯNG") + link(f"M500 {mid}H550") + box(556, 2, 380, 440, "QUYẾT ĐỊNH") + box(1010, 2, 280, 440, "XỬ LÝ")
-    for i, (y, color, trait, condition, action) in enumerate(zip(rows, (BLUE, AMBER, GRAY), ("Mức nhiễu", "Độ sáng", "Độ mờ"), ("Nhiễu cao, đủ sáng", "Mờ, ít nhiễu", "Còn lại"), ("Khử nhiễu", "Làm nét", "Giữ nguyên"))):
-        o += text(369, y + 10, trait, 30, BROWN, 800) + text(586, y + 10, f"{i + 1}.  {condition}", 30, color, 800, "start") + text(1150, y + 10, action, 31, color, 900)
-        o += link(f"M936 {y}H1004")
-        if i:
-            o += rule(268, 470, y - 56) + rule(586, 906, y - 56) + rule(1040, 1260, y - 56)
-    o += link(f"M1290 {mid}H1352") + model(1453, mid) + text(1450, mid + 130, "Swin-Tiny", 28) + link(f"M1552 {mid}H1630") + output(1716, mid) + text(1716, mid + 130, "tên bệnh", 28)
-    return wrap(446, o, "Bộ chọn đo nhiễu, độ sáng, độ mờ, xét lần lượt ba trường hợp rồi khử nhiễu, làm nét hoặc giữ nguyên ảnh trước khi đưa vào Swin-Tiny")
-
-
-SO_DO = {"1_quy_trinh": quy_trinh, "2_hai_huong": hai_huong, "3_bo_chon": bo_chon}
+SO_DO = {"1_quy_trinh": quy_trinh, "2_hai_huong": hai_huong}
 
 
 def embed(svg):
