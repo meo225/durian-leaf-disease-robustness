@@ -115,7 +115,7 @@
     <div class="h">Lựa chọn mô hình tham chiếu</div>
     <div class="lead"><ul><li>Trên ảnh sạch, ba mạng <b>gần như ngang điểm</b></li><li>Tiêu chí chọn là <b>mức giảm khi ảnh bị hỏng</b></li></ul></div>
     <table class="kt"><tr><th>Mô hình</th><th style="width:330px">F1 trên ảnh sạch</th><th style="width:900px">F1 mất đi khi ảnh hỏng (càng ngắn càng tốt)</th></tr>
-      <tr class="hl"><td><a href="https://arxiv.org/abs/2103.14030" target="_blank" rel="noopener">Swin-Tiny</a></td><td>0,962</td><td><div class="bars" style="display:block"><div class="v"><i class="" style="width:313px"></i><b>0,136</b></div></div></td></tr>
+      <tr class="hot"><td><a href="https://arxiv.org/abs/2103.14030" target="_blank" rel="noopener">Swin-Tiny</a></td><td>0,962</td><td><div class="bars" style="display:block"><div class="v"><i class="" style="width:313px"></i><b>0,136</b></div></div></td></tr>
       <tr><td>ConvNeXt-Tiny</td><td>0,964</td><td><div class="bars" style="display:block"><div class="v"><i class="gray" style="width:504px"></i><b>0,219</b></div></div></td></tr>
       <tr><td>ResNet-50</td><td>0,964</td><td><div class="bars" style="display:block"><div class="v"><i class="gray" style="width:598px"></i><b>0,260</b></div></div></td></tr>
     </table>
@@ -154,12 +154,13 @@
 <section class="slide" data-sec="3" data-title="RQ3: hiệu quả của bộ chọn">
   <div class="body k">
     <div class="h long"><span class="rq">RQ3</span>Trong hướng xử lý ảnh, chọn kỹ thuật theo từng ảnh có hiệu quả hơn dùng một kỹ thuật cho mọi ảnh không?</div>
-    <div class="lead">Mức tăng macro F1 của ba cách xử lý so với để nguyên ảnh.</div>
-    <div class="three">
-      <div class="box"><div class="big dim">+0,001</div><b>Một kỹ thuật cho mọi ảnh</b><br>Tốt nhất là gamma, mà gần như không tăng.</div>
-      <div class="box g"><div class="big">+0,017</div><b>Bộ chọn</b><br>Xem từng ảnh rồi quyết định. Từ 0,869 lên 0,886.</div>
-      <div class="box"><div class="big dim">+0,020</div><b>Trường hợp lý tưởng</b><br>Giả sử biết trước ảnh hỏng kiểu gì.</div>
+    <div class="lead">Ba cách xử lý ảnh được so với việc để nguyên ảnh, trên cùng mô hình tham chiếu.</div>
+    <div class="gain">
+      <div class="gr"><span>Một kỹ thuật cố định (gamma)</span><div class="v"><i style="width:14px"></i>+0,001 <small>chưa khác với để nguyên ảnh</small></div></div>
+      <div class="gr hot"><span><b>Bộ chọn theo từng ảnh</b></span><div class="v"><div class="bw"><i style="width:238px"></i><u style="left:196px;width:84px"></u></div><span class="r">+0,017</span> <small>đoạn đen: khoảng tin cậy 95%, 0,014 đến 0,020</small></div></div>
+      <div class="gr"><span>Mốc lý tưởng (biết trước kiểu ảnh hỏng)</span><div class="v"><i style="width:280px"></i>+0,020 <small>không triển khai được</small></div></div>
     </div>
+    <div class="note">Mức tăng macro F1 so với để nguyên ảnh (0,869), trung bình 42 điều kiện, tập test. Khoảng tin cậy 95% là khoảng chứa mức tăng thật với độ tin cậy 95%; khoảng này không chứa 0 nên mức tăng có ý nghĩa thống kê.</div>
     <div class="end"><ul><li>Bộ chọn đạt khoảng <b>86%</b> mức lý tưởng, rõ nhất ở ảnh mờ và nhiễu</li><li>Khi nhầm ảnh bóng đổ hoặc tương phản thấp là ảnh mờ, điểm <b>giảm khoảng 0,01</b></li></ul></div>
   </div>
   <aside class="notes"><p>Với câu hỏi thứ ba, nhóm em so sánh ba cách xử lý ảnh trên cùng mô hình tham chiếu.</p><p>Khi áp dụng một kỹ thuật cho mọi ảnh, gamma cho kết quả cao nhất nhưng chỉ tăng 0,001, chưa phân biệt được với việc để nguyên ảnh.</p><p>Bộ chọn tăng 0,017, với khoảng tin cậy 95% từ 0,014 đến 0,020, và không làm giảm điểm trên ảnh sạch. Mức tăng này có ý nghĩa thống kê nhưng nhỏ.</p><p>Để có mốc so sánh, nhóm em xét trường hợp biết trước kiểu ảnh hỏng và luôn chọn cách xử lý tốt nhất cho kiểu đó. Mốc này tăng 0,020, nên bộ chọn đạt khoảng 86% mức tăng của mốc.</p><p>Bộ chọn cũng có trường hợp sai. Một số ảnh bóng đổ hoặc tương phản thấp bị nhận nhầm là ảnh mờ, khiến điểm ở các kiểu này giảm khoảng 0,01.</p><p><i>Nếu thầy hỏi đây có phải giới hạn tuyệt đối không:</i> không. Nếu dùng nhãn thật để chọn cách tốt nhất cho từng ảnh, macro F1 đạt 0,925. Mốc này không triển khai được vì cần biết trước đáp án, nhưng cho thấy về lý thuyết vẫn còn khả năng cải thiện.</p></aside>
@@ -170,7 +171,7 @@
   <div class="body k">
     <div class="h long"><span class="rq">RQ2</span>Để khắc phục ảnh hưởng đó, xử lý ảnh hay huấn luyện lại mô hình mang lại hiệu quả cao hơn?</div>
     <div class="lead">Huấn luyện lại có mức tăng gấp khoảng <b>2,6 đến 4 lần</b> bộ chọn.</div>
-    <div class="bars kb xl" style="grid-template-columns:430px 1fr"><span>Tăng cường suy giảm</span><div class="v"><i class="" style="width:875px"></i><b>+0,070 <small>0,898 → 0,968</small></b></div><span>TrivialAugment</span><div class="v"><i class="" style="width:562px"></i><b>+0,045 <small>0,898 → 0,943</small></b></div><span>Bộ chọn (xử lý ảnh)</span><div class="v"><i class="gray" style="width:213px"></i><b>+0,017 <small>0,869 → 0,886</small></b></div></div>
+    <div class="bars kb xl" style="grid-template-columns:430px 1fr"><span>Tăng cường suy giảm</span><div class="v"><i class="" style="width:875px"></i><b><span class="r">+0,070</span> <small>0,898 → 0,968</small></b></div><span>TrivialAugment</span><div class="v"><i class="" style="width:562px"></i><b>+0,045 <small>0,898 → 0,943</small></b></div><span>Bộ chọn (xử lý ảnh)</span><div class="v"><i class="gray" style="width:213px"></i><b>+0,017 <small>0,869 → 0,886</small></b></div></div>
     <div class="note">Trung bình 42 điều kiện, tập test. Mỗi hướng so với mô hình gốc của riêng nó; huấn luyện lại lấy trung bình 3 lần chạy.</div>
     <div class="end"><ul><li>Hiệu quả nhất là <b>học trước đúng kiểu ảnh hỏng</b> sẽ gặp</li><li>Đính chính số giữa kỳ: +0,096 thành <b>+0,070</b> khi so trong cùng cấu hình</li></ul></div>
   </div>
@@ -196,7 +197,7 @@
     <div class="two" style="grid-template-columns:1080px 1fr;align-items:center;gap:40px">
       <table class="kt"><tr><th style="width:420px">Mức tăng macro F1</th><th>TrivialAugment</th><th>Tăng cường suy giảm</th></tr>
       <tr><td>14 kiểu đã học</td><td>+0,045</td><td>+0,070</td></tr>
-      <tr><td>4 kiểu chưa học</td><td>+0,030</td><td>+0,024 *</td></tr>
+      <tr class="hot"><td>4 kiểu chưa học</td><td>+0,030</td><td>+0,024 *</td></tr>
       <tr><td>Nếu bỏ tuyết ra</td><td>+0,040</td><td>+0,045</td></tr></table>
       <div class="tiles" style="grid-template-columns:repeat(2,1fr);gap:10px 14px;width:360px;margin:0 auto;font-size:26px"><figure><img src="assets/img/u_brightness.jpg" alt="">Độ sáng</figure><figure><img src="assets/img/u_impulse.jpg" alt="">Nhiễu xung</figure><figure><img src="assets/img/u_motion.jpg" alt="">Mờ chuyển động</figure><figure><img src="assets/img/u_snow.jpg" alt=""><span class="r">Tuyết</span></figure></div>
     </div>
@@ -212,7 +213,7 @@
     <div class="h long"><span class="rq">RQ4</span>Các kết quả trên có còn đúng khi gặp kiểu ảnh hỏng mới hoặc ảnh từ nguồn khác không?</div>
     <div class="lead">Mô hình học từ DurianLDD, chấm thẳng trên ảnh Mendeley với <b>4 lớp chung</b>.</div>
     <div class="two" style="grid-template-columns:600px 1fr;gap:70px;align-items:center">
-      <div><div class="big xxl" style="margin-bottom:0">0,969<br><span class="r">→ 0,756</span></div>macro F1 của mô hình gốc</div>
+      <div><div class="hot" style="padding:10px 22px"><div class="big xxl" style="margin-bottom:0;font-size:110px">0,969<br><span class="r">→ 0,756</span></div></div><div style="margin-top:22px">macro F1 của mô hình gốc</div></div>
       <div class="col"><div class="sub">Macro F1 trên Mendeley: cách nào cũng quanh 0,75 đến 0,77</div><div class="bars kb gon" style="grid-template-columns:400px 1fr"><span>Để nguyên ảnh</span><div class="v"><i class="gray" style="width:559px"></i><b>0,756</b></div><span>Bộ chọn</span><div class="v"><i class="gray" style="width:554px"></i><b>0,748</b></div><span>Huấn luyện thường</span><div class="v"><i class="gray" style="width:554px"></i><b>0,749</b></div><span>TrivialAugment</span><div class="v"><i class="gray" style="width:570px"></i><b>0,770</b></div><span>Tăng cường suy giảm</span><div class="v"><i class="gray" style="width:565px"></i><b>0,764</b></div></div></div>
     </div>
     <div class="end"><ul><li><b>Chưa cách nào</b> khắc phục được việc đổi nguồn ảnh</li><li>Khi làm lại từ đầu trên Mendeley, thứ tự các cách giữ nguyên, <b>4/5 kỳ vọng</b> được lặp lại</li></ul></div>

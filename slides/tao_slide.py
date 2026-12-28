@@ -178,7 +178,7 @@ SLIDES.append(slide(3, 'Mô hình tham chiếu', 'Lựa chọn mô hình tham ch
             'Tiêu chí chọn là <b>mức giảm khi ảnh bị hỏng</b>'],
            '''    <table class="kt"><tr><th>Mô hình</th><th style="width:330px">F1 trên ảnh sạch</th><th style="width:900px">F1 mất đi khi ảnh hỏng (càng ngắn càng tốt)</th></tr>
 ''' + ''.join(f'      <tr{h}><td>{a}</td><td>{f}</td><td><div class="bars" style="display:block"><div class="v"><i class="{c}" style="width:{w * 2300:.0f}px"></i><b>{t}</b></div></div></td></tr>\n'
-              for a, f, w, t, c, h in ((link('Swin-Tiny', SWIN), '0,962', .136, '0,136', '', ' class="hl"'), ('ConvNeXt-Tiny', '0,964', .219, '0,219', 'gray', ''), ('ResNet-50', '0,964', .260, '0,260', 'gray', ''))) + '''    </table>
+              for a, f, w, t, c, h in ((link('Swin-Tiny', SWIN), '0,962', .136, '0,136', '', ' class="hot"'), ('ConvNeXt-Tiny', '0,964', .219, '0,219', 'gray', ''), ('ResNet-50', '0,964', .260, '0,260', 'gray', ''))) + '''    </table>
     <div class="note">Ảnh sạch: tập test. Mức mất đi: tập validation, 5 kiểu ảnh hỏng, trung bình 3 lần chạy.</div>''',
            ['<b>Swin-Tiny</b> giảm ít nhất nên được chọn',
             'MobileNetV3-Small (0,937) và HOG + SVM (0,407) kém hơn ngay trên ảnh sạch'],
@@ -212,12 +212,13 @@ SLIDES.append(slide(3, 'Nhầm lẫn theo lớp', 'Ảnh hỏng làm mô hình n
             'Số liệu lấy từ tập test với một lần chạy của mô hình tham chiếu.']))
 
 SLIDES.append(slide(3, 'RQ3: hiệu quả của bộ chọn', 'Hiệu quả của bộ chọn xử lý theo từng ảnh',
-           'Mức tăng macro F1 của ba cách xử lý so với để nguyên ảnh.',
-           '''    <div class="three">
-      <div class="box"><div class="big dim">+0,001</div><b>Một kỹ thuật cho mọi ảnh</b><br>Tốt nhất là gamma, mà gần như không tăng.</div>
-      <div class="box g"><div class="big">+0,017</div><b>Bộ chọn</b><br>Xem từng ảnh rồi quyết định. Từ 0,869 lên 0,886.</div>
-      <div class="box"><div class="big dim">+0,020</div><b>Trường hợp lý tưởng</b><br>Giả sử biết trước ảnh hỏng kiểu gì.</div>
-    </div>''',
+           'Ba cách xử lý ảnh được so với việc để nguyên ảnh, trên cùng mô hình tham chiếu.',
+           '''    <div class="gain">
+      <div class="gr"><span>Một kỹ thuật cố định (gamma)</span><div class="v"><i style="width:14px"></i>+0,001 <small>chưa khác với để nguyên ảnh</small></div></div>
+      <div class="gr hot"><span><b>Bộ chọn theo từng ảnh</b></span><div class="v"><div class="bw"><i style="width:238px"></i><u style="left:196px;width:84px"></u></div><span class="r">+0,017</span> <small>đoạn đen: khoảng tin cậy 95%, 0,014 đến 0,020</small></div></div>
+      <div class="gr"><span>Mốc lý tưởng (biết trước kiểu ảnh hỏng)</span><div class="v"><i style="width:280px"></i>+0,020 <small>không triển khai được</small></div></div>
+    </div>
+    <div class="note">Mức tăng macro F1 so với để nguyên ảnh (0,869), trung bình 42 điều kiện, tập test. Khoảng tin cậy 95% là khoảng chứa mức tăng thật với độ tin cậy 95%; khoảng này không chứa 0 nên mức tăng có ý nghĩa thống kê.</div>''',
            ['Bộ chọn đạt khoảng <b>86%</b> mức lý tưởng, rõ nhất ở ảnh mờ và nhiễu',
             'Khi nhầm ảnh bóng đổ hoặc tương phản thấp là ảnh mờ, điểm <b>giảm khoảng 0,01</b>'],
            ['Với câu hỏi thứ ba, nhóm em so sánh ba cách xử lý ảnh trên cùng mô hình tham chiếu.',
@@ -229,7 +230,7 @@ SLIDES.append(slide(3, 'RQ3: hiệu quả của bộ chọn', 'Hiệu quả củ
 
 SLIDES.append(slide(3, 'RQ2: so sánh hai hướng', 'So sánh hiệu quả của huấn luyện lại và xử lý ảnh',
            'Huấn luyện lại có mức tăng gấp khoảng <b>2,6 đến 4 lần</b> bộ chọn.',
-           '    ' + bars([('Tăng cường suy giảm', .070, '+0,070 <small>0,898 → 0,968</small>', ''), ('TrivialAugment', .045, '+0,045 <small>0,898 → 0,943</small>', ''),
+           '    ' + bars([('Tăng cường suy giảm', .070, '<span class="r">+0,070</span> <small>0,898 → 0,968</small>', ''), ('TrivialAugment', .045, '+0,045 <small>0,898 → 0,943</small>', ''),
                        ('Bộ chọn (xử lý ảnh)', .017, '+0,017 <small>0,869 → 0,886</small>', 'gray')], 12500, 430, 'xl') + '''
     <div class="note">Trung bình 42 điều kiện, tập test. Mỗi hướng so với mô hình gốc của riêng nó; huấn luyện lại lấy trung bình 3 lần chạy.</div>''',
            ['Hiệu quả nhất là <b>học trước đúng kiểu ảnh hỏng</b> sẽ gặp',
@@ -256,7 +257,7 @@ SLIDES.append(slide(3, 'RQ4: kiểu ảnh hỏng mới', 'Khả năng tổng qu�
            '''    <div class="two" style="grid-template-columns:1080px 1fr;align-items:center;gap:40px">
       <table class="kt"><tr><th style="width:420px">Mức tăng macro F1</th><th>TrivialAugment</th><th>Tăng cường suy giảm</th></tr>
       <tr><td>14 kiểu đã học</td><td>+0,045</td><td>+0,070</td></tr>
-      <tr><td>4 kiểu chưa học</td><td>+0,030</td><td>+0,024 *</td></tr>
+      <tr class="hot"><td>4 kiểu chưa học</td><td>+0,030</td><td>+0,024 *</td></tr>
       <tr><td>Nếu bỏ tuyết ra</td><td>+0,040</td><td>+0,045</td></tr></table>
   ''' + tiles([('u_brightness', 'Độ sáng'), ('u_impulse', 'Nhiễu xung'), ('u_motion', 'Mờ chuyển động'), ('u_snow', '<span class="r">Tuyết</span>')], 2, 'gap:10px 14px;width:360px;margin:0 auto;font-size:26px') + '''
     </div>
@@ -271,7 +272,7 @@ SLIDES.append(slide(3, 'RQ4: kiểu ảnh hỏng mới', 'Khả năng tổng qu�
 SLIDES.append(slide(3, 'RQ4: nguồn ảnh khác', 'Khả năng tổng quát hóa sang nguồn ảnh khác',
            'Mô hình học từ DurianLDD, chấm thẳng trên ảnh Mendeley với <b>4 lớp chung</b>.',
            '''    <div class="two" style="grid-template-columns:600px 1fr;gap:70px;align-items:center">
-      <div><div class="big xxl" style="margin-bottom:0">0,969<br><span class="r">→ 0,756</span></div>macro F1 của mô hình gốc</div>
+      <div><div class="hot" style="padding:10px 22px"><div class="big xxl" style="margin-bottom:0;font-size:110px">0,969<br><span class="r">→ 0,756</span></div></div><div style="margin-top:22px">macro F1 của mô hình gốc</div></div>
       <div class="col"><div class="sub">Macro F1 trên Mendeley: cách nào cũng quanh 0,75 đến 0,77</div>''' + bars(
                [('Để nguyên ảnh', .756, '0,756', 'gray'), ('Bộ chọn', .748, '0,748', 'gray'), ('Huấn luyện thường', .749, '0,749', 'gray'), ('TrivialAugment', .770, '0,770', 'gray'), ('Tăng cường suy giảm', .764, '0,764', 'gray')], 740, 400, 'gon') + '''</div>
     </div>''',

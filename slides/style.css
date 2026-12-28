@@ -8,7 +8,7 @@
 @font-face{font-family:Montserrat;font-weight:400 800;src:url(assets/fonts/mont-vi.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}
 @font-face{font-family:Montserrat;font-weight:400 800;src:url(assets/fonts/mont-latin.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2122,U+2212}
 
-:root{--bg:#fbfff1;--dark:#1b4637;--ink:#1d2b24;--mid:#4a9c7c;--soft:#b5e0ba;--pale:#ecf6e2;--lime:#f4eec0;--gold:#905858;--red:#a33b3b;--blue:#1d3fbb;--line:#4d8f78}
+:root{--bg:#fbfff1;--dark:#1b4637;--ink:#1d2b24;--mid:#4a9c7c;--soft:#b5e0ba;--pale:#ecf6e2;--lime:#f4eec0;--gold:#905858;--red:#f01e2c;--blue:#1d3fbb;--line:#4d8f78}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{background:#dfe6e0;color:var(--ink);font-family:Nunito,sans-serif;overflow:hidden}
@@ -112,3 +112,15 @@ tr.hl td{background:var(--pale);font-weight:800}
 .k table.kt{font-size:38px}.k table.kt th,.k table.kt td{padding:15px 22px}.kt i{height:44px}.k .kt .v b{font-size:38px}
 .gc{display:grid;grid-template-rows:repeat(3,1fr);height:660px;align-items:center}.gc>div>b:first-child{font-size:46px;font-weight:900}
 #refs{font-size:34px}#refs p{break-inside:avoid;margin-bottom:22px}
+
+/* ---------- Nhấn mạnh kết quả cần chú ý: khung đỏ ---------- */
+.k .hot{outline:5px solid var(--red);outline-offset:6px;border-radius:6px}.k tr.hot{outline:none}
+.k tr.hot td{background:#fff1f1;font-weight:800;border-top:4px solid var(--red);border-bottom:4px solid var(--red)}
+.k tr.hot td:first-child{border-left:4px solid var(--red)}.k tr.hot td:last-child{border-right:4px solid var(--red)}
+.k .tbl td.n{font-variant-numeric:tabular-nums}
+.k .gain{display:flex;flex-direction:column;gap:26px;font-size:36px;padding:0 10px}
+.k .gr{display:grid;grid-template-columns:600px 1fr;gap:24px;align-items:center;padding:12px 18px}
+.k .gr i{display:block;height:50px;background:#a9bba0}.k .gr.hot i{background:#4a9c7c}
+.k .gr .v{display:flex;align-items:center;gap:16px;font-weight:800}.k .gr small{font-weight:500;font-size:29px;color:#4b5a50}
+.k .bw{position:relative;display:block;width:300px}.k .bw u{position:absolute;top:50%;height:5px;margin-top:-2.5px;background:#10241a}
+.k .bw u::before,.k .bw u::after{content:"";position:absolute;top:-10px;width:5px;height:25px;background:#10241a}.k .bw u::before{left:0}.k .bw u::after{right:0}
