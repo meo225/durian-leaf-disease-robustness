@@ -79,7 +79,7 @@ python slides/tao_slide.py            # tạo lại index.html sau khi sửa n�
 python slides/so_do.py                # xuất lại ba sơ đồ SVG sau khi sửa sơ đồ
 ```
 
-Phím `←` `→` chuyển slide, `F` trình chiếu, `N` bật tắt lời thuyết trình, `C` bật tắt phần so với slide giữa kỳ.
+Phím `←` `→` chuyển slide, `F` trình chiếu, `N` bật tắt lời thuyết trình. Bấm chuột vào cạnh trái hoặc phải của slide cũng chuyển được.
 
 | File | Vai trò |
 |---|---|

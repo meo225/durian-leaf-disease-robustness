@@ -23,11 +23,11 @@ def text(cx, y, lines, size=27, color=PURPLE, weight=800, anchor="middle", gap=1
                    for i, line in enumerate(lines))
 
 
-def box(x, y, w, h, title):
+def box(x, y, w, h, title, size=26):
     """Khung nét đứt của một bước, tên bước nằm trên nền be ở góc trái."""
-    tag = sum(8 if c in " :I" else 18 for c in title) + 40
+    tag = (sum(8 if c in " :I" else 18 for c in title) + 40) * size / 26
     return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="#fafeff" stroke="{NAVY}" stroke-width="3" stroke-dasharray="9 6"/>'
-            f'<rect x="{x + 13}" y="{y + 13}" width="{tag:.0f}" height="42" fill="#fbeee7"/>' + text(x + 26, y + 43, title, 26, RED, 800, "start", style='font-style="italic"'))
+            f'<rect x="{x + 13}" y="{y + 13}" width="{tag:.0f}" height="42" fill="#fbeee7"/>' + text(x + 26, y + 43, title, size, RED, 800, "start", style='font-style="italic"'))
 
 
 def go(x1, y, x2):
@@ -118,28 +118,66 @@ def halves(cx, cy, size):
             + f'</g><path d="M{cx} {y}V{y + size}" stroke="#fff" stroke-width="5"/>')
 
 
+def tilt(name, cx, cy, size, angle):
+    """Ảnh xoay nhẹ quanh tâm, để xếp chồng thành một xấp ảnh."""
+    return f'<g transform="rotate({angle} {cx} {cy})">' + photo(name, cx, cy, size) + "</g>"
+
+
+def small(drawing, cx, cy, scale):
+    """Thu nhỏ một hình vẽ quanh tâm (cx, cy)."""
+    return f'<g transform="translate({cx} {cy}) scale({scale}) translate({-cx} {-cy})">{drawing}</g>'
+
+
 def quy_trinh():
-    wide, gap, high, mid = 264, 45.6, 440, 186
-    cx = [2 + wide / 2 + i * (wide + gap) for i in range(6)]
-    names = ("THU THẬP", "CHUẨN BỊ", "TẠO ẢNH HỎNG", "KHẮC PHỤC", "ĐÁNH GIÁ", "KIỂM CHỨNG")
-    notes = (("4.437 ảnh lá", "5 lớp"), ("gom ảnh gần trùng", "rồi chia tập"), ("14 kiểu × 3 mức", "= 42 điều kiện"), ("so sánh", "hai hướng"), ("macro F1 trên", "888 ảnh test"), ("kết quả còn", "đúng không?"))
-    asks = ("", "", "RQ1", "RQ2, RQ3", "", "RQ4")
-    o = "".join(box(c - wide / 2, 2, wide, high, name) + text(c, 330, note, 27) for c, name, note in zip(cx, names, notes))
-    o += "".join(link(f"M{c + wide / 2} {mid}H{c + wide / 2 + gap - 5}") for c in cx[:-1])
-    for c, ask in zip(cx, asks):
-        if ask:
-            w = len(ask) * 14 + 34
-            o += f'<rect x="{c - w / 2}" y="386" width="{w}" height="40" rx="8" fill="#14301c"/>' + text(c, 414, ask, 23, "#fff", 700)
-    o += cylinder(cx[0], mid, 208, 150, "DurianLDD")
-    for i, (name, n, share) in enumerate((("train", "3.105", .7), ("val", "444", .1), ("test", "888", .2))):
-        y = mid - 44 + i * 58
-        o += text(cx[1] - 100, y, name, 27, BROWN, 700, "start") + text(cx[1] + 100, y, f"{n}", 27, BROWN, 900, "end")
-        o += rule(cx[1] - 100, cx[1] + 100, y + 15, "#eadfca", 6) + rule(cx[1] - 100, cx[1] - 100 + 200 * share, y + 15, "#b98a3c", 6)
-    o += halves(cx[2], mid, 176)
-    o += pair(cx[3], mid, ("Xử lý ảnh", BLUE), ("Huấn luyện lại", AMBER), "hay")
-    o += matrix(cx[4], mid, 34)
-    o += pair(cx[5], mid, ("Kiểu hỏng mới", GREEN), ("Nguồn ảnh khác", GREEN), "và")
-    return wrap(444, o, "Quy trình nghiên cứu: thu thập, chuẩn bị, tạo ảnh hỏng, khắc phục, đánh giá, kiểm chứng")
+    """Phương pháp nghiên cứu: một đường chính, tách thành hai nhánh (xử lý ảnh, huấn luyện lại) rồi gộp lại ở bước đánh giá. Nhiều hình, ít chữ."""
+    widths, gap, mid = (270, 270, 520, 270, 270), 53, 344
+    left = [2 + sum(widths[:i]) + gap * i for i in range(5)]
+    right = [x + w for x, w in zip(left, widths)]
+    cx = [x + w / 2 for x, w in zip(left, widths)]
+    top, low, height = 2, 362, 324
+    branch_mid = (top + height / 2, low + height / 2)
+
+    def badge(c, y, label):
+        w = len(label) * 14 + 34
+        return f'<rect x="{c - w / 2}" y="{y}" width="{w}" height="40" rx="8" fill="#14301c"/>' + text(c, y + 28, label, 23, "#fff", 700)
+
+    def step(i, title, label):
+        return box(left[i], 118, widths[i], 452, title, 24) + (badge(cx[i], 520, label) if label else "")
+
+    o = step(0, "DỮ LIỆU", "") + step(1, "ẢNH HỎNG", "RQ1") + step(3, "ĐÁNH GIÁ", "") + step(4, "KIỂM CHỨNG", "RQ4")
+    o += tilt("d_tao", cx[0] - 38, 248, 112, -9) + tilt("d_chay", cx[0] + 38, 262, 112, 8) + tilt("d_ray", cx[0], 312, 112, -2)
+    o += text(cx[0], 456, "4.437 ảnh", 27) + text(cx[0], 488, "5 lớp bệnh", 27)
+    o += "".join(photo(n, cx[1] + dx, 246 + dy, 100) for n, dx, dy in (("s_blur", -55, 0), ("s_lowlight", 55, 0), ("s_noise", -55, 110), ("s_jpeg", 55, 110)))
+    o += text(cx[1], 456, "14 kiểu × 3 mức", 27) + text(cx[1], 488, "= 42 điều kiện", 27)
+    o += matrix(cx[3], 290, 34) + text(cx[3], 456, "Macro F1", 27) + text(cx[3], 488, "888 ảnh test", 27)
+    for k, (name, label) in enumerate((("u_snow", ["Kiểu ảnh", "hỏng mới"]), ("ngoai", ["Nguồn", "ảnh khác"]))):
+        y = 236 + k * 124
+        o += photo(name, left[4] + 66, y, 92) + text(left[4] + 126, y - 2, label, 25, GREEN, 900, "start", gap=1.15)
+    o += text(cx[4], 488, "Còn đúng không?", 27)
+    o += box(left[2], top, widths[2], height, "XỬ LÝ ẢNH", 24) + box(left[2], low, widths[2], height, "HUẤN LUYỆN LẠI", 24)
+
+    def lane(y, photos, tool, net, note, label):
+        step_w, gap_w, photo_w, net_w = 130, 26, 84, 98
+        x = left[2] + 24
+        items = [("photo", photo_w, photos[0]), ("tool", step_w, tool), ("photo", photo_w, photos[1]), ("net", net_w, net)]
+        out, centers = "", []
+        for kind, w, what in items:
+            centers.append(x + w / 2)
+            x += w + gap_w
+        out += photo(photos[0], centers[0], y, photo_w) + focus(centers[1], y, step_w, 70) + text(centers[1], y + 8, tool, 24, GREEN, 900)
+        out += photo(photos[1], centers[2], y, photo_w) + small(model(centers[3], y, net), centers[3], y, .6)
+        for (c1, w1), (c2, w2) in zip(zip(centers, (photo_w, step_w, photo_w)), zip(centers[1:], (step_w, photo_w, net_w))):
+            out += go(c1 + w1 / 2 + 6, y, c2 - w2 / 2 - 6)
+        return out + text(cx[2], y + 84, note, 27) + badge(cx[2], y + 106, label)
+
+    o += lane(branch_mid[0] - 10, ("s_blur", "p_blur"), "Bộ chọn", FROZEN, "Giữ nguyên mô hình", "RQ2, RQ3")
+    o += lane(branch_mid[1] - 10, ("s_sach", "s_noise"), "Biến đổi ảnh", LEARNED, "Mô hình học lại", "RQ2")
+    for i in (0, 1):
+        o += link(f"M{right[i]} {mid}H{left[i + 1] - 5}")
+    o += "".join(link(f"M{right[1]} {mid}H{right[1] + 26}V{y}H{left[2] - 5}") for y in branch_mid)
+    o += "".join(link(f"M{right[2]} {y}H{right[2] + 26}V{mid}H{left[3] - 5}") for y in branch_mid)
+    o += link(f"M{right[3]} {mid}H{left[4] - 5}")
+    return wrap(688, o, "Phương pháp nghiên cứu: dữ liệu, tạo ảnh hỏng, hai nhánh xử lý ảnh và huấn luyện lại, đánh giá bằng macro F1, kiểm chứng với kiểu ảnh hỏng mới và nguồn ảnh khác")
 
 
 def hai_huong():
