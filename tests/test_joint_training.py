@@ -64,3 +64,11 @@ def test_real_manifests_give_expected_counts(tmp_path, monkeypatch):
     monkeypatch.setenv(splits.MANIFEST_DIR_ENV, str(tmp_path / "joint"))
     assert len(splits.get_split("train")) == 4283, "get_split phải đọc được manifest gộp và qua kiểm sha256"
     assert len(splits.get_split("val")) == 611
+
+
+def test_durian_paths_resolve_under_durian_ldd_root():
+    """Đường dẫn DurianLDD trong manifest đã có `DLD_FinalDataset_224_spit/`, nên `durian` phải trỏ tới thư mục chứa nó, không phải vào trong nó."""
+    durian = pd.read_csv(J.ROOT / "manifests/split_manifest.csv")
+    frame = J.joint_frame(durian, _mendeley(), CLASS_MAP, 1000, ["train", "val"])
+    first = frame[frame["image_path"].str.startswith("durian/")]["image_path"].iloc[0]
+    assert first.split("/")[1] == "DLD_FinalDataset_224_spit", first
