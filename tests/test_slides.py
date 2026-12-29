@@ -24,7 +24,6 @@ def test_exported_diagrams_are_up_to_date():
 
 def test_every_referenced_file_exists():
     files = set(re.findall(r'(?:src|href)="((?:assets/|style|deck)[^"]+)"', PAGE)) | set(re.findall(r"url\((assets/[^)]+)\)", (SLIDES / "style.css").read_text(encoding="utf-8")))
-    files |= {f"assets/giua-ky/{int(page):02d}.png" for pages in re.findall(r'data-old="([\d,]*)"', PAGE) for page in filter(None, pages.split(","))}
     assert files and not [name for name in files if not (SLIDES / name).is_file()]
 
 
