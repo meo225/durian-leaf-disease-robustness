@@ -37,6 +37,12 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=
   else if(k==='n')$('#bN').click();else if(k==='f')full()});
 addEventListener('hashchange',()=>show((parseInt(location.hash.slice(1))||1)-1));
 new ResizeObserver(fit).observe($('#stage'));
+const setW=w=>{w=w<40?0:Math.min(520,Math.max(52,w));document.body.style.setProperty('--tocw',w+'px');document.body.classList.toggle('toc-hide',!w);document.body.classList.toggle('toc-narrow',w>0&&w<150);try{localStorage.tocW=w}catch{}fit()};
+{let w=270;try{if(localStorage.tocW!==undefined)w=+localStorage.tocW}catch{}setW(w);
+ const g=$('#grip');g.addEventListener('pointerdown',e=>{e.preventDefault();g.setPointerCapture(e.pointerId);g.classList.add('on');document.body.style.cursor='col-resize'});
+ g.addEventListener('pointermove',e=>{if(g.classList.contains('on'))setW(e.clientX)});
+ g.addEventListener('pointerup',()=>{g.classList.remove('on');document.body.style.cursor=''});
+ g.addEventListener('dblclick',()=>setW(270))}
 fit();show((parseInt(location.hash.slice(1))||1)-1);
 let ver;if(location.protocol.startsWith('http')&&!location.search.includes('check'))setInterval(async()=>{try{const v=await(await fetch('/__version')).text();if(ver&&v!==ver)location.reload();ver=v}catch{}},1500);
 // ?check: liệt kê phần tử tràn khung, ảnh hỏng, để kiểm tra tự động

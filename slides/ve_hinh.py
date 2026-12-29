@@ -20,16 +20,19 @@ import pandas as pd
 from src.evaluation import report_summary as rs
 
 OUT = Path(__file__).resolve().parent / "assets/hinh"
-FONT = 17
-# Tên đầy đủ của bốn hệ, thay cho nhãn rút gọn trong report_summary (ví dụ "Suy giảm")
+# Thang cỡ chữ chung: chữ trong mọi biểu đồ hiển thị đúng TEXT_PX px trên slide 1920.
+# Quy ước: 100 px slide = 1 inch, lưu dpi 200, nên cỡ chữ (pt) = TEXT_PX * 0.72 và hình hiển thị ở đúng kích thước tự nhiên (rộng = số pixel ảnh / 2).
+TEXT_PX = 21
+FONT = TEXT_PX * 0.72
+# Tên đầy đủ của bốn phương pháp, thay cho nhãn rút gọn trong report_summary (ví dụ "Suy giảm")
 NAMES = {"none": "Không xử lý", "selector": "Bộ chọn xử lý ảnh",
-         "trivialaugment": "Huấn luyện lại với TrivialAugment", "degradation": "Huấn luyện lại với ảnh suy giảm"}
+         "trivialaugment": "Huấn luyện lại với TrivialAugment", "degradation": "Huấn luyện lại với augmentation suy giảm"}
 
 
 def style():
     rs._style()
     plt.rcParams["legend.handletextpad"] = 0.3
-    plt.rcParams.update({"font.size": FONT, "axes.titlesize": FONT + 1, "axes.labelsize": FONT, "xtick.labelsize": FONT, "ytick.labelsize": FONT, "legend.fontsize": FONT})
+    plt.rcParams.update({"font.size": FONT, "axes.titlesize": FONT, "axes.labelsize": FONT, "xtick.labelsize": FONT, "ytick.labelsize": FONT, "legend.fontsize": FONT})
 
 
 def heatmap():
@@ -38,7 +41,7 @@ def heatmap():
     d = d[d["family"] != "clean"]
     pv = d.pivot(index="family", columns="severity", values="degradation")
     pv = pv.loc[pv[3].sort_values(ascending=False).index]
-    fig, ax = plt.subplots(figsize=(8.2, 8.6))
+    fig, ax = plt.subplots(figsize=(9.4, 7.0))
     im = ax.imshow(pv.values, cmap="Reds", vmin=0, vmax=0.4, aspect="auto")
     ax.set_xticks(range(3), ["Mức 1", "Mức 2", "Mức 3"])
     ax.set_yticks(range(len(pv)), [rs.FAMILY_LABELS[f] for f in pv.index])
@@ -46,7 +49,7 @@ def heatmap():
     for i in range(len(pv)):
         for j in range(3):
             v = pv.values[i, j]
-            ax.text(j, i, rs.number(v, 3), ha="center", va="center", fontsize=FONT - 1, color="white" if v > 0.25 else rs.INK)
+            ax.text(j, i, rs.number(v, 3), ha="center", va="center", fontsize=FONT, color="white" if v > 0.25 else rs.INK)
     cb = fig.colorbar(im, ax=ax, fraction=0.05, pad=0.03)
     cb.set_label("Mức giảm macro F1")
     cb.ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: rs.number(v, 2)))
@@ -55,7 +58,7 @@ def heatmap():
 
 def severity():
     scores = rs.read("final_eval/seen__condition_scores.csv")
-    fig, ax = plt.subplots(figsize=(14, 7))
+    fig, ax = plt.subplots(figsize=(15.0, 5.8))
     for (g, s), (_, label, color) in zip((("reference", "none"), ("reference", "selector"), ("retrained", "trivialaugment"), ("retrained", "degradation")), rs.SERIES):
         c = rs._pick(scores, g, s).groupby("severity")["macro_f1"].mean()
         ax.plot(c.index, c.values, color=color, linewidth=3, marker="o", markersize=10, markeredgecolor="white", markeredgewidth=1.5)
@@ -76,16 +79,16 @@ def chon_baseline():
     g = g.loc[[k for k, _ in order]]
     names = [n for _, n in order]
     colors = ["#4c78a8", "#f58518", "#54a24b"]  # cùng tông màu với hình ở báo cáo giữa kỳ
-    fig, (a, b) = plt.subplots(1, 2, figsize=(9.4, 6.2))
-    for ax, col, sd, title, lim, step in ((a, "f1", "f1_sd", "Macro F1 trên ảnh sạch", (0, 1.12), 0.2), (b, "drop", "drop_sd", "Mức giảm F1 khi ảnh hỏng", (0, 0.33), 0.1)):
+    fig, (a, b) = plt.subplots(1, 2, figsize=(8.8, 5.8))
+    for ax, col, sd, title, lim, step in ((a, "f1", "f1_sd", "Macro F1 trên ảnh sạch", (0, 1.12), 0.2), (b, "drop", "drop_sd", "Mức giảm F1 khi ảnh suy giảm", (0, 0.33), 0.1)):
         bars = ax.bar(names, g[col], yerr=g[sd], color=colors, capsize=8, error_kw={"lw": 2})
         for bar, v, e in zip(bars, g[col], g[sd]):
-            ax.text(bar.get_x() + bar.get_width() / 2, v + e + lim[1] * 0.02, rs.number(v), ha="center", fontsize=FONT - 4, weight="bold")
+            ax.text(bar.get_x() + bar.get_width() / 2, v + e + lim[1] * 0.02, rs.number(v), ha="center", fontsize=FONT, weight="bold")
         ax.set(title=title, ylim=lim)
         ax.set_xticks([])
         rs._comma(ax.yaxis, step)
         ax.grid(axis="x", visible=False)
-    fig.legend(bars, names, ncols=3, loc="lower center", bbox_to_anchor=(0.5, -0.06), frameon=False, fontsize=FONT - 2)
+    fig.legend(bars, names, ncols=3, loc="lower center", bbox_to_anchor=(0.5, -0.06), frameon=False, fontsize=FONT)
     fig.tight_layout(w_pad=3, rect=(0, 0.06, 1, 1))
     rs._save(fig, OUT / "chon_baseline.png")
 
@@ -98,17 +101,17 @@ def _bar_values(ax, bars, values, errors=None, pad=0.004, signed=False):
         e = 0 if not np.isfinite(e) else e
         y = v + e + pad if v >= 0 else v - e - pad
         text = ("+" if signed and v > 0 else "") + rs.number(v)
-        ax.text(bar.get_x() + bar.get_width() / 2, y, text, ha="center", va="bottom" if v >= 0 else "top", fontsize=FONT - 4)
+        ax.text(bar.get_x() + bar.get_width() / 2, y, text, ha="center", va="bottom" if v >= 0 else "top", fontsize=FONT)
 
 
 def sau_he():
-    """Macro F1 của sáu hệ trên test: 14 kiểu đã học (42 điều kiện) và 4 kiểu chưa học (12 điều kiện). Vạch lỗi là độ lệch chuẩn 3 seed."""
+    """Macro F1 của sáu phương pháp trên test: 14 kiểu đã thấy (42 điều kiện) và 4 kiểu chưa thấy (12 điều kiện). Vạch lỗi là độ lệch chuẩn 3 seed."""
     table = rs.system_table().set_index("system")
-    order = [("none", "Không xử lý"), ("selector", "Bộ chọn"), ("oracle_family", "Cận trên\ntheo kiểu"),
-             ("baseline", "Huấn luyện\nlại cơ sở"), ("trivialaugment", "Trivial-\nAugment"), ("degradation", "Tăng cường\nsuy giảm")]
+    order = [("none", "Không xử lý"), ("selector", "Bộ chọn"), ("oracle_family", "Oracle\ntheo kiểu"),
+             ("baseline", "Baseline"), ("trivialaugment", "Trivial-\nAugment"), ("degradation", "Augmentation\nsuy giảm")]
     x = np.arange(len(order)); w = 0.38
-    fig, ax = plt.subplots(figsize=(15, 6.2))
-    for k, (col, sd, label, color) in enumerate((("seen_f1", "seen_sd", "14 kiểu đã học", BLUE), ("unseen_f1", "unseen_sd", "4 kiểu chưa học", ORANGE))):
+    fig, ax = plt.subplots(figsize=(11.5, 5.6))
+    for k, (col, sd, label, color) in enumerate((("seen_f1", "seen_sd", "14 kiểu đã thấy", BLUE), ("unseen_f1", "unseen_sd", "4 kiểu chưa thấy", ORANGE))):
         v = [table.loc[s, col] for s, _ in order]; e = [table.loc[s, sd] for s, _ in order]
         bars = ax.bar(x + (k - 0.5) * w, v, w, yerr=[0 if not np.isfinite(i) else i for i in e], color=color, label=label, capsize=5, error_kw={"lw": 1.5})
         _bar_values(ax, bars, v, e, pad=0.003)
@@ -122,31 +125,34 @@ def sau_he():
 
 
 def doi_nguon():
-    """Macro F1 trên 4 lớp chung: validation DurianLDD so với ảnh Mendeley, cùng mô hình, không huấn luyện lại."""
+    """Macro F1 trên 4 lớp chung: validation DurianLDD so với ảnh Mendeley, cùng mô hình, không huấn luyện lại. Thanh ngang để nhãn dài không bị chồng."""
     s = rs.read("external_durian/scores.csv")
-    order = [("reference_v1", "none", "Không xử lý"), ("reference_v1", "selector", "Bộ chọn"), ("retrained", "baseline", "Huấn luyện\nlại cơ sở"),
-             ("retrained", "trivialaugment", "Trivial-\nAugment"), ("retrained", "degradation", "Tăng cường\nsuy giảm")]
+    order = [("reference_v1", "none", "Không xử lý"), ("reference_v1", "selector", "Bộ chọn"), ("retrained", "baseline", "Baseline"),
+             ("retrained", "trivialaugment", "TrivialAugment"), ("retrained", "degradation", "Augmentation suy giảm")]
     inside = [s[(s.model == m) & (s.system == y)].in_domain_macro_f1.mean() for m, y, _ in order]
     outside = [s[(s.model == m) & (s.system == y)].macro_f1.mean() for m, y, _ in order]
-    x = np.arange(len(order)); w = 0.38
-    fig, ax = plt.subplots(figsize=(12, 4.9))
+    y = np.arange(len(order))[::-1]; h = 0.38
+    fig, ax = plt.subplots(figsize=(8.4, 2.7))
     for k, (v, label, color) in enumerate(((inside, "DurianLDD (ảnh sạch)", GRAY), (outside, "Mendeley (ảnh sạch, nguồn khác)", BLUE))):
-        _bar_values(ax, ax.bar(x + (k - 0.5) * w, v, w, color=color, label=label), v, pad=0.004)
-    ax.set_xticks(x, [n for _, _, n in order]); ax.set_ylim(0.6, 1.02); ax.set_ylabel("Macro F1, 4 lớp chung")
-    ax.grid(axis="x", visible=False); rs._comma(ax.yaxis, 0.1)
-    ax.legend(ncols=2, loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False)
+        pos = y + (0.5 - k) * h
+        ax.barh(pos, v, h, color=color, label=label)
+        for yy, val in zip(pos, v):
+            ax.text(val + 0.006, yy, rs.number(val), va="center", fontsize=FONT)
+    ax.set_yticks(y, [n for _, _, n in order]); ax.set_xlim(0.6, 1.07); ax.set_xlabel("Macro F1, 4 lớp chung")
+    ax.grid(axis="y", visible=False); rs._comma(ax.xaxis, 0.1)
+    ax.legend(ncols=1, loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False)
     rs._save(fig, OUT / "doi_nguon.png")
 
 
 def lap_lai():
-    """Macro F1 trung bình 42 điều kiện trên test của sáu hệ, vẽ riêng hai khung DurianLDD và Mendeley, cùng trục tung và cùng màu theo hệ.
-    DurianLDD: hệ huấn luyện lại 3 seed (trừ TA hình học 1 seed), lấy trung bình; Mendeley: 1 seed."""
-    order = [("reference", "none", "Không xử lý"), ("reference", "selector", "Bộ chọn"), ("retrained", "baseline", "Huấn luyện lại cơ sở"),
-             ("retrained", "trivialaugment_geometric", "TA chỉ phép hình học"), ("retrained", "trivialaugment", "TrivialAugment"),
-             ("retrained", "degradation", "Tăng cường suy giảm")]
+    """Macro F1 trung bình 42 điều kiện trên test của sáu phương pháp, vẽ riêng hai khung DurianLDD và Mendeley, cùng trục tung và cùng màu theo hệ.
+    DurianLDD: hệ huấn luyện lại 3 seed (trừ TrivialAugment hình học 1 seed), lấy trung bình; Mendeley: 1 seed."""
+    order = [("reference", "none", "Không xử lý"), ("reference", "selector", "Bộ chọn"), ("retrained", "baseline", "Baseline"),
+             ("retrained", "trivialaugment_geometric", "TrivialAugment hình học"), ("retrained", "trivialaugment", "TrivialAugment"),
+             ("retrained", "degradation", "Augmentation suy giảm")]
     colors = ["#9d9d9d", "#4c78a8", "#bab0ac", "#e45756", "#f58518", "#54a24b"]
     sources = (("DurianLDD (test, 3 seed)", "final_eval/seen__condition_scores.csv"), ("Mendeley (test, 1 seed)", "replication/condition_scores.csv"))
-    fig, axes = plt.subplots(1, 2, figsize=(14, 5.6), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10.0, 4.2), sharey=True)
     for ax, (title, path) in zip(axes, sources):
         d = rs.read(path)
         d = d[d.condition != "clean"]
@@ -157,12 +163,38 @@ def lap_lai():
         bars = ax.bar(x, values, 0.75, color=colors, label=[name for _, _, name in order])
         _bar_values(ax, bars, values, pad=0.003)
         ax.set_xticks([])
-        ax.set_title(title, fontsize=FONT + 2, pad=10, loc="center")
+        ax.set_title(title, fontsize=FONT, pad=10, loc="center")
         ax.grid(axis="x", visible=False)
     axes[0].set_ylim(0.80, 1.0); axes[0].set_ylabel("Macro F1, trung bình 42 điều kiện"); rs._comma(axes[0].yaxis, 0.05)
-    fig.legend(*axes[0].get_legend_handles_labels(), ncols=3, loc="lower center", bbox_to_anchor=(0.5, 0.98), frameon=False, fontsize=FONT + 1)
+    fig.legend(*axes[0].get_legend_handles_labels(), ncols=3, loc="lower center", bbox_to_anchor=(0.5, 0.98), frameon=False, fontsize=FONT)
     fig.tight_layout(w_pad=3)
     rs._save(fig, OUT / "lap_lai.png")
+
+
+def bo_chon_luat():
+    """Vùng áp dụng của hai luật của bộ chọn (ngưỡng đã khóa ở 5.3), vẽ lại cùng cỡ chữ với các biểu đồ khác."""
+    from matplotlib.patches import Rectangle
+    GREEN, RED, GREY = "#bfe3bf", "#f2b1b1", "#e4e4e4"
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10.2, 5.6), gridspec_kw={"width_ratios": [1, 1.1]})
+
+    def box(ax, x0, x1, y0, y1, color, text):
+        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, facecolor=color, edgecolor="#555", lw=1))
+        ax.text((x0 + x1) / 2, (y0 + y1) / 2, text, ha="center", va="center", fontsize=FONT, linespacing=1.15)
+
+    a.set(xlim=(0, 0.03), ylim=(0, 1.0), title="Luật 1: lọc nhiễu", xlabel="Mức nhiễu (σ)", ylabel="Độ sáng trung bình")
+    box(a, 0, 0.0106, 0, 1.0, GREY, "Giữ\nnguyên")
+    box(a, 0.0106, 0.03, 0.308, 1.0, GREEN, "Lọc song\nphương 7×7")
+    box(a, 0.0106, 0.03, 0, 0.308, RED, "Bị chặn:\nảnh tối")
+    a.set_xticks([0, 0.0106, 0.03], ["0", "0,0106", "0,03"]); a.set_yticks([0, 0.308, 1.0], ["0", "0,308", "1"])
+    b.set(xlim=(0, 0.6), ylim=(0, 0.012), title="Luật 2: làm nét", xlabel="Phương sai MSCN", ylabel="Mức nhiễu (σ)")
+    box(b, 0.18, 0.6, 0, 0.012, GREY, "Giữ\nnguyên")
+    box(b, 0, 0.18, 0.0034, 0.012, RED, "Bị chặn:\nảnh\nnhiễu")
+    box(b, 0, 0.18, 0, 0.0034, GREEN, "Unsharp\nmask")
+    b.set_xticks([0, 0.18, 0.6], ["0", "0,18", "0,6"]); b.set_yticks([0, 0.0034, 0.012], ["0", "0,0034", "0,012"])
+    for ax in (a, b):
+        ax.grid(False)
+    fig.tight_layout(w_pad=2)
+    rs._save(fig, OUT / "luat_bo_chon_gk.png")
 
 
 def nham_lan_goc():
@@ -177,7 +209,7 @@ def nham_lan_goc():
 
 
 def families():
-    """Biểu đồ cột nhóm như giữa kỳ: macro F1 trên test của bốn hệ theo 14 kiểu ảnh hỏng đã thấy, trung bình ba mức."""
+    """Biểu đồ cột nhóm như giữa kỳ: macro F1 trên test của bốn phương pháp theo 14 kiểu suy giảm đã thấy, trung bình ba mức."""
     seen = rs._wide(rs.read("final_eval/seen__condition_scores.csv"))
     seen = seen.loc[seen.iloc[:, 0].sort_values().index]
     fig, ax = plt.subplots(figsize=(16, 5.6))
@@ -199,8 +231,6 @@ def families():
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     style()
-    for f, size in ((heatmap, 17), (families, 20), (severity, 27), (chon_baseline, 20), (nham_lan_goc, 0), (sau_he, 20), (doi_nguon, 20), (lap_lai, 20)):
-        FONT = size
-        style()
+    for f in (heatmap, severity, chon_baseline, nham_lan_goc, sau_he, doi_nguon, lap_lai, bo_chon_luat):
         f()
         print(f.__name__)
