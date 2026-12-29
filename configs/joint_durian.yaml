@@ -1,0 +1,39 @@
+# Phép thử huấn luyện gộp DurianLDD + Mendeley (task 6.2 v3). Notebook: 23_joint_training_durian.ipynb.
+#
+# Câu hỏi: khi mô hình được học cả hai nguồn, hai bộ nhãn có tương thích không?
+#   - Nếu cả hai validation đều đạt gần mức trong miền (khoảng 0,95) và cặp Phomopsis, cháy lá không còn nhầm nhiều: nhãn tương thích,
+#     khoảng sụt ở 6.2 chỉ do mô hình chưa thấy nguồn đó.
+#   - Nếu cặp Phomopsis, cháy lá vẫn nhầm nhiều, hoặc điểm trên DurianLDD tụt khi thêm Mendeley: hai bộ gán nhãn hai lớp này mâu thuẫn nhau.
+# Đây là phân tích bổ sung, đặt ra sau khi đã thấy kết quả v1 và v2. Khóa trước khi chạy, không chỉnh theo kết quả.
+
+task: "6.2-v3"
+
+# Quy tắc ánh xạ lớp, điều kiện ảnh `matched`, split Mendeley (đã loại 121 ảnh trùng): đọc nguyên từ config v2, không chép lại.
+base_config: configs/external_durian_v2.yaml
+
+joint:
+  # Thư mục ảnh chung: `durian` trỏ tới ảnh DurianLDD, `mendeley` trỏ tới ảnh Mendeley đã đưa về cùng điều kiện lưu với DurianLDD (224, JPEG 75, 4:2:0).
+  image_root: datasets/joint_durian
+  manifest_dir: manifests/joint_durian
+  # Mendeley đưa vào theo đúng split của 6.2b (train, val). Test không mở.
+  mendeley_splits: [train, val]
+  # Mô hình 5 lớp của DurianLDD. Lớp rầy chỉ có ảnh từ DurianLDD, Mendeley đóng góp 4 lớp còn lại.
+  # group_id của Mendeley cộng thêm hằng số này để không trùng group_id của DurianLDD.
+  group_offset: 1000000
+  # Giao thức 5.9, nhánh baseline (chỉ lật và xoay), giống nhánh baseline của hai chiều ở v2.
+  arm: baseline
+  seeds: [42, 43, 44]
+  name_prefix: joint_
+
+statistics:
+  bootstrap_resamples: 1000
+  bootstrap_seed: 42
+
+# Quy tắc đọc kết quả, ghi trước khi chạy. Tất cả đo trên validation, trung bình 3 seed.
+reading:
+  # Mô hình gộp đạt ít nhất mức này trên validation Mendeley thì coi là học được nguồn Mendeley.
+  min_mendeley_f1: 0.90
+  # Điểm trên validation DurianLDD (4 lớp chung) được phép thấp hơn mô hình chỉ học DurianLDD tối đa mức này.
+  max_durian_drop: 0.02
+  # Tỉ lệ ảnh Phomopsis bị đoán là cháy lá (hoặc ngược lại), trên bất kỳ validation nào, vượt mức này thì coi cặp lớp đó còn mâu thuẫn.
+  max_pair_confusion: 0.10
