@@ -1,0 +1,4 @@
+direction,train,test,seeds,in_domain_f1,cross_f1,cross_f1_sd,gap
+DurianLDD → Mendeley (original),DurianLDD,Mendeley original,3,0.9719098540612038,0.7485330557365257,0.011290180192597383,0.22337679832467805
+DurianLDD → Mendeley (matched),DurianLDD,Mendeley matched,3,0.9719098540612038,0.7180817115429278,0.019234540379482756,0.253828142518276
+Mendeley (matched) → DurianLDD,Mendeley matched,DurianLDD val,3,0.9889307671075586,0.5547754487147265,0.017947627211273826,0.43415531839283206

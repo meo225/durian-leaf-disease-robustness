@@ -1,0 +1,55 @@
+# Đánh giá ngoài miền, bản v2 (task 6.2 v2). Đặc tả và lý do: docs/task-6.2-external-durian-v2.md. Notebook: 17_external_durian_v2.ipynb.
+#
+# v2 không thay kết quả v1 (reports/external_durian/). v2 là phân tích bổ sung, đặt ra SAU khi đã thấy kết quả v1 và khảo sát bộ Mendeley:
+# DurianLDD lưu JPEG chất lượng ~75 ở 224×224, Mendeley lưu JPEG ~95 ở 400×400. v2 tách yếu tố này ra bằng hai phép đo:
+#   A (chiều xuôi): model DurianLDD đo trên ảnh Mendeley để nguyên như v1, và trên ảnh Mendeley đã đưa về cùng điều kiện lưu ảnh với DurianLDD.
+#   B (chiều ngược): train trên Mendeley (4 lớp chung, ảnh đã đưa về cùng điều kiện), đo trên validation DurianLDD.
+# Khóa trước khi chạy notebook, không chỉnh theo kết quả v2. Muốn đổi thì ghi là bản sửa trong docs và nêu lý do.
+
+task: "6.2-v2"
+
+# Mọi quy tắc của v1 (ánh xạ lớp, số ảnh, tiền xử lý, dò trùng, reference, bộ chọn) đọc từ config v1, không chép lại ở đây.
+base_config: configs/external_durian.yaml
+
+# Điều kiện lưu ảnh của DurianLDD. Đo trên máy bằng bảng lượng tử JPEG của 300 ảnh mỗi bộ:
+#   DurianLDD: 224×224, chất lượng 75 (300/300 ảnh), lấy mẫu màu 4:2:0.
+#   Mendeley v4: 400×400, chất lượng 95 (300/300 ảnh), lấy mẫu màu 4:2:0.
+# Notebook đo lại trên Kaggle (chỉ ảnh validation DurianLDD) và dừng nếu lệch quá `max_quality_gap`.
+matched:
+  image_size: 224
+  jpeg_quality: 75
+  subsampling: "4:2:0"
+  max_quality_gap: 3
+  profile_images: 300
+
+# A: chiều xuôi. `original` là đúng đường đọc ảnh của v1 (xoay EXIF, cắt giữa, resize 224). `matched` là `original` rồi nén JPEG như trên.
+forward:
+  conditions: [original, matched]
+  # Bộ chọn đã khóa ở 5.3 chạy trên reference. Không hiệu chỉnh lại.
+  selector: true
+  # Nhánh huấn luyện lại của 5.9. Nhánh baseline là mốc để so với chiều ngược (cùng giao thức 5.9).
+  retrained_arms: [baseline, degradation, trivialaugment]
+  seeds: [42, 43, 44]
+
+# B: chiều ngược.
+reverse:
+  # Split theo nhóm trùng của 6.2b, đã loại 121 ảnh trùng gần với DurianLDD. v2 chỉ giữ 4 lớp chung, giữ nguyên split và group_id.
+  source_manifest: manifests/replication
+  manifest_dir: manifests/external_durian_v2
+  # Trên Kaggle, notebook ghi bản ảnh đã đưa về cùng điều kiện vào đây. Đường dẫn trong manifest tính từ thư mục này.
+  image_root: datasets/mendeley_matched
+  # Thứ tự này là thứ tự nhãn của model chiều ngược. Mỗi lớp map sang DurianLDD theo class_map của v1.
+  classes: [Leaf_Algal, Leaf_Blight, Leaf_Healthy, Leaf_Phomopsis]
+  # Giao thức 5.9, nhánh baseline (chỉ lật và xoay), giống nhánh baseline của chiều xuôi.
+  arm: baseline
+  seeds: [42, 43, 44]
+  name_prefix: rev_
+  # Model 6 lớp đã train ở 6.2b trên ảnh Mendeley để nguyên. Có trong Input thì đo thêm trên validation DurianLDD (tham khảo), không có thì bỏ qua.
+  replication_checkpoint: rep_swin_tiny_ctrl_baseline_seed42.pt
+  replication_classes: [Leaf_Algal, Leaf_Blight, Leaf_Colletotrichum, Leaf_Healthy, Leaf_Phomopsis, Leaf_Rhizoctonia]
+
+statistics:
+  bootstrap_resamples: 1000
+  bootstrap_seed: 42
+  # Quy tắc 5.9 cho so sánh nhiều seed: hiệu trung bình phải lớn hơn k lần SD seed gộp.
+  k: 2.5

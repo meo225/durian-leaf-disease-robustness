@@ -1,0 +1,79 @@
+{
+  "task": "6.2-v2",
+  "dataset": "10.17632/pxzvksbwnj.4",
+  "dataset_root": "/kaggle/input/datasets/thaile26/a-durian-leaf-image-dataset-v4/A Durian Leaf Image Dataset of Common Diseases in Vietnam for Agricultural Diagnosis/Durian_Leaf_Diseases",
+  "stages": [
+    "forward",
+    "reverse_train",
+    "reverse_eval"
+  ],
+  "evaluated_images": 1676,
+  "near_duplicates": 121,
+  "matched": {
+    "image_size": 224,
+    "jpeg_quality": 75,
+    "subsampling": "4:2:0"
+  },
+  "profiles": [
+    {
+      "source": "DurianLDD val",
+      "images": 300,
+      "size": "224×224",
+      "size_share": 1.0,
+      "quality": 75,
+      "quality_share": 1.0,
+      "subsampling": "4:2:0",
+      "subsampling_share": 1.0,
+      "kb_mean": 10.913792317708333
+    },
+    {
+      "source": "Mendeley gốc",
+      "images": 300,
+      "size": "400×400",
+      "size_share": 1.0,
+      "quality": 95,
+      "quality_share": 1.0,
+      "subsampling": "4:2:0",
+      "subsampling_share": 1.0,
+      "kb_mean": 68.41829752604167
+    },
+    {
+      "source": "Mendeley matched (đã ghi)",
+      "images": 300,
+      "size": "224×224",
+      "size_share": 1.0,
+      "quality": 75,
+      "quality_share": 1.0,
+      "subsampling": "4:2:0",
+      "subsampling_share": 1.0,
+      "kb_mean": 10.097981770833334
+    }
+  ],
+  "commit": "e46233b",
+  "branch": "external-durian-v2",
+  "selector_sha256": "d72fb6a63d1ccde8b4edc2ec146722d648acaba916f5175b959cbf1f1ffa9898",
+  "reverse_manifest_sha256": "8ec40822692e36d276d3a39561fac05894a2a986a762a7a7d20939d53ae7c778",
+  "checkpoint_sha256": {
+    "swin_tiny_seed42.pt": "166590a858327135243b15630237bc1e3b786d308a423e57a898d07d2df39370",
+    "swin_tiny_ctrl_baseline_seed42.pt": "ed5744e78ee5511810e4eac2ab55c70f4076a38158445af60126202c3fafd91c",
+    "swin_tiny_ctrl_baseline_seed43.pt": "fd9d1793b95edd30eca896c94c12b7b618d083e1fe8893b2c2171fc2c315f443",
+    "swin_tiny_ctrl_baseline_seed44.pt": "1e9d9ebeb2a480dd1c8b03d0bf6a33fc5162a7c157ce9f48199930dea755daf3",
+    "swin_tiny_aug_seed42.pt": "73308d76944edd9f18ec2955a83bc855bd568632a87187155dc8fcd8e264b2bd",
+    "swin_tiny_aug_seed43.pt": "238d808761518418511a1c74f08394d8db845cabdc148168bc169f04b72e5597",
+    "swin_tiny_aug_seed44.pt": "5837e064b66c07bb636c5d5b85917d06c389bb3bfd815a933122791478c5300a",
+    "swin_tiny_trivialaugment_seed42.pt": "dd75c51897e59e3e65072cbf2011fa58ccc3a24ea1381b25dd4eda10d75d574a",
+    "swin_tiny_trivialaugment_seed43.pt": "c0baa25039b94624d1c1b8f516d4e68f4cfff0f26ceafcaba00ee2472db10711",
+    "swin_tiny_trivialaugment_seed44.pt": "e05ddf973aae75a76a8eefeeab2db2fcbc64acc59cd47061c196b8f1da10843b",
+    "rev_swin_tiny_ctrl_baseline_seed42.pt": "9238708de1ed6ba9599f69f81d369c088e3fd3856c7019776598bd1d8a66d6ce",
+    "rev_swin_tiny_ctrl_baseline_seed43.pt": "6b2b4189720d116e1ab150ce46be758211efa5e44c0b10b814b378817095a127",
+    "rev_swin_tiny_ctrl_baseline_seed44.pt": "a7f4834cb3fd1581b56719a4c8ce198fa3614c39127908adf5b10a911718d88b"
+  },
+  "statistics": {
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 42,
+    "k": 2.5
+  },
+  "durianldd_test_opened": false,
+  "mendeley_test_opened": false,
+  "selector_recalibrated": false
+}

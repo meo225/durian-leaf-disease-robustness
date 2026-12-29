@@ -1,0 +1,40 @@
+{
+  "task": "6.2-v2",
+  "dataset": "10.17632/pxzvksbwnj.4",
+  "method": "Giữ các dòng của manifests/replication thuộc reverse.classes, không chia lại (giữ split và group_id của 6.2b).",
+  "classes": [
+    "Leaf_Algal",
+    "Leaf_Blight",
+    "Leaf_Healthy",
+    "Leaf_Phomopsis"
+  ],
+  "source_manifest_sha256": "097a2193468713a0af8505a79b90ceef9c51ac44264e725ba5fd33f5577030c5",
+  "commit": "0b8983a",
+  "total_images": 1676,
+  "split_counts": {
+    "test": 331,
+    "train": 1178,
+    "val": 167
+  },
+  "split_class_distribution": {
+    "test": {
+      "Leaf_Algal": 92,
+      "Leaf_Blight": 62,
+      "Leaf_Healthy": 94,
+      "Leaf_Phomopsis": 83
+    },
+    "train": {
+      "Leaf_Algal": 324,
+      "Leaf_Blight": 223,
+      "Leaf_Healthy": 341,
+      "Leaf_Phomopsis": 290
+    },
+    "val": {
+      "Leaf_Algal": 46,
+      "Leaf_Blight": 34,
+      "Leaf_Healthy": 49,
+      "Leaf_Phomopsis": 38
+    }
+  },
+  "manifest_sha256": "8ec40822692e36d276d3a39561fac05894a2a986a762a7a7d20939d53ae7c778"
+}
