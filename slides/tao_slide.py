@@ -387,22 +387,21 @@ SLIDES.append(slide(3, 'Vì sao đổi nguồn ảnh', 'Vì sao đổi nguồn �
            '',
            '''    <div class="two" style="grid-template-columns:1fr 800px;gap:26px;align-items:center;--fs:31px">
       <div class="col"><ul>
-        <li><b>Không do lỗi dữ liệu</b>: huấn luyện ngay trên Mendeley đạt <b class="r">0,951</b></li>
-        <li><b>Cách chụp khác nhau</b> (hình bên): Mendeley chụp cận <b>một lá</b>, nền cắt bớt; DurianLDD chụp cả cành, nhiều lá, nền vườn</li>
-        <li><b>Thống kê chất lượng ảnh lệch</b><ul><li>Độ nét trung vị <b class="r">0,197</b> so với 0,280</li><li><b class="r">23,7%</b> ảnh ngoài khoảng thường gặp về độ tương phản cục bộ, <b class="r">12,9%</b> về nhiễu</li></ul></li>
-        <li><b>Lỗi dồn vào lớp có đốm nhỏ</b><ul><li>Recall: đốm tảo <b class="r">0,647</b>, Phomopsis <b class="r">0,672</b>, cháy lá <b class="r">0,696</b>, lá khỏe 0,919</li><li>Nhầm nhiều nhất: Phomopsis → cháy lá <b>27%</b>, đốm tảo → Phomopsis <b>19%</b></li></ul></li>
-        <li><b>Xử lý ảnh càng bất lợi</b>: ngưỡng bộ chọn bật trên <b class="r">13,1%</b> ảnh (so với 1,4%)</li></ul></div>
+        <li><b>Không do lỗi dữ liệu</b>: huấn luyện ngay trên Mendeley đạt <b>0,951</b></li>
+        <li><b>Không do cách nén ảnh</b>: nén Mendeley về đúng như DurianLDD (224, JPEG 75)<ul><li>Mô hình gốc: 0,756 → 0,770 (+0,014, chưa phân biệt được)</li><li>Các mô hình huấn luyện lại còn giảm thêm 0,02–0,03</li></ul></li>
+        <li><b>Lệch cả hai chiều</b>: huấn luyện trên Mendeley, thử trên DurianLDD<ul><li>0,989 → <b>0,555</b> (giảm 0,43, chiều xuôi giảm 0,22)</li><li>Cháy lá chỉ nhận đúng 17–59%</li></ul></li>
+        <li><b>Lỗi dồn vào phân biệt các bệnh</b><ul><li>Lá khỏe vẫn nhận đúng 92%</li><li>Phomopsis → cháy lá <b>27%</b>, đốm tảo → Phomopsis <b>19%</b></li></ul></li>
+        <li><b>Cách chụp khác</b>: Mendeley cận một lá, DurianLDD cả cành, nền vườn</li></ul></div>
       <div><img class="fig" src="assets/hinh/doi_nguon_mau.png" style="width:100%;padding:6px" alt="Ảnh mẫu Mendeley và DurianLDD">
       <div class="cap">Hình 0. Ảnh mẫu theo lớp: Mendeley (4 cột trái) và DurianLDD (4 cột phải)</div></div>
     </div>''',
-           ['Đây là phần <b>giải thích có căn cứ</b>, chưa tách riêng từng yếu tố nên <b>chưa phải kết luận nhân quả</b>'],
-           ['Slide này phân tích vì sao đổi nguồn ảnh làm điểm giảm 0,21, mức giảm lớn hơn nhiều so với 0,093 do ảnh hỏng.',
-            'Trước hết, nhóm em loại trừ lỗi dữ liệu. Khi huấn luyện ngay trên Mendeley, mô hình đạt 0,951 trên ảnh sạch, nên nhãn và ảnh của bộ này không có vấn đề. Vậy sự sụt giảm đến từ chỗ mô hình học trên DurianLDD không chuyển sang được.',
-            'Nguyên nhân thứ nhất là cách chụp khác nhau, như hình bên phải. Ảnh Mendeley chụp cận một lá và đã cắt bớt nền, còn DurianLDD chụp cả cành với nhiều lá và nền vườn. Mô hình quen với bối cảnh nhiều lá nên gặp ảnh một lá thì đặc trưng bị lệch.',
-            'Nguyên nhân thứ hai là các thống kê chất lượng ảnh lệch. Độ nét trung vị của Mendeley là 0,197, thấp hơn 0,280 của DurianLDD. Có 23,7% ảnh Mendeley nằm ngoài khoảng thường gặp của DurianLDD về độ tương phản cục bộ, và 12,9% về mức nhiễu.',
-            'Về lỗi theo lớp, lá khỏe vẫn nhận tốt với recall 0,919, nhưng ba lớp bệnh có đốm nhỏ giảm mạnh: đốm tảo 0,647, Phomopsis 0,672 và cháy lá 0,696. Nhầm phổ biến là Phomopsis thành cháy lá 27% và đốm tảo thành Phomopsis 19%. Ngoài ra khoảng 13% ảnh đốm tảo bị đoán thành rầy, một lớp không có trong Mendeley. Các dấu hiệu bệnh nhỏ phụ thuộc nhiều vào cách chụp nên dễ lệch nhất.',
-            'Cuối cùng, vì bộ chọn dựa vào các thống kê chất lượng ảnh nên cũng bị lệch theo: nó bật xử lý trên 13,1% ảnh Mendeley so với 1,4% trên DurianLDD, và còn làm điểm giảm thêm 0,007.',
-            'Nhóm em muốn nói rõ giới hạn: đây là giải thích dựa trên số liệu quan sát, chưa có thí nghiệm tách riêng từng yếu tố như vườn, máy chụp hay cách cắt ảnh, nên chưa thể kết luận yếu tố nào đóng góp bao nhiêu.']))
+           ['Đã loại trừ lỗi dữ liệu và cách nén ảnh: hai bộ <b>khác nhau thật</b> về cách chụp và ranh giới giữa các bệnh'],
+           ['Slide này phân tích vì sao đổi nguồn ảnh làm điểm giảm 0,21, mức giảm lớn hơn nhiều so với 0,093 do ảnh hỏng. Nhóm em lần lượt loại trừ các nguyên nhân đơn giản.',
+            'Thứ nhất, không do lỗi dữ liệu. Khi huấn luyện ngay trên Mendeley, mô hình đạt 0,951 trên ảnh sạch.',
+            'Thứ hai, không do cách nén ảnh. Ảnh DurianLDD lưu ở 224 × 224, JPEG chất lượng 75, còn ảnh Mendeley là 400 × 400, chất lượng 95. Nhóm em nén lại ảnh Mendeley cho giống hệt DurianLDD rồi đo lại. Mô hình gốc chỉ tăng 0,014, khoảng tin cậy còn chứa 0, còn các mô hình huấn luyện lại giảm thêm 0,02 đến 0,03. Vậy cách nén không giải thích được mức giảm.',
+            'Thứ ba, nhóm em làm chiều ngược: huấn luyện trên Mendeley 4 lớp, 3 seed, rồi thử trên DurianLDD. Trong miền đạt 0,989 nhưng trên DurianLDD chỉ còn 0,555, giảm 0,43. Lớp cháy lá chỉ nhận đúng 17 đến 59 phần trăm. Như vậy lệch xảy ra cả hai chiều, không phải chỉ do một bộ kém. Lưu ý chiều ngược chỉ có 1.178 ảnh train nên một phần mức giảm có thể do ít dữ liệu.',
+            'Về lỗi theo lớp, mô hình vẫn phân biệt lá khỏe và lá bệnh tốt, lá khỏe nhận đúng 92 phần trăm. Lỗi tập trung ở việc gọi đúng tên bệnh: Phomopsis nhầm thành cháy lá 27 phần trăm, đốm tảo nhầm thành Phomopsis 19 phần trăm.',
+            'Kết luận: hai bộ khác nhau thật về cách chụp, như hình bên phải, và có thể cả về ranh giới gán nhãn giữa các bệnh, đặc biệt là cháy lá. Nhóm em chưa tách được riêng từng yếu tố này.']))
 
 SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn bộ quy trình trên Mendeley',
            '',
