@@ -1,4 +1,4 @@
-"""Demo web: chọn ảnh lá sầu riêng trong tập test (hoặc tải ảnh lên), so sánh dự đoán trước và sau xử lý (task 7.2).
+"""Demo web: chọn ảnh lá sầu riêng, làm hỏng nếu muốn, chạy các phương pháp của đề tài và xem bằng chứng (task 7.2).
 
     python app/demo.py            # mở http://127.0.0.1:7860
 """
@@ -6,299 +6,246 @@
 from __future__ import annotations
 
 import argparse
-import base64
-import csv
-import html
-import io
-import json
 import random
 import sys
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import gradio as gr
-import numpy as np
 from PIL import Image
 
-from src.inference import CONFIG_PATH, DurianLeafService, InvalidImage, Prediction, Result, open_image, to_array
+from app import views
+from app.evidence import ALL, Saved, draw, file_sha256, load_durian, load_mendeley, recorded_sha256
+from app.methods import METHODS, MODEL_KEYS, Runner
+from src.inference import CONFIG_PATH, DurianLeafService, InvalidImage, open_image, to_array
 
-ACTIONS = {
-    "keep": "giữ nguyên ảnh",
-    "unsharp_strong": "làm nét ảnh",
-    "unsharp_mild": "làm nét nhẹ",
-    "bilateral_wide": "khử nhiễu",
-    "bilateral_narrow": "khử nhiễu nhẹ",
-}
 CLEAN = "clean"
-# Thứ tự hiển thị: ảnh gốc, rồi nhóm bộ chọn xử lý được, rồi các họ còn lại.
+# 14 kiểu của benchmark, mô hình huấn luyện lại bằng ảnh suy giảm đã thấy lúc train.
 FAMILIES = {
-    CLEAN: "Ảnh gốc", "blur": "Mờ", "motion_blur": "Mờ chuyển động", "lowres": "Phân giải thấp", "noise": "Nhiễu", "sensor_noise": "Nhiễu cảm biến",
+    "blur": "Mờ", "motion_blur": "Mờ chuyển động", "lowres": "Phân giải thấp", "noise": "Nhiễu", "sensor_noise": "Nhiễu cảm biến",
     "jpeg": "Nén JPEG", "brightness_dark": "Tối", "lowlight": "Thiếu sáng", "brightness_bright": "Quá sáng", "contrast_low": "Tương phản thấp",
     "contrast_high": "Tương phản cao", "glare": "Chói", "shadow": "Bóng đổ", "color_cast": "Lệch màu",
 }
-ORDER = list(FAMILIES)
-# Chín họ mới của bộ v2. Bốn họ đầu là họ chỉ mở ở đánh giá cuối.
+# Chín họ mới của bộ v2, chưa mô hình nào được học.
 NEW_FAMILIES = {
     "inc_brightness": "Tăng sáng", "inc_impulse_noise": "Nhiễu xung", "inc_motion_blur": "Mờ chuyển động", "inc_snow": "Tuyết", "inc_defocus_blur": "Mờ mất nét",
     "inc_zoom_blur": "Mờ do zoom", "inc_frost": "Sương giá", "cbar_checkerboard_cutout": "Che ô bàn cờ", "cbar_cocentric_sine_waves": "Sóng sin đồng tâm",
 }
-NEW_ORDER = list(NEW_FAMILIES)
 NAMES = {**FAMILIES, **NEW_FAMILIES}
 LEVELS = [("Nhẹ", 1), ("Vừa", 2), ("Nặng", 3)]
-LEVEL_NAMES = {value: name.lower() for name, value in LEVELS}
-ALL = "all"
+SOURCES = {"durian": "888 ảnh test DurianLDD", "mendeley": "1676 ảnh Mendeley", "own": "bộ ảnh"}
+MANUAL, RANDOM = "Chọn thủ công", "Ngẫu nhiên"
 
-STYLE = """<style>
-.luoi .grid-wrap{overflow:hidden;max-height:none;height:auto}
-.luoi .caption-label{left:0;right:0;bottom:0;max-width:100%;white-space:normal;text-align:center;font-size:12px;line-height:1.2;padding:3px 4px;border-radius:0}
-@media(min-width:900px){#ket-qua{position:sticky;top:12px;align-self:flex-start}}
-.buoc{display:flex;align-items:center;gap:10px;color:#1c2b20;font-size:15px}.buoc *{color:inherit}
-.buoc b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:#d96a10;color:#fff}.buoc strong{font-size:19px;font-weight:700}
-.buoc.xong b{background:#1f6b2c}.buoc.xong span{color:#1f6b2c;font-weight:600}.buoc.cho{color:#5d6b61}.buoc.cho b{background:#dfe5e0;color:#4b5d50}
-.cho-kq{border:2px dashed #b9c6bc;border-radius:10px;padding:70px 24px;text-align:center;font-size:18px;color:#4b5d50}
-.kq{color:#1c2b20;font-size:16px;line-height:1.45}.kq *{color:inherit}
-.kq .tom{background:#e6f7e8;border:1px solid #90cc98;border-radius:10px;padding:12px 16px;margin-bottom:14px;font-size:18px}
-.kq .tom.xau{background:#fdebe6;border-color:#e9a48a}
-.kq .the{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-.kq .t{background:#fff;border:1px solid #c5d0c7;border-radius:10px;padding:14px}
-.kq .t h3{font-size:16px;font-weight:700;margin:0}.kq .t .nhe{color:#4b5d50;font-size:14px;margin:0 0 10px}
-.kq .t img{width:100%;max-width:300px;display:block;margin:0 auto 12px;border-radius:6px}
-.kq .nhan{font-size:21px;font-weight:800;line-height:1.25}.kq .dung{color:#1f6b2c}.kq .sai{color:#c22323}
-.kq .h{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:end;font-size:13.5px;line-height:1.25;margin-top:8px}
-.kq .h i{grid-row:2;grid-column:1/3;display:block;height:7px;border-radius:3px;background:#9aa79d;min-width:2px}.kq .h.cao i{background:#57a862}.kq .h b{text-align:right;font-variant-numeric:tabular-nums}
-.kq .test{margin-top:14px;background:#fff;border:1px solid #c5d0c7;border-radius:10px;padding:12px 16px}
-</style>"""
+# Gradio đọc `__theme` từ địa chỉ trang lúc khởi động. Thiếu thì tải lại kèm `light`, để máy đang dùng giao diện tối vẫn thấy nền trắng.
+HEAD = """<script>(() => { const url = new URL(location.href);
+if (!url.searchParams.has('__theme')) { url.searchParams.set('__theme', 'light'); location.replace(url); } })();</script>"""
 
-
-@dataclass(frozen=True)
-class Sample:
-    path: str
-    label: str
-
-
-def percent(value: float) -> str:
-    return f"{value * 100:.1f}%".replace(".", ",")
-
-
-def load_samples(config: Mapping[str, Any]) -> list[Sample]:
-    """Ảnh của tập được chọn theo manifest đã khóa. Máy không có dữ liệu thì trả về danh sách rỗng, demo chỉ còn phần tải ảnh lên."""
-    manifest, folder = ROOT / config["manifest"], ROOT / config["image_root"]
-    if not manifest.is_file():
-        return []
-    with manifest.open(encoding="utf-8", newline="") as stream:
-        rows = [row for row in csv.DictReader(stream) if row["split"] == config["split"]]
-    return [Sample(str(folder / row["image_path"]), row["class_name"]) for row in rows if (folder / row["image_path"]).is_file()]
+# Font mặc định của Gradio vẽ lệch một số chữ khi đi cùng tiếng Việt (ví dụ chữ A đậm), nên dùng font có sẵn của máy.
+FONTS = ["Segoe UI", "system-ui", "Arial", "sans-serif"]
+STYLE = """
+.gradio-container{max-width:1280px!important;margin:auto!important}
+.step h2{font-size:17px;margin:0;padding:0}
+.col{border:1px solid #dde3df;border-radius:10px;padding:12px!important;background:#fff}
+.v,.v *{color:#1c2b20!important}.v{font-size:15px;line-height:1.45}
+.v figure{margin:0 0 12px}.v figure img{width:100%;max-width:250px;display:block;margin:0 auto;border-radius:8px}
+.v figcaption{text-align:center;margin-top:4px}.v figcaption span{font-size:13px;color:#5d6b61!important}
+.v .truth{background:#eef6ef;border:1px solid #b9d8be;border-radius:8px;padding:8px 12px;margin-bottom:10px;text-align:center;font-size:17px}
+.v .empty{border:2px dashed #c9d3cc;border-radius:10px;padding:40px 18px;text-align:center;color:#5d6b61!important}
+.v h2{font-size:19px;margin:8px 0}.v h3{font-size:16px;margin:0}.v h4{font-size:14px;margin:0 0 8px}
+.v table{width:100%;border-collapse:collapse;font-size:14px}.v td,.v th{border:1px solid #dde3df;padding:6px 8px;text-align:left}
+.v th{background:#f4f7f5}.v tr.head td{background:#f4f7f5}
+.v .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:14px;margin-top:14px;align-items:start}
+.v .card{border:1px solid #cdd6d0;border-radius:10px;padding:14px;background:#fff;min-width:0}
+.v .how{color:#5d6b61!important;font-size:13px;margin:4px 0 10px}
+.v .pred{font-size:20px;font-weight:800;margin-bottom:8px}
+.v .ok,.v .ok *{color:#1f6b2c!important}.v .bad,.v .bad *{color:#c22323!important}.v .warn{color:#9a5b00!important;font-size:13px}
+.v .bar{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13.5px;margin-top:6px}
+.v .bar b{font-variant-numeric:tabular-nums}.v .bar i{grid-column:1/3;display:block;height:7px;border-radius:3px;background:#a9b5ad;min-width:2px}
+.v .bar.top i{background:#3f9a4d}
+.v .proofs{border-top:1px solid #dde3df;margin-top:12px;padding-top:10px}
+.v .flow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px}.v .flow span{background:#f1f4f2;border-radius:5px;padding:2px 6px}
+.v .flow em{font-style:normal;color:#8a968e!important}
+.v .used{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:13px}.v .used img{width:96px;border-radius:6px}
+.v .proof{font-size:13px;background:#f4f7f5;border-radius:6px;padding:6px 8px;margin:10px 0 0}
+.v details{margin-top:10px;font-size:13px}.v details table{font-size:12.5px;margin-top:6px}
+"""
 
 
-def draw(samples: Sequence[Sample], label: str, count: int, rng: random.Random) -> list[Sample]:
-    """Bốc ngẫu nhiên. Khi xem mọi lớp thì chia đều số ảnh cho các lớp."""
-    if label != ALL:
-        pool = [item for item in samples if item.label == label]
-        return rng.sample(pool, min(count, len(pool)))
-    classes = sorted({item.label for item in samples})
-    return [item for name in classes for item in draw(samples, name, count // len(classes), rng)]
+def condition_name(family: str | None, severity: int) -> str:
+    return CLEAN if family is None else f"{family}_s{int(severity)}"
 
 
-def load_test_accuracy(paths: Sequence[Path]) -> dict[str, tuple[int, int, int, int]]:
-    """Theo điều kiện: số ảnh test đoán đúng khi không xử lý, khi có bộ chọn, của mô hình huấn luyện lại, và tổng số ảnh. Lấy từ dự đoán đã lưu ở đánh giá cuối (P6.1)."""
-    accuracy = {}
-    for path in filter(Path.is_file, paths):
-        with np.load(path, allow_pickle=False) as store:
-            names = json.loads(str(store["meta_json"]))["predictions"]
-            labels = store["labels"]
-            systems = ("reference/none/42", "reference/selector/42", "retrained/degradation/42")
-            correct = [(store[f"pred_{names.index(system)}"] == labels).sum(axis=1) for system in systems]
-            accuracy.update({str(name): (*(int(row[k]) for row in correct), len(labels)) for k, name in enumerate(store["conditions"])})
-    return accuracy
-
-
-def condition_name(family: str, severity: int) -> str:
-    return CLEAN if family == CLEAN else f"{family}_s{int(severity)}"
-
-
-def verdict(result: Result, truth: str | None, labels: Mapping[str, str]) -> tuple[str, bool]:
-    """Một câu tóm tắt, và cờ cho biết kết quả sau bộ chọn có vấn đề không."""
-    before, after = result.predictions["none"], result.predictions["selector"]
-    kept = result.action == "keep"
-    if truth is None:
-        text = "Bộ chọn giữ nguyên ảnh này." if kept else f"Bộ chọn quyết định {ACTIONS[result.action]}."
-        text += f" Kết quả là <b>{html.escape(labels[after.label])}</b>."
-        if after.low_confidence:
-            text += " Mô hình chưa chắc chắn, nên chụp lại ảnh rõ nét và đủ sáng hơn."
-        return text, after.low_confidence
-    good_before, good_after = before.label == truth, after.label == truth
-    if kept:
-        text = f"Bộ chọn giữ nguyên ảnh này, và mô hình đoán <b>{'đúng' if good_after else 'sai'}</b>."
-    else:
-        outcome = {(True, True): "Trước và sau xử lý mô hình <b>đều đoán đúng</b>.", (False, True): "Nhờ vậy mô hình chuyển từ <b>sai thành đúng</b>.",
-                   (True, False): "Nhưng mô hình lại chuyển từ <b>đúng thành sai</b>.", (False, False): "Nhưng mô hình <b>vẫn đoán sai</b>."}
-        text = f"Bộ chọn quyết định {ACTIONS[result.action]}. {outcome[good_before, good_after]}"
-    return text, not good_after
-
-
-def _picture(image: np.ndarray) -> str:
-    buffer = io.BytesIO()
-    Image.fromarray(image).save(buffer, format="PNG")
-    return "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode()
-
-
-def _card(title: str, note: str, image: np.ndarray, item: Prediction, truth: str | None, labels: Mapping[str, str]) -> str:
-    mark = "" if truth is None else (" dung" if item.label == truth else " sai")
-    tail = {"": "", " dung": " ✓ đúng", " sai": " ✗ sai"}[mark]
-    rows = "".join(f'<div class="h{" cao" if name == item.label else ""}"><span>{html.escape(labels[name])}</span><i style="width:{value * 100:.1f}%"></i>'
-                   f"<b>{percent(value)}</b></div>" for name, value in sorted(item.probabilities.items(), key=lambda pair: -pair[1]))
-    return (f'<div class="t"><h3>{title}</h3><p class="nhe">{note}</p><img src="{_picture(image)}" alt="{title}">'
-            f'<div class="nhan{mark}">{html.escape(labels[item.label])}{tail}</div><p class="nhe">Độ tin cậy {percent(item.confidence)}</p>{rows}</div>')
-
-
-def render(result: Result, truth: str | None, family: str, severity: int, labels: Mapping[str, str], accuracy: Mapping[str, tuple[int, int, int, int]]) -> str:
-    text, bad = verdict(result, truth, labels)
-    known = "" if truth is None else f"Nhãn đúng của lá này là <b>{html.escape(labels[truth])}</b>. "
-    cards = [_card("Không xử lý", "Đưa thẳng ảnh vào mô hình", result.original, result.predictions["none"], truth, labels),
-             _card("Có bộ chọn", f"Bộ chọn: {ACTIONS[result.action]}", result.processed, result.predictions["selector"], truth, labels)]
-    if "retrained" in result.predictions:
-        cards.append(_card("Mô hình huấn luyện lại", "Chưa học kiểu ảnh này" if family in NEW_FAMILIES else "Đã học trước với ảnh xấu", result.original, result.predictions["retrained"], truth, labels))
-    total = accuracy.get(condition_name(family, severity))
-    footer = ""
-    if total:
-        before, after, again, count = total
-        level = "" if family == CLEAN else f", mức {LEVEL_NAMES[int(severity)]}"
-        footer = (f'<div class="test"><b>Đừng chỉ nhìn một ảnh.</b> Trên cả {count} ảnh test ở tình trạng "{NAMES[family].lower()}"{level}, mô hình đoán đúng '
-                  f"<b>{percent(before / count)}</b> khi không xử lý và <b>{percent(after / count)}</b> khi có bộ chọn."
-                  + (f" Mô hình huấn luyện lại đoán đúng <b>{percent(again / count)}</b>." if "retrained" in result.predictions else "") + "</div>")
-    return f'<div class="kq"><div class="tom{" xau" if bad else ""}">{known}{text}</div><div class="the">{"".join(cards)}</div>{footer}</div>'
-
-
-def step(number: int, title: str, state: str, note: str = "") -> str:
-    """Tiêu đề một bước. `state` là cho (chưa tới lượt), dang (đang chờ người dùng) hoặc xong."""
-    return f'<div class="buoc {state}"><b>{"✓" if state == "xong" else number}</b><strong>{title}</strong><span>{html.escape(note)}</span></div>'
-
-
-def waiting(text: str) -> str:
-    return f'<div class="kq"><div class="cho-kq">{text}</div></div>'
-
-
-STEP_1, STEP_2, STEP_3 = "Chọn một chiếc lá", "Chọn tình trạng ảnh", "Xem kết quả"
-
-
-def headings(leaf: str | None, condition: str | None) -> tuple[str, str, str]:
-    """Tiêu đề ba bước theo những gì đã chọn, để người dùng luôn biết mình đang ở đâu."""
-    return (step(1, STEP_1, "xong" if leaf else "dang", leaf or "Bấm vào một ảnh bên dưới"),
-            step(2, STEP_2, "xong" if condition else "dang" if leaf else "cho", condition or ("Bấm vào một kiểu bên dưới" if leaf else "Làm bước 1 trước")),
-            step(3, STEP_3, "xong" if condition else "cho", "" if condition else "Hiện ra sau khi xong bước 2"))
+def describe(family: str | None, severity: int) -> str:
+    if family is None:
+        return "Không làm hỏng"
+    return f"{NAMES[family]}, mức {dict((value, name.lower()) for name, value in LEVELS)[int(severity)]}"
 
 
 def build(service: DurianLeafService) -> gr.Blocks:
     labels = service.config["labels"]
     settings = service.config["samples"]
-    samples = load_samples(settings)
-    accuracy = load_test_accuracy([ROOT / path for path in settings["test_predictions"]])
+    mendeley_cfg = service.config["mendeley"]
+    pools = {"durian": load_durian(settings), "mendeley": load_mendeley(mendeley_cfg)}
+    test_files = [ROOT / path for path in settings["test_predictions"]]
+    saved = Saved(test_files, ROOT / mendeley_cfg["predictions"])
+    runner = Runner(service)
     count = int(settings["shown"])
-    first = draw(samples, ALL, count, random.Random(int(settings["seed"])))
-    groups = [ORDER, NEW_ORDER if service.unseen else []]
+    rules = service.selector.selector.rules
+    checkpoints = {name: service.config[MODEL_KEYS[name]]["checkpoint"] for name in runner.models}
+    kinds = [family for family in NAMES if family in FAMILIES or service.unseen]
+    choices = [(NAMES[name] + ("" if name in FAMILIES else " (kiểu mới, chưa học)"), name) for name in kinds]
 
-    def pictures(shown: Sequence[Sample]) -> list[tuple[str, str]]:
+    def pictures(shown: list) -> list[tuple[str, str]]:
         return [(item.path, labels[item.label]) for item in shown]
 
-    def degraded(tensor: Any, family: str, severity: int) -> Any:
-        return tensor if family == CLEAN else service.degrade(tensor, condition_name(family, severity))
+    def detail(family: str | None, severity: int) -> str:
+        """Tham số thật của kiểu hỏng, để người xem kiểm lại được trong file cấu hình."""
+        if family is None:
+            return "Ảnh chỉ được cắt vuông và đưa về 224×224."
+        spec, seed = (service.conditions, service.seed) if family in FAMILIES else (service.unseen, service.unseen_seed)
+        spec = spec[condition_name(family, severity)]
+        params = ", ".join(f"{key}={value}" for key, value in spec.items() if key != "type")
+        return f"Điều kiện {condition_name(family, severity)}: phép {spec.get('type', family)}, {params}, seed {seed}"
 
-    def describe(family: str, severity: int) -> str:
-        return NAMES[family] if family == CLEAN else f"{NAMES[family]}, mức {LEVEL_NAMES[int(severity)]}"
+    def tensors(current: dict, family: str | None, severity: int) -> tuple[Any, Any]:
+        clean = service.prepare(current["image"])
+        return clean, clean if family is None else service.degrade(clean, condition_name(family, severity))
 
-    def thumbnails(image: Image.Image, family: str | None, severity: int) -> list[Any]:
-        """Lá đang chọn ở mọi tình trạng, mỗi nhóm một lưới."""
-        tensor = service.prepare(image)
-        return [gr.Gallery(value=[(Image.fromarray(to_array(degraded(tensor, name, severity))), NAMES[name]) for name in group],
-                           selected_index=group.index(family) if family in group else None) for group in groups]
-
-    def analyze(image: Image.Image, truth: str | None, family: str, severity: int) -> str:
-        return render(service.analyze(degraded(service.prepare(image), family, severity)), truth, family, severity, labels, accuracy)
-
-    def restart() -> tuple[Any, ...]:
-        """Chưa chọn lá nào. Thứ tự trả về khớp `everything`."""
-        return None, None, None, *headings(None, None), gr.Column(visible=False), gr.skip(), gr.skip(), waiting("Kết quả sẽ hiện ở đây sau khi bạn làm xong bước 1 và bước 2.")
-
-    def take(image: Image.Image | None, truth: str | None, severity: int) -> tuple[Any, ...]:
-        """Vừa chọn lá: mở bước 2 và bỏ kết quả cũ, vì chưa biết người dùng muốn xem tình trạng nào."""
-        if image is None:
-            return restart()
+    def preview(current: dict | None, family: str | None, severity: int) -> str:
+        if current is None:
+            return views.empty("Chọn một ảnh ở cột bên trái.")
         try:
-            shown = thumbnails(image, None, severity)
+            clean, degraded = tensors(current, family, severity)
         except InvalidImage as error:
             raise gr.Error(str(error)) from error
-        name = "Ảnh của bạn" if truth is None else labels[truth]
-        return image, truth, None, *headings(name, None), gr.Column(visible=True), *shown, waiting("Đã chọn lá. Giờ bạn chọn tình trạng ảnh ở bước 2.")
+        return views.images(to_array(clean), to_array(degraded), current["truth"], describe(family, severity), detail(family, severity), labels)
 
-    def pick(shown: list[Sample], severity: int, event: gr.SelectData) -> tuple[Any, ...]:
+    waiting = views.empty("Kết quả hiện ở đây sau khi bạn chọn ảnh và bấm <b>Suy luận</b>.")
+
+    def update(current: dict | None, spoil: bool, mode: str, chosen: str, rolled: str | None, severity: int) -> tuple[Any, ...]:
+        """Mọi thay đổi về ảnh hoặc kiểu hỏng đều vẽ lại ảnh và xóa kết quả cũ."""
+        family = None if not spoil else chosen if mode == MANUAL else rolled
+        return preview(current, family, severity), family, waiting
+
+    def reroll() -> tuple[str, str]:
+        family = random.choice(kinds)
+        return family, f"Đã bốc: **{NAMES[family]}**" + ("" if family in FAMILIES else " (kiểu mới, chưa học)")
+
+    def switch(source: str) -> tuple[Any, ...]:
+        samples = pools.get(source, [])
+        shown = draw(samples, ALL, count, random.Random(int(settings["seed"]))) if samples else []
+        classes = [("Mọi lớp", ALL), *((labels[key], key) for key in labels if any(item.label == key for item in samples))]
+        missing = ""
+        if source == "mendeley" and not samples:
+            missing = (f"**Máy này chưa có ảnh Mendeley.** Tải [bộ v4]({mendeley_cfg['url']}) (CC BY 4.0), giải nén vào "
+                       f"`{mendeley_cfg['image_root']}/` rồi mở lại demo.")
+        return (shown, gr.Gallery(value=pictures(shown), selected_index=None, visible=bool(samples)), gr.Dropdown(choices=classes, value=ALL, visible=bool(samples)),
+                gr.Button(visible=bool(samples)), gr.Markdown(missing, visible=bool(missing)), gr.Image(value=None, visible=source == "own"), None)
+
+    def redraw(source: str, label: str) -> tuple[Any, ...]:
+        shown = draw(pools[source], label, count, random.Random())
+        return shown, gr.Gallery(value=pictures(shown), selected_index=None), None
+
+    def pick(source: str, shown: list, event: gr.SelectData) -> dict:
         item = shown[event.index]
-        return take(open_image(item.path), item.label, severity)
+        return {"image": open_image(item.path), "truth": item.label, "source": source, "key": item.key}
 
-    def pick_family(group: int) -> Any:
-        def handler(image: Image.Image, truth: str | None, severity: int, event: gr.SelectData) -> tuple[Any, ...]:
-            family = groups[group][event.index]
-            note = describe(family, severity)
-            return family, *headings("đã chọn", note)[1:], gr.Gallery(selected_index=None), analyze(image, truth, family, severity)
-        return handler
+    def own_image(image: Image.Image | None) -> dict | None:
+        return None if image is None else {"image": image, "truth": None, "source": "own", "key": None}
 
-    def change_level(image: Image.Image | None, truth: str | None, family: str | None, severity: int) -> tuple[Any, ...]:
-        """Đổi mức: vẽ lại lưới ảnh, và chỉ cập nhật kết quả khi đã chọn tình trạng ảnh."""
-        if image is None:
-            return tuple(gr.skip() for _ in range(5))
-        shown = thumbnails(image, family, severity)
-        if family is None:
-            return gr.skip(), gr.skip(), *shown, gr.skip()
-        return *headings("đã chọn", describe(family, severity))[1:], *shown, analyze(image, truth, family, severity)
+    def infer(current: dict | None, family: str | None, severity: int, main: list[str], fixed: list[str]) -> str:
+        if current is None:
+            raise gr.Error("Chọn một ảnh trước.")
+        methods = [key for key in METHODS if key in (*main, *fixed)]
+        if not methods:
+            raise gr.Error("Chọn ít nhất một phương pháp.")
+        _, degraded = tensors(current, family, severity)
+        runs = runner.run(degraded, methods)
+        condition, source = condition_name(family, severity), current["source"]
+        evidence = {key: {"accuracy": saved.accuracy(source, condition, METHODS[key]),
+                          "saved": saved.prediction(source, condition, METHODS[key], current["key"])} for key in methods}
+        return views.results(runs, current["truth"], labels, checkpoints, rules, evidence, describe(family, severity), SOURCES[source],
+                             float(service.config["low_confidence"]))
 
-    def redraw(label: str) -> tuple[Any, ...]:
-        shown = draw(samples, label, count, random.Random())
-        return shown, gr.Gallery(value=pictures(shown), selected_index=None), *restart()
+    def models_table() -> str:
+        rows = ["| Mô hình | Cách huấn luyện | File | Mã băm SHA-256 | So với bản đã đánh giá |", "|---|---|---|---|---|"]
+        trained = {"reference": "Lật, xoay, chuẩn hóa ImageNet", "degradation": "Thêm ảnh suy giảm theo 14 kiểu", "trivialaugment": "Thêm TrivialAugment"}
+        for name, file in checkpoints.items():
+            local = file_sha256(ROOT / service.config["checkpoint_dir"] / file)
+            recorded = recorded_sha256(test_files, file)
+            same = "trùng" if local == recorded else "khác file (xem dòng đối chiếu dự đoán ở mỗi kết quả)"
+            rows.append(f"| Swin-Tiny, {name} | {trained[name]} | `{file}` | `{local[:12]}…` | {same} |")
+        parameters = sum(item.numel() for item in service.reference.parameters()) / 1e6
+        return (f"Mỗi mô hình là Swin-Tiny (`swin_tiny_patch4_window7_224`, khoảng {parameters:.1f} triệu tham số), trọng số khởi tạo từ ImageNet, "
+                f"train trên 3105 ảnh DurianLDD. Đang chạy trên **{service.device.type.upper()}**.\n\n" + "\n".join(rows))
 
-    look = {"columns": 5, "allow_preview": False, "show_label": False, "object_fit": "cover", "buttons": [], "interactive": False, "elem_classes": "luoi"}
+    first = draw(pools["durian"], ALL, count, random.Random(int(settings["seed"]))) if pools["durian"] else []
+    available = runner.available()
+    main_choices = [(METHODS[key]["name"], key) for key in available if METHODS[key]["group"] == "main"]
+    fixed_choices = [(METHODS[key]["name"], key) for key in available if METHODS[key]["group"] == "fixed"]
+
     with gr.Blocks(title="Nhận diện bệnh lá sầu riêng") as page:
-        image, truth, family, shown = gr.State(), gr.State(), gr.State(), gr.State(first)
-        titles = headings(None, None)
-        gr.Markdown("# Nhận diện bệnh lá sầu riêng khi ảnh kém chất lượng")
-        with gr.Row():
-            with gr.Column(scale=5):
-                head_1 = gr.HTML(titles[0])
-                if first:
-                    with gr.Tab("Ảnh trong tập test"):
-                        kind = gr.Radio([("Mọi lớp", ALL), *((name, key) for key, name in labels.items())], value=ALL, show_label=False, container=False)
-                        leaves = gr.Gallery(pictures(first), height=236, elem_id="leaves", **look)
-                        other = gr.Button("Bốc ngẫu nhiên ảnh khác", size="sm")
-                        gr.Markdown(f"Ảnh được bốc ngẫu nhiên từ {len(samples)} ảnh test mà mô hình chưa từng học, không chọn sẵn ca đẹp.")
-                with gr.Tab("Ảnh của bạn"):
-                    own = gr.Image(type="pil", label="Tải lên, chụp hoặc dán ảnh lá", sources=["upload", "webcam", "clipboard"], height=330)
-                with gr.Column(elem_id="buoc-2"):
-                    head_2 = gr.HTML(titles[1])
-                    with gr.Column(visible=False) as box:
-                        severity = gr.Radio(LEVELS, value=3, label="Mức độ xấu")
-                        with gr.Tab(f"{len(ORDER) - 1} kiểu đã học"):
-                            versions = gr.Gallery(height=344, elem_id="versions", **look)
-                        with gr.Tab(f"{len(NEW_ORDER)} kiểu mới, chưa học", visible=bool(groups[1])):
-                            gr.Markdown("Mô hình huấn luyện lại chưa từng gặp các kiểu này. Chúng cho biết mô hình thật sự chịu được ảnh xấu, hay chỉ quen với những kiểu đã học.")
-                            novel = gr.Gallery(height=236, elem_id="novel", **look)
-            with gr.Column(scale=6, elem_id="ket-qua"):
-                head_3 = gr.HTML(titles[2])
-                output = gr.HTML(waiting("Kết quả sẽ hiện ở đây sau khi bạn làm xong bước 1 và bước 2."))
-        gr.Markdown("Mô hình chỉ biết 5 lớp và luôn chọn một trong 5 lớp đó, kể cả với ảnh không phải lá sầu riêng. Trên bộ ảnh từ nguồn khác, macro F1 giảm từ 0,969 xuống "
-                    "0,756. Kết quả chỉ để tham khảo, không thay cho chẩn đoán của chuyên gia.")
-        gr.HTML(STYLE)
-        everything = [image, truth, family, head_1, head_2, head_3, box, versions, novel, output]
-        scroll = "() => setTimeout(() => document.getElementById('buoc-2').scrollIntoView({behavior: 'smooth', block: 'nearest'}), 150)"
-        if first:
-            leaves.select(pick, [shown, severity], everything, api_name=False).success(None, js=scroll)
-            other.click(redraw, kind, [shown, leaves, *everything], api_name=False)
-            kind.change(redraw, kind, [shown, leaves, *everything], api_name=False)
-        own.input(lambda picture, level: take(picture, None, level), [own, severity], everything, api_name=False).success(None, js=scroll)
-        severity.change(change_level, [image, truth, family, severity], [head_2, head_3, versions, novel, output], api_name=False)
-        for group, (grid, opposite) in enumerate([(versions, novel), (novel, versions)]):
-            grid.select(pick_family(group), [image, truth, severity], [family, head_2, head_3, opposite, output], api_name=False)
+        current, family, rolled, shown = gr.State(), gr.State(), gr.State(), gr.State(first)
+        gr.Markdown("# Nhận diện bệnh lá sầu riêng khi ảnh kém chất lượng\nChọn ảnh → làm hỏng nếu muốn → chọn phương pháp → **Suy luận**.")
+        with gr.Row(equal_height=False):
+            with gr.Column(scale=4, min_width=300, elem_classes="col"):
+                gr.Markdown("## 1. Dữ liệu", elem_classes="step")
+                source = gr.Radio([("Test DurianLDD", "durian"), ("Mendeley", "mendeley"), ("Ảnh của bạn", "own")], value="durian", show_label=False)
+                kind = gr.Dropdown([("Mọi lớp", ALL), *((name, key) for key, name in labels.items())], value=ALL, label="Lọc theo lớp")
+                missing = gr.Markdown(visible=False)
+                gallery = gr.Gallery(pictures(first), columns=2, height=300, allow_preview=False, show_label=False, object_fit="cover", buttons=[],
+                                     interactive=False)
+                other = gr.Button("Bốc ảnh khác", size="sm")
+                own = gr.Image(type="pil", label="Ảnh lá của bạn", sources=["upload", "webcam", "clipboard"], height=300, visible=False)
+                spoil = gr.Checkbox(label="Làm hỏng ảnh", value=False)
+                with gr.Column(visible=False) as spoil_box:
+                    mode = gr.Radio([MANUAL, RANDOM], value=MANUAL, show_label=False)
+                    chosen = gr.Dropdown(choices, value="blur", label="Kiểu hỏng (một kiểu)")
+                    with gr.Column(visible=False) as random_box:
+                        rolled_text = gr.Markdown()
+                        again = gr.Button("Bốc kiểu khác", size="sm")
+                    severity = gr.Radio(LEVELS, value=3, label="Mức độ")
+            with gr.Column(scale=4, min_width=280, elem_classes="col"):
+                gr.Markdown("## 2. Ảnh", elem_classes="step")
+                view = gr.HTML(preview(None, None, 3))
+            with gr.Column(scale=4, min_width=280, elem_classes="col"):
+                gr.Markdown("## 3. Phương pháp", elem_classes="step")
+                main = gr.CheckboxGroup(main_choices, value=[key for _, key in main_choices], label="Các cách của đề tài")
+                gr.Markdown("\n".join(f"- **{METHODS[key]['name']}:** {METHODS[key]['how']}" for _, key in main_choices))
+                with gr.Accordion("Đối chứng: luôn xử lý một kiểu", open=False):
+                    fixed = gr.CheckboxGroup(fixed_choices, value=[], show_label=False)
+                    gr.Markdown("Ảnh nào cũng áp cùng một kỹ thuật. Dùng để thấy vì sao cần bộ chọn.")
+                button = gr.Button("Suy luận", variant="primary", size="lg")
+        output = gr.HTML(waiting)
+        with gr.Accordion("Chương trình đang dùng gì", open=False):
+            gr.Markdown(models_table())
+        gr.Markdown("Mô hình chỉ biết 5 lớp và luôn chọn một trong 5 lớp đó. Trên ảnh từ nguồn khác (Mendeley), macro F1 giảm từ 0,969 xuống 0,756. "
+                    "Kết quả chỉ để tham khảo, không thay cho chẩn đoán của chuyên gia.")
+
+        inputs = [current, spoil, mode, chosen, rolled, severity]
+        outputs = [view, family, output]
+
+        def refresh(event: Any) -> Any:
+            return event.then(update, inputs, outputs)
+
+        source_outputs = [shown, gallery, kind, other, missing, own, current]
+        refresh(source.change(switch, source, source_outputs))
+        refresh(kind.input(redraw, [source, kind], [shown, gallery, current]))
+        refresh(other.click(redraw, [source, kind], [shown, gallery, current]))
+        refresh(gallery.select(pick, [source, shown], current))
+        refresh(own.input(own_image, own, current))
+        refresh(spoil.change(lambda on: gr.Column(visible=on), spoil, spoil_box))
+        switched = mode.change(lambda value: (gr.Dropdown(visible=value == MANUAL), gr.Column(visible=value == RANDOM)), mode, [chosen, random_box])
+        refresh(switched.then(reroll, None, [rolled, rolled_text]))
+        refresh(again.click(reroll, None, [rolled, rolled_text]))
+        refresh(chosen.input(lambda: None))
+        refresh(severity.input(lambda: None))
+        button.click(infer, [current, family, severity, main, fixed], output)
+        main.change(lambda: waiting, None, output)
+        fixed.change(lambda: waiting, None, output)
     return page
 
 
@@ -312,10 +259,8 @@ def main() -> None:
         service = DurianLeafService.from_config(args.config)
     except FileNotFoundError as error:
         raise SystemExit(str(error)) from error
-    if service.retrained is None:
-        print(f"Không có {service.config['retrained']['checkpoint']}: ẩn nhánh huấn luyện lại.")
-    root = ROOT / service.config["samples"]["image_root"]
-    build(service).launch(server_port=args.port, share=args.share, allowed_paths=[str(root)])
+    roots = [str(ROOT / service.config[key]["image_root"]) for key in ("samples", "mendeley")]
+    build(service).launch(server_port=args.port, share=args.share, allowed_paths=roots, head=HEAD, css=STYLE, theme=gr.themes.Default(primary_hue="green", font=FONTS))
 
 
 if __name__ == "__main__":

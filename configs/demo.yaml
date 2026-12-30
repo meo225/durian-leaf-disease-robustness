@@ -17,6 +17,22 @@ retrained:
   train_config: configs/train_swin_tiny_aug.yaml
   checkpoint: swin_tiny_aug_seed42.pt
 
+# Nhánh huấn luyện lại bằng TrivialAugment (5.6, seed 42). Không có checkpoint thì demo ẩn nhánh này.
+trivialaugment:
+  train_config: configs/train_swin_tiny_trivialaugment.yaml
+  checkpoint: swin_tiny_trivialaugment_seed42.pt
+
+# Bộ Mendeley của đánh giá ngoài miền (6.2). Ảnh không nằm trong Git, tải về rồi giải nén vào image_root. Không có thì demo báo cách tải.
+mendeley:
+  url: https://data.mendeley.com/datasets/pxzvksbwnj/4
+  image_root: datasets/mendeley-durian
+  predictions: reports/external_durian/predictions.npz
+  class_map:
+    Leaf_Algal: ALGAL_LEAF_SPOT
+    Leaf_Blight: LEAF_BLIGHT
+    Leaf_Healthy: HEALTHY_LEAF
+    Leaf_Phomopsis: PHOMOPSIS_LEAF_SPOT
+
 # Dưới ngưỡng này thì đề nghị chụp lại. Lấy trên validation (reports/sensitivity/sensitivity_predictions.npz, `probs_val`):
 # giữ 90% ảnh có độ tin cậy cao nhất, gộp ảnh sạch và 42 điều kiện, mô hình tham chiếu không xử lý.
 low_confidence: 0.69
@@ -39,7 +55,7 @@ samples:
   manifest: manifests/split_manifest.csv
   image_root: datasets/durian-ldd
   split: test
-  shown: 10
+  shown: 15
   seed: 2026
   # Dự đoán đã lưu ở đánh giá cuối (P6.1), để hiện tỉ lệ đúng trên cả tập test cạnh kết quả của một ảnh.
   test_predictions:

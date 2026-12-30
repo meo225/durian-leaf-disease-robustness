@@ -53,9 +53,9 @@ python -m src.evaluation.report_summary       # dựng lại bảng và hình b�
 
 ## Demo
 
-Demo đi theo ba bước: chọn một lá trong tập test (bốc ngẫu nhiên, lọc được theo lớp) hoặc tải ảnh lên, chọn tình trạng ảnh, rồi xem kết quả. Tình trạng ảnh gồm ảnh gốc, 14 kiểu hỏng của benchmark và 9 kiểu mới của bộ v2, mỗi kiểu 3 mức. Kết quả hiện dự đoán khi không xử lý, khi có bộ chọn và của mô hình huấn luyện lại, kèm tỉ lệ đúng trên cả tập test ở cùng tình trạng.
+Trang chia ba cột theo thứ tự dùng: **Dữ liệu** (ảnh test DurianLDD, ảnh Mendeley hoặc ảnh tải lên, có thể làm hỏng theo một kiểu chọn tay hoặc ngẫu nhiên), **Ảnh** (ảnh gốc, ảnh đem suy luận, nhãn đúng) và **Phương pháp** (không xử lý, bộ chọn, hai mô hình huấn luyện lại, và bốn đối chứng xử lý cố định). Bấm **Suy luận** thì mỗi phương pháp hiện xác suất 5 lớp, dự đoán cuối, các bước đã chạy, ảnh đi vào mô hình, tỉ lệ đúng trên cả bộ ảnh và đối chiếu với dự đoán đã lưu lúc đánh giá.
 
-Phần ảnh có sẵn cần dữ liệu trong `datasets/durian-ldd`, không có thì demo chỉ còn phần tải ảnh lên. Chín kiểu mới cần gói `imagecorruptions`, không có thì phần này tự ẩn. Việc còn dở ghi ở `docs/noi-bo-demo.md`.
+Ảnh test cần `datasets/durian-ldd`. Ảnh Mendeley cần giải nén [bộ v4](https://data.mendeley.com/datasets/pxzvksbwnj/4) vào `datasets/mendeley-durian/`. Chín kiểu hỏng mới cần gói `imagecorruptions`, không có thì tự ẩn.
 
 ```text
 python app/demo.py                    # mở http://127.0.0.1:7860
@@ -68,6 +68,7 @@ Cần checkpoint trong `outputs/checkpoints/`. Có thể train ở bước 3, ho
 |---|---|
 | `swin_tiny_seed42.pt` | Bắt buộc. Mô hình tham chiếu |
 | `swin_tiny_aug_seed42.pt` | Tùy chọn. Thêm nhánh huấn luyện lại vào bảng so sánh |
+| `swin_tiny_trivialaugment_seed42.pt` | Tùy chọn. Thêm phương pháp TrivialAugment |
 
 Demo gọi đúng bộ chọn và ngưỡng đã khóa ở thực nghiệm (`configs/demo.yaml`).
 

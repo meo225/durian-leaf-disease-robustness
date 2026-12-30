@@ -11,6 +11,14 @@ Cập nhật 2026-12-27. **Trạng thái: tạm dừng.** Slide thuyết trình 
 - Checkpoint đã có trong `outputs/checkpoints/`: `swin_tiny_seed42.pt` (bắt buộc) và `swin_tiny_aug_seed42.pt` (nhánh huấn luyện lại). File thứ hai do `notebooks/07_augmentation_control.ipynb` tạo ra. 200/200 dự đoán trên ảnh test sạch trùng với kết quả đã lưu.
 - `.venv` đã cài thêm `imagecorruptions==1.1.2`, `scikit-image`, `numba` và `setuptools<81` để sinh 9 kiểu ảnh xấu mới. Máy thiếu các gói này thì demo tự ẩn nhóm kiểu mới.
 
+## Giao diện mới (2026-12-30)
+
+Bố cục ba cột thay cho bản ba bước. Mục "Đã làm" và "Dừng ở đâu" bên dưới nói về bản cũ; các lỗi CSS ở đó không còn áp dụng.
+
+- Mã: `app/demo.py` (giao diện), `app/methods.py` (phương pháp), `app/evidence.py` (dữ liệu, dự đoán đã lưu), `app/views.py` (HTML).
+- Đối chiếu trên 888 ảnh test, ba tình trạng (ảnh gốc, mờ mức 3, tuyết mức 3), 8 phương pháp: dự đoán trùng 888/888 với P6.1, dù mã băm checkpoint khác.
+- Ảnh Mendeley (bản tải về tên `Durian_Leaf_Diseases_Release_20261017_v2`): có 1675/1676 ảnh của P6.2, thiếu `Leaf_Blight_302.jpg`. Dự đoán trùng P6.2 ở 1622 đến 1635 ảnh tùy phương pháp (khoảng 97%). Bản đang dùng là v5, còn P6.2 đo trên v4, nên lệch một phần là chấp nhận được.
+
 ## Đã làm
 
 | Việc | File |
