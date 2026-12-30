@@ -1,0 +1,62 @@
+{
+  "task": "6.2-v3",
+  "commit": "dd72903",
+  "branch": "joint-training-durian",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "joint_manifest_sha256": "467da0f14862570dee0901f3d77563f4aa21564f1b9e31572ebffae40f88681b",
+  "split_counts": {
+    "test": 888,
+    "train": 4283,
+    "val": 611
+  },
+  "matched": {
+    "image_size": 224,
+    "jpeg_quality": 75,
+    "subsampling": "4:2:0"
+  },
+  "profiles": [
+    {
+      "source": "DurianLDD val",
+      "images": 300,
+      "size": "224×224",
+      "size_share": 1.0,
+      "quality": 75,
+      "quality_share": 1.0,
+      "subsampling": "4:2:0",
+      "subsampling_share": 1.0,
+      "kb_mean": 10.913792317708333
+    },
+    {
+      "source": "Mendeley matched (đã ghi)",
+      "images": 300,
+      "size": "224×224",
+      "size_share": 1.0,
+      "quality": 75,
+      "quality_share": 1.0,
+      "subsampling": "4:2:0",
+      "subsampling_share": 1.0,
+      "kb_mean": 10.220647786458333
+    }
+  ],
+  "checkpoint_sha256": {
+    "joint_swin_tiny_ctrl_baseline_seed42.pt": "dcef96c3f43202d52a85c9d1e6dcab8b22ce04aa921b1c649b96eea3ea2df1fa",
+    "joint_swin_tiny_ctrl_baseline_seed43.pt": "c6a3c148cbf221cf31e981837863c088b1cace0a7f98f5a4b16e35d227763090",
+    "joint_swin_tiny_ctrl_baseline_seed44.pt": "ce6eeed5613264c5ca9bc719e651f837644665885f1a86ed722b233c5794cd00"
+  },
+  "reading": {
+    "min_mendeley_f1": 0.9,
+    "max_durian_drop": 0.02,
+    "max_pair_confusion": 0.1
+  },
+  "checks": {
+    "Mendeley val ≥ 0.9": true,
+    "DurianLDD val không thấp hơn mô hình chỉ học DurianLDD quá 0.02": true,
+    "Cặp Phomopsis, cháy lá nhầm ≤ 10% ở cả hai bộ": true
+  },
+  "durianldd_test_opened": false,
+  "mendeley_test_opened": false
+}
