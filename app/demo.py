@@ -44,7 +44,7 @@ HEAD = """<script>(() => { const url = new URL(location.href);
 if (!url.searchParams.has('__theme')) { url.searchParams.set('__theme', 'light'); location.replace(url); } })();</script>"""
 
 # Font mặc định của Gradio vẽ lệch một số chữ khi đi cùng tiếng Việt (ví dụ chữ A đậm), nên dùng font có sẵn của máy.
-FONTS = ["Segoe UI", "system-ui", "Arial", "sans-serif"]
+FONTS = ["Segoe UI", "Arial", "sans-serif"]
 STYLE = """
 .gradio-container{max-width:1280px!important;margin:auto!important}
 .step h2{font-size:17px;margin:0;padding:0}
@@ -249,6 +249,11 @@ def build(service: DurianLeafService) -> gr.Blocks:
     return page
 
 
+def theme() -> gr.themes.Base:
+    # Phải bọc tên font trong `gr.themes.Font`. Truyền chuỗi thì Gradio lỗi ở bước so theme lúc launch (chỉ khi bật analytics).
+    return gr.themes.Default(primary_hue="green", font=[gr.themes.Font(name) for name in FONTS])
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Demo nhận diện bệnh lá sầu riêng.")
     parser.add_argument("--config", default=CONFIG_PATH)
@@ -260,7 +265,7 @@ def main() -> None:
     except FileNotFoundError as error:
         raise SystemExit(str(error)) from error
     roots = [str(ROOT / service.config[key]["image_root"]) for key in ("samples", "mendeley")]
-    build(service).launch(server_port=args.port, share=args.share, allowed_paths=roots, head=HEAD, css=STYLE, theme=gr.themes.Default(primary_hue="green", font=FONTS))
+    build(service).launch(server_port=args.port, share=args.share, allowed_paths=roots, head=HEAD, css=STYLE, theme=theme())
 
 
 if __name__ == "__main__":

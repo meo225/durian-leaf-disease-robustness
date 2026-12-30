@@ -97,3 +97,8 @@ def test_results_show_every_class_rule_and_saved_comparison():
     assert all(name in text for name in LABELS.values())
     assert "Luật 1: ảnh bị nhiễu: <b>khớp" in text and "không xét, luật trước đã khớp" in text
     assert "75,7% (672/888)" in text and "✗ KHÁC" in text
+
+
+def test_theme_survives_gradio_comparison_at_launch():
+    # `launch` so theme với các theme có sẵn khi bật analytics, font sai kiểu sẽ lỗi ở đây.
+    assert demo.theme().to_dict() != demo.gr.themes.Default().to_dict()
