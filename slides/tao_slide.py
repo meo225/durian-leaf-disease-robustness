@@ -363,7 +363,8 @@ SLIDES.append(slide(3, 'TN5 Bộ chọn', 'Thực nghiệm 5. Bộ chọn xử l
       <div class="note">Oracle: biết trước kiểu suy giảm, không áp dụng được</div></div>
     </div>''',
            ['Luật nhiễu được xét trước vì <b>làm nét ảnh nhiễu sẽ khuếch đại nhiễu</b>; <b>luật mờ</b> đóng góp nhiều nhất',
-            'Trên test: <b>+0,017</b> (KTC 95%: 0,014 đến 0,020), tối đa 7 ms mỗi ảnh; chỉ kém oracle 0,006'],
+            'Trên test: <b>+0,017</b> (KTC 95%: 0,014 đến 0,020), tối đa 7 ms mỗi ảnh; chỉ kém oracle 0,006',
+            'Giới hạn: các mức giảm ablation <b>nhỏ</b> vì bộ chọn chỉ hơn không xử lý 0,020, và mới đo trên <b>validation</b>'],
            [['Thực nghiệm 5 có mục tiêu là xây dựng bộ chọn để chọn cách xử lý phù hợp cho từng ảnh thay vì dùng một kỹ thuật cho mọi ảnh.'],
             ['Hình bên trái là hai luật của bộ chọn.',
              'Luật 1 lọc song phương cho ảnh nhiễu nhiều trừ khi ảnh quá tối.',
