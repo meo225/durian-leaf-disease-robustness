@@ -542,7 +542,7 @@ SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn 
              'Thêm nữa, khi áp dụng <b>lọc song phương</b> trên bộ Mendeley thì macro F1 của ảnh thiếu sáng được cải thiện.',
              'Còn trên DurianLDD, <b>lọc song phương</b> chưa cho thấy hiệu quả rõ với ảnh thiếu sáng.'],
             ['Vậy từ đó nhóm em rút ra kết luận là các kết luận chính của đồ án không chỉ đúng trên DurianLDD mà còn lặp lại được trên một bộ dữ liệu độc lập là Mendeley.',
-             'Riêng bộ chọn thì chưa dùng nguyên được cho nguồn ảnh mới.',
+             'Riêng bộ chọn thì chưa thể mang nguyên các ngưỡng và mức xử lý đã chỉnh trên DurianLDD sang một nguồn ảnh mới như Mendeley.',
              'Bộ chọn đo độ nét, độ nhiễu và độ sáng của ảnh rồi so với ngưỡng để quyết định làm nét hay lọc, và ở mức mạnh hay nhẹ.',
              'Các ngưỡng và mức xử lý này được chỉnh trên DurianLDD, nên sang nguồn mới thì cần chỉnh lại trên một ít ảnh của nguồn đó.']], cls='tight'))
 
