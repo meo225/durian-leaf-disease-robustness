@@ -397,7 +397,7 @@ SLIDES.append(slide(3, 'TN6 Kiểu suy giảm chưa thấy', 'Thực nghiệm 6.
       <tr class="gx"><td>Baseline (2)</td><td>0,919</td><td>0,952</td><td>0,896</td><td>0,822</td><td>0,897</td></tr>
       <tr class="gx"><td>TrivialAugment</td><td>0,964</td><td>0,964</td><td>0,959</td><td>0,820</td><td><b>0,927</b></td></tr>
       <tr class="gx"><td>Suy giảm</td><td>0,960</td><td>0,966</td><td>0,975</td><td class="r">0,783</td><td>0,921</td></tr></table>
-      <div class="note"><span class="sw gv"></span>Hướng xử lý ảnh, so trong nhóm vàng. <span class="sw gx"></span>Hướng huấn luyện lại, so trong nhóm xanh<br>(1) Swin-Tiny gốc của TN1, không sửa ảnh: mốc so sánh của bộ chọn<br>(2) Swin-Tiny huấn luyện lại đủ 30 epoch, chỉ lật và xoay, chọn epoch theo cả ảnh sạch và ảnh suy giảm: mốc so sánh của TrivialAugment và augmentation suy giảm</div></div>
+      <div class="note"><span class="sw gv"></span>Hướng xử lý ảnh &nbsp; <span class="sw gx"></span>Hướng huấn luyện lại<br>(1) Swin-Tiny gốc của TN1, không sửa ảnh: mốc so sánh của bộ chọn<br>(2) Swin-Tiny huấn luyện lại đủ 30 epoch, chỉ lật và xoay, chọn epoch theo cả ảnh sạch và ảnh suy giảm: mốc so sánh của TrivialAugment và augmentation suy giảm</div></div>
     </div>''',
            ['Bộ chọn chỉ có lợi rõ ở <b>mờ chuyển động</b> (+0,046), kém hơn ở nhiễu xung (−0,010)',
             'So với baseline huấn luyện lại: TrivialAugment <b>+0,030</b> (đủ căn cứ), augmentation suy giảm +0,024 (chưa đủ)',
@@ -405,7 +405,7 @@ SLIDES.append(slide(3, 'TN6 Kiểu suy giảm chưa thấy', 'Thực nghiệm 6.
            [['Thực nghiệm 6 có mục tiêu là kiểm tra các phương pháp có còn hiệu quả với những kiểu suy giảm mà mô hình chưa thấy khi huấn luyện hay không.',
              'Ý tưởng là chọn 4 kiểu mới có độ khó tương đương rồi dùng khoảng cách MSD để biết mỗi kiểu gần hay xa dữ liệu huấn luyện.',
              'Với huấn luyện lại, một mức tăng chỉ đủ căn cứ khi vượt rõ độ dao động giữa 3 seed.',
-             'TrivialAugment tăng 0,030 và vượt ngưỡng này, còn augmentation suy giảm chỉ tăng 0,024 vì bị kéo xuống ở tuyết, nơi nó đạt 0,783 so với 0,822 của baseline.',
+             'TrivialAugment tăng trung bình từ 0,897 lên 0,927 và vượt ngưỡng này, còn augmentation suy giảm chỉ đạt 0,921 vì bị kéo xuống ở tuyết, nơi nó đạt 0,783 so với 0,822 của baseline.',
              'Kết quả là huấn luyện lại vẫn giúp ích, trong đó TrivialAugment đủ căn cứ còn augmentation suy giảm thì chưa.',
              'Bộ chọn chỉ cải thiện ở mờ chuyển động vì đây là kiểu có MSD nhỏ nhất và cùng bản chất với ảnh mờ mà luật làm nét nhắm tới, còn tuyết có MSD 3,77 vượt ngưỡng 3,14 nên nằm ngoài phân bố dữ liệu huấn luyện và cho macro F1 thấp nhất ở mọi phương pháp.']]))
 
