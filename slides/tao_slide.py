@@ -352,9 +352,9 @@ SLIDES.append(slide(3, 'TN5 Bộ chọn', 'Thực nghiệm 5. Bộ chọn xử l
              'Luật 1: ảnh nhiễu nhiều thì lọc song phương, trừ khi ảnh quá tối.',
              'Luật 2: ảnh bị mờ thì làm nét bằng unsharp mask, trừ khi ảnh còn nhiễu.',
              'Các ảnh còn lại được giữ nguyên.'],
-            ['Bảng bên phải là ablation trên validation, tức bỏ lần lượt từng thành phần rồi đo lại.',
-             'Bộ chọn đầy đủ đạt 0,880; bỏ luật mờ giảm nhiều nhất, còn 0,866; còn luôn làm nét mạnh cho mọi ảnh chỉ đạt 0,747.',
-             'Oracle, tức biết trước kiểu suy giảm, đạt 0,886, chỉ cao hơn bộ chọn một chút.'],
+            ['Bảng ablation bên phải cho thấy kết quả khi bỏ từng thành phần của bộ chọn.',
+             'Khi bỏ luật mờ, macro F1 giảm 0,014; khi bỏ luật nhiễu hoặc bỏ điều kiện chặn, macro F1 đều giảm 0,005.',
+             'Từ đó cho thấy mỗi thành phần đều góp phần vào độ chính xác của bộ chọn.'],
             ['Như vậy, luật nhiễu được xét trước vì làm nét ảnh nhiễu sẽ khuếch đại nhiễu, và luật mờ đóng góp nhiều nhất.',
              'Trên tập test, bộ chọn tăng macro F1 thêm 0,017, mỗi ảnh xử lý tối đa 7 mili giây.']]))
 
