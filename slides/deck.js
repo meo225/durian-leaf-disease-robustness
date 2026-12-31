@@ -40,6 +40,7 @@ function show(i,remote){
   if(!PRES)links[cur].scrollIntoView({block:'nearest'});
   $('#pos').textContent=`${cur+1} / ${slides.length}`;
   const who=s.dataset.who;
+  $('#notes').dataset.who=who||'';
   $('#notes').innerHTML=`<div class="nh"><span>${cur+1}. ${s.dataset.title}</span>${who?`<b>${who}</b>`:''}</div>`+s.querySelector('.notes').innerHTML;
   $('#notes').scrollTop=0;
   renderNext();

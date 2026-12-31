@@ -31,6 +31,9 @@ body{background:#dfe6e0;color:var(--ink);font-family:Nunito,sans-serif;overflow:
 /* Lời thuyết trình: mỗi câu một dòng, các khối ý cách nhau một dòng trống */
 #notes p{margin:0}
 #notes .blk+.blk{margin-top:1.5em;margin-top:1lh}
+/* Slide của Mai: mỗi câu cách nhau một dòng trống, mỗi đoạn cách nhau hai dòng trống */
+#notes[data-who="Mai"] p+p{margin-top:1.5em;margin-top:1lh}
+#notes[data-who="Mai"] .blk+.blk{margin-top:3em;margin-top:2lh}
 #notes .nh{display:flex;justify-content:space-between;gap:12px;font-size:.8em;color:#6a6a55;border-bottom:1px solid #e6dfbd;padding-bottom:6px;margin-bottom:10px}
 #notes .nh b{background:var(--dark);color:#fff;border-radius:20px;padding:1px 12px;font-weight:700}
 #bar{grid-column:2;grid-row:3;display:flex;gap:8px;align-items:center;justify-content:center;background:#fff;border-top:1px solid #c5d0c7}
