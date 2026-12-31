@@ -451,12 +451,9 @@ SLIDES.append(slide(3, 'Đánh giá cuối', 'Đánh giá cuối trên tập tes
     <div class="cap">Hình 6. Macro F1 của sáu phương pháp trên tập test (vạch lỗi: độ lệch chuẩn 3 seed)</div>''',
            ['<b>Huấn luyện lại &gt; bộ chọn &gt; không xử lý</b> ở cả kiểu đã thấy và chưa thấy',
             'Huấn luyện lại với augmentation suy giảm còn giảm ECE: <b>0,069 → 0,014</b>'],
-           [['Slide này tổng hợp kết quả của sáu phương pháp trên tập test.',
-             'Cột xanh là kiểu đã thấy và cột cam là kiểu chưa thấy.'],
-            ['Ở cả hai nhóm kiểu thì huấn luyện lại cho kết quả cao nhất, tiếp theo là bộ chọn và thấp nhất là không xử lý.',
-             'Cao nhất là augmentation suy giảm với 0,968 trên kiểu đã thấy và TrivialAugment với 0,927 trên kiểu chưa thấy.',
-             'Ngoài ra huấn luyện lại với augmentation suy giảm còn giảm ECE từ 0,069 xuống 0,014.',
-             'Nghĩa là độ tin cậy của mô hình sát với thực tế hơn.']]))
+           [['Slide này có mục tiêu là so sánh tất cả các phương pháp trên cùng tập test.',
+             'Ý tưởng là đặt sáu phương pháp cạnh nhau trên cả kiểu suy giảm đã thấy và chưa thấy.',
+             'Kết quả là huấn luyện lại cao nhất, tiếp theo là bộ chọn và thấp nhất là không xử lý, đồng thời huấn luyện lại còn giúp độ tin cậy của mô hình sát thực tế hơn.']]))
 
 SLIDES.append(slide(3, 'Kiểm chứng 1', 'Kiểm chứng 1. Đổi nguồn ảnh',
            '',
