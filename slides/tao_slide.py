@@ -40,7 +40,7 @@ def points(content):
     return content if isinstance(content, str) else '<ul>' + ''.join(f'<li>{x}</li>' for x in content) + '</ul>'
 
 
-def slide(section, toc, title, lead, body, end, notes, rq=''):
+def slide(section, toc, title, lead, body, end, notes, rq='', cls=''):
     """Một slide nội dung: tiêu đề, câu dẫn, phần chính, câu chốt. `section` là số thứ tự mục trên thanh điều hướng, `toc` là tên ngắn ở mục lục."""
     badge = f'<span class="rq">{rq}</span>' if rq else ''
     if rq:  # slide của một câu hỏi nghiên cứu: tiêu đề là nguyên văn câu hỏi
@@ -48,7 +48,7 @@ def slide(section, toc, title, lead, body, end, notes, rq=''):
     end = f'    <div class="end">{points(end)}</div>\n' if end else ''
     lead_html = f'    <div class="lead">{points(lead)}</div>\n' if lead else ''
     return f'''<section class="slide" data-sec="{section}" data-title="{toc}">
-  <div class="body k">
+  <div class="body k{' ' + cls if cls else ''}">
     <div class="h{" long" if len(title) > 60 else ""}">{badge}{title}</div>
 {lead_html}{body}
 {end}  </div>
@@ -141,11 +141,11 @@ SLIDES.append(slide(0, 'Nghiên cứu liên quan', 'Nghiên cứu liên quan',
              'DurianLSNet cung cấp bộ dữ liệu chính, nhưng chỉ được đánh giá trên ảnh cùng nguồn.',
              'ImageNet-C cho nhóm em cách dựng ảnh suy giảm theo kiểu và mức.',
              'Còn nghiên cứu “Effects of image degradations to CNN-based image classification” gợi ý so sánh xử lý ảnh với huấn luyện lại.'],
-            ['Các xu hướng này chủ yếu được xác lập trên ảnh tự nhiên, nên nhóm em kiểm tra lại trên lá sầu riêng.']]))
+            ['Các xu hướng này chủ yếu được xác lập trên ảnh tự nhiên, nên nhóm em kiểm tra lại trên lá sầu riêng.']], cls='mid'))
 
 SLIDES.append(slide(0, 'Câu hỏi nghiên cứu', 'Câu hỏi nghiên cứu',
            '',
-           '    <div class="qs" style="font-size:44px;gap:44px 24px;grid-template-columns:190px 1fr">' + ''.join(f'<b>{a}</b><span>{b}</span>' for a, b in qs) + '</div>', '',
+           '    <div class="rq4">' + ''.join(f'<div class="rqb"><b>{a}</b><span>{b}</span></div>' for a, b in qs) + '</div>', '',
            [['Từ đó nhóm em đặt ra bốn câu hỏi.',
              'Câu thứ nhất đo chất lượng ảnh ảnh hưởng đến kết quả ở mức nào.',
              'Câu thứ hai so sánh xử lý ảnh với huấn luyện lại mô hình.',
@@ -385,7 +385,7 @@ SLIDES.append(slide(3, 'Đánh giá cuối', 'Đánh giá cuối trên tập tes
 
 SLIDES.append(slide(3, 'Kiểm chứng 1', 'Kiểm chứng 1. Đổi nguồn ảnh',
            '',
-           '''    <div class="two" style="grid-template-columns:1040px 1fr;gap:26px;align-items:center">
+           '''    <div class="two" style="grid-template-columns:1100px 1fr;gap:26px;align-items:center">
       <div class="col"><ul>
         <li><b>Bối cảnh</b>: TN1–TN7 chỉ làm suy giảm ảnh nhân tạo; thực tế ảnh còn khác vườn, máy, cách chụp</li>
         <li><b>Mục tiêu</b> (RQ4): mô hình và các phương pháp có còn hiệu quả với ảnh <b>nguồn khác</b>?</li>
@@ -406,11 +406,11 @@ SLIDES.append(slide(3, 'Kiểm chứng 1', 'Kiểm chứng 1. Đổi nguồn ả
             ['Macro F1 giảm khoảng 0,21, từ 0,969 xuống 0,756.',
              'Đúng như dự đoán trước, xử lý ảnh không giúp được, bộ chọn còn làm giảm thêm.',
              'Còn TrivialAugment, dù được kỳ vọng sẽ giúp, cũng chỉ hơn 0,021 và chưa đủ căn cứ.'],
-            ['Như vậy chưa phương pháp nào khắc phục được việc đổi nguồn ảnh.']]))
+            ['Như vậy chưa phương pháp nào khắc phục được việc đổi nguồn ảnh.']], cls='tight'))
 
 SLIDES.append(slide(3, 'Vì sao đổi nguồn ảnh', 'Vì sao đổi nguồn ảnh làm macro F1 giảm 0,21?',
            '',
-           '''    <div class="two" style="grid-template-columns:1fr 800px;gap:26px;align-items:center">
+           '''    <div class="two" style="grid-template-columns:1fr 740px;gap:26px;align-items:center">
       <div class="col"><ul>
         <li><b>Không do lỗi dữ liệu</b>: huấn luyện ngay trên Mendeley đạt <b>0,951</b></li>
         <li><b>Không do cách nén ảnh</b>: nén Mendeley về đúng như DurianLDD (224, JPEG 75)<ul><li>Mô hình tham chiếu: 0,756 → 0,770 (+0,014, chưa phân biệt được)</li><li>Các mô hình huấn luyện lại còn giảm thêm 0,02–0,03</li></ul></li>
@@ -437,18 +437,18 @@ SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn 
         <li><b>Đầu vào</b>: Mendeley 6 lớp, 2.474 ảnh<ul><li>Train / val / test: 1.733 / 249 / 492</li></ul></li>
         <li><b>Làm lại từ đầu</b>, giữ nguyên cấu hình<ul><li>Swin-Tiny mới, 42 điều kiện</li><li>Kỹ thuật cố định, bộ chọn (giữ ngưỡng)</li><li>Huấn luyện lại, 1 seed</li></ul></li>
         <li><b>Đầu ra</b>: đối chiếu <b>5 kỳ vọng</b> ghi trước (<b>4/5</b> lặp lại)</li></ul></div>
-      <div><img class="fig" src="assets/hinh/lap_lai.png" style="width:974px;max-width:100%;padding:6px" alt="Macro F1 của sáu phương pháp trên DurianLDD và Mendeley">
+      <div><img class="fig" src="assets/hinh/lap_lai.png" style="width:880px;max-width:100%;padding:6px" alt="Macro F1 của sáu phương pháp trên DurianLDD và Mendeley">
       <div class="cap">Hình 0. Macro F1 trung bình 42 điều kiện ảnh suy giảm (test)</div></div>
     </div>''',
            ['<b>K1</b> Thứ tự độ nhạy theo họ ảnh suy giảm giống DurianLDD: <b>lặp lại</b> ✓',
-            '<b>K2</b> Không kỹ thuật cố định nào hơn trung bình, lợi ở vài cặp: <b>một phần</b> (các cặp có lợi khác)',
+            '<b>K2</b> Không kỹ thuật cố định nào hơn trung bình (đúng), nhưng có <b>6 cặp có lợi mới</b>: làm nét cho ảnh mờ, lọc cho ảnh nhiễu ở <b>mức mạnh/nhẹ ngược với DurianLDD</b>, thêm lọc song phương cho <b>ảnh thiếu sáng</b>: <b>một phần</b>',
             '<b>K3</b> Bộ chọn tăng F1: <b>lặp lại</b> ✓',
             '<b>K4</b> Thứ tự huấn luyện lại: <b>lặp lại</b> ✓',
             '<b>K5</b> TrivialAugment hình học không có lợi: <b>lặp lại</b> ✓'],
            [['Phép kiểm chứng thứ hai làm lại toàn bộ quy trình trên Mendeley, để xem kết luận có chỉ đúng trên DurianLDD không.'],
             ['Thứ tự các phương pháp gần như giống hệt nhau ở hai bộ, và bốn trên năm kỳ vọng ghi trước được lặp lại.',
-             'Điểm khác là các cặp kỹ thuật xử lý có lợi không giống nhau.',
-             'Phép kiểm tra này mới chạy 1 seed, nên bằng chứng yếu hơn kết quả trên DurianLDD.']]))
+             'Điểm khác là cặp kỹ thuật có lợi: vẫn là làm nét cho ảnh mờ và lọc cho ảnh nhiễu, nhưng mức mạnh nhẹ phù hợp lại ngược với DurianLDD, và có thêm lọc song phương cho ảnh thiếu sáng.',
+             'Phép kiểm tra này mới chạy 1 seed, nên bằng chứng yếu hơn kết quả trên DurianLDD.']], cls='tight'))
 
 SLIDES.append(slide(3, 'Phân tích lỗi', 'Phân tích lỗi bằng Grad-CAM',
            '',
@@ -478,17 +478,20 @@ SLIDES.append(slide(4, 'Kết luận', 'Kết luận: trả lời bốn câu h�
 SLIDES.append(slide(4, 'Giá trị và hạn chế', 'Đóng góp, hạn chế và hướng phát triển',
            '',
            '''    <div class="box g" style="margin-bottom:16px;display:flex;gap:28px;align-items:center"><div style="flex:1"><h3 style="font-size:42px">Kết quả cho thấy</h3><ul>
-      <li>Xử lý ảnh cổ điển chỉ tăng <b class="r">+0,017</b>; lợi ích rõ nhất là làm nét với ảnh mờ</li>
-      <li>Huấn luyện lại tăng <b class="r">+0,070</b> kể cả trên kiểu chưa thấy</li>
-      <li>Đổi nguồn ảnh giảm <b class="r">0,21</b>, lớn hơn mức giảm do ảnh suy giảm (0,093)</li>
-      <li>Bộ dữ liệu thứ hai: <b class="r">4/5</b> kết luận lặp lại</li></ul></div>
+      <li><b>Xử lý ảnh</b> chỉ tăng <b class="r">+0,017</b>, lợi ích chủ yếu từ <b>làm nét ảnh mờ</b></li>
+      <li><b>Huấn luyện lại</b> tăng <b class="r">+0,070</b>, kiểu chưa thấy vẫn +0,024–0,030</li>
+      <li><b>Đổi nguồn ảnh</b> giảm <b class="r">0,21</b>, nặng hơn ảnh suy giảm (0,093)</li>
+      <li><b>Bộ dữ liệu thứ hai</b>: <b class="r">4/5</b> kết luận lặp lại</li></ul></div>
       <svg class="mini" viewBox="0 0 700 290" width="640" height="265" role="img" aria-label="Thay đổi macro F1"><text x="350" y="26" text-anchor="middle" font-size="24" font-weight="700" fill="#1f3a30">Thay đổi macro F1</text><line x1="500" y1="44" x2="500" y2="284" stroke="#33584c" stroke-width="2"/><g font-size="23" fill="#1f3a30"><text x="190" y="86" text-anchor="end">Ảnh suy giảm</text><rect x="422" y="62" width="78" height="38" rx="3" fill="#e45756"/><text x="414" y="90" text-anchor="end" font-weight="700">−0,093</text><text x="190" y="146" text-anchor="end">Đổi nguồn ảnh</text><rect x="290" y="122" width="210" height="38" rx="3" fill="#b83a3a"/><text x="282" y="150" text-anchor="end" font-weight="700">−0,210</text><text x="190" y="206" text-anchor="end">Xử lý ảnh</text><rect x="500" y="182" width="17" height="38" rx="3" fill="#8aa0b8"/><text x="528" y="210" font-weight="700">+0,017</text><text x="190" y="266" text-anchor="end">Huấn luyện lại</text><rect x="500" y="242" width="70" height="38" rx="3" fill="#4a9a6b"/><text x="582" y="270" font-weight="700">+0,070</text></g></svg></div>
-    <div class="two" style="align-items:stretch"><div class="box"><h3 style="font-size:42px">Hạn chế</h3><ul><li>Mức tăng của bộ chọn nhỏ</li><li>Đổi nguồn ảnh cần thêm ảnh có nhãn</li><li>Ảnh suy giảm mô phỏng; vài phép đo chỉ 1 seed</li><li>Chỉ thử trên Swin-Tiny</li></ul></div><div class="box"><h3 style="font-size:42px">Hướng phát triển</h3><ul><li>Thu thập ảnh thực địa có ghi vườn và thiết bị</li><li>Hiệu chỉnh bộ chọn theo từng nguồn ảnh</li><li>Kết hợp hai cách huấn luyện lại</li><li>Thử thêm kiến trúc khác</li></ul></div></div>''',
+    <div class="two" style="align-items:stretch"><div class="box"><h3 style="font-size:42px">Hạn chế</h3><ul><li><b>Ngưỡng bộ chọn không dùng lại được</b> cho nguồn mới: xử lý 13,1% ảnh Mendeley so với 1,4%</li><li><b>Đổi nguồn ảnh chưa khắc phục được</b> nếu không có ảnh có nhãn của nguồn mới</li><li>Ảnh suy giảm chỉ là <b>mô phỏng</b>, chưa phải ảnh thật</li><li><b>1 seed</b> cho TrivialAugment hình học và lần lặp lại trên Mendeley; chỉ thử <b>Swin-Tiny</b></li></ul></div><div class="box"><h3 style="font-size:42px">Hướng phát triển</h3><ul><li><b>Hiệu chỉnh lại ngưỡng bộ chọn</b> theo nguồn mới</li><li><b>Gán nhãn ít ảnh vườn mới</b> rồi huấn luyện gộp (đã đạt 0,985), đo cần bao nhiêu ảnh là đủ</li><li><b>Kết hợp TrivialAugment với augmentation suy giảm</b>: mỗi cách mạnh ở một loại kiểu suy giảm</li><li><b>Thu ảnh thực địa kém chất lượng có nhãn</b>, chạy thêm seed và kiến trúc khác</li></ul></div></div>''',
            [],
-           [['Tóm lại, muốn mô hình bền với ảnh kém thì nên huấn luyện lại thay vì chỉ sửa ảnh.',
+           [['Tóm lại, huấn luyện lại hiệu quả hơn hẳn xử lý ảnh.',
              'Và khi đem ra thực tế, khác biệt về nguồn ảnh là rủi ro lớn hơn cả chất lượng ảnh.'],
-            ['Hạn chế là ảnh suy giảm được mô phỏng, một số phép đo mới chạy 1 seed, và mới thử trên Swin-Tiny.',
-             'Hướng tiếp theo là thu thập ảnh thực địa có ghi rõ nguồn, hiệu chỉnh bộ chọn theo từng nguồn, và thử thêm kiến trúc khác.']]))
+            ['Hạn chế lớn nhất là ngưỡng của bộ chọn không dùng lại được cho nguồn mới: trên Mendeley, bộ chọn xử lý 13,1% ảnh thay vì 1,4%.',
+             'Đổi nguồn ảnh cũng chưa có cách khắc phục nếu không có thêm ảnh có nhãn.',
+             'Ngoài ra ảnh suy giảm là mô phỏng, và một số phép đo mới chạy 1 seed.'],
+            ['Vì vậy, hướng tiếp theo là hiệu chỉnh lại ngưỡng bộ chọn bằng một ít ảnh của nguồn mới, và đo xem cần gán nhãn bao nhiêu ảnh vườn mới là đủ.',
+             'Nhóm em cũng muốn kết hợp TrivialAugment với augmentation suy giảm, vì một cách mạnh trên kiểu chưa thấy, cách kia mạnh trên kiểu đã thấy.']]))
 
 # (tác giả, tên bài, link, nơi đăng)
 REFERENCES = [

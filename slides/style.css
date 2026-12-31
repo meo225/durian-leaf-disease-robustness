@@ -204,8 +204,30 @@ body.toc-hide #toc{display:block;visibility:hidden;width:0;padding:0;border:0;ov
 .slide .body.k .rqgrid .rqp figcaption,.slide .body.k .rqgrid .rqp figcaption *{font-size:18px!important}
 
 /* Thang cỡ chữ chung cho mọi slide: nội dung 28px > tên hình, chú thích, nhãn dưới ảnh 24px > chữ trong biểu đồ 21px */
-.slide .body.k .cap,.slide .body.k .cap *,.slide .body.k figcaption,.slide .body.k figcaption *,.slide .body.k .tiles figure,.slide .body.k .tiles figure *,.slide .body.k .pairs figure,.slide .body.k .pairs figure *,.slide .body.k .note,.slide .body.k .note *{font-size:24px!important;line-height:1.25}
+.slide .body.k .cap,.slide .body.k .cap *,.slide .body.k figcaption,.slide .body.k figcaption *,.slide .body.k .tiles figure,.slide .body.k .tiles figure *,.slide .body.k .pairs figure,.slide .body.k .pairs figure *,.slide .body.k .note,.slide .body.k .note *{font-size:26px!important;line-height:1.25}
 .slide .body.k .rqgrid .rqp figcaption,.slide .body.k .rqgrid .rqp figcaption *{font-size:20px!important}
+
+/* ---------- Cỡ chữ và căn dọc chung cho mọi slide ---------- */
+/* Chữ nội dung 31px cho mọi slide; bảng giữ 28px; chú thích 26px (dòng trên) */
+.k{--fs:31px}
+.slide .body.k table.kt,.slide .body.k table.kt *{font-size:28px!important}
+/* Slide không có câu dẫn: phần nội dung nằm giữa tiêu đề và đáy (hoặc câu chốt), không dồn lên trên */
+.k>.h+:not(.lead){margin-top:auto}
+/* Slide 3: khối danh sách nằm giữa, khung "Khoảng trống" ở đáy */
+.k.mid>.lead{margin-top:auto;margin-bottom:auto}
+.k.mid>.lead+*{margin-top:0;margin-bottom:0}
+/* Slide 4: bốn câu hỏi nghiên cứu trong bốn khung, RQ1 trái trên, RQ2 phải trên, RQ3 trái dưới, RQ4 phải dưới */
+.rq4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:32px;flex:1;min-height:0}
+.rqb{border:3px solid var(--mid);border-radius:22px;background:#fff;padding:28px 40px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.rqb:nth-child(1),.rqb:nth-child(4){background:var(--pale)}
+.slide .body.k .rqb>b{font-size:58px!important;font-weight:900;color:#2f7059;line-height:1}
+.slide .body.k .rqb>span,.slide .body.k .rqb>span *{font-size:40px!important;line-height:1.32}
+/* Slide 23: bốn khối RQ nằm giữa theo chiều dọc */
+.rqgrid{align-content:center}
+/* Slide nhiều dòng (19, 21): bớt khoảng cách giữa các ý để vừa khung, giữ nguyên cỡ chữ */
+.k.tight li+li{margin-top:2px}
+/* Slide 2: ảnh minh họa nhỏ lại một chút để chừa chỗ cho chữ lớn hơn */
+.intro-pics .tiles img{width:112px;height:112px}.intro-pics .lop{height:290px}
 
 /* Màn hình thường: lời thuyết trình ở cạnh phải slide, thanh nút dưới slide */
 #app{grid-template-columns:var(--tocw,270px) minmax(0,1fr) clamp(320px,28vw,520px);grid-template-rows:minmax(0,1fr) 48px}
