@@ -531,7 +531,10 @@ SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn 
              'Bộ chọn vẫn tăng macro F1, trên Mendeley từ 0,863 lên 0,882.',
              'Huấn luyện lại vẫn giữ thứ tự như DurianLDD: tăng cường bằng ảnh suy giảm cao nhất với 0,947, rồi đến TrivialAugment 0,893, rồi đến baseline 0,863.',
              'Và khi bỏ phép đổi sáng và màu thì TrivialAugment vẫn không hơn baseline.',
-             'Điểm khác duy nhất là cặp kỹ thuật xử lý nào có lợi, vì mức làm nét và lọc phù hợp lại ngược với DurianLDD.'],
+             'Điểm khác duy nhất là mức xử lý phù hợp cho từng kiểu ảnh.',
+             'Ví dụ trên DurianLDD, ảnh mờ và ảnh phân giải thấp cần làm nét mạnh, còn trên Mendeley làm nét nhẹ lại tốt hơn.',
+             'Với ảnh nhiễu, mức lọc mạnh hay nhẹ phù hợp cũng đổi chỗ giữa hai bộ.',
+             'Ngoài ra, lọc song phương còn giúp được ảnh thiếu sáng, điều không thấy trên DurianLDD.'],
             ['Vậy từ đó nhóm em rút ra kết luận là các kết luận chính của đồ án không chỉ đúng riêng trên DurianLDD.',
              'Riêng bảng kỹ thuật và ngưỡng của bộ chọn thì cần hiệu chỉnh lại cho từng nguồn ảnh.']], cls='tight'))
 
