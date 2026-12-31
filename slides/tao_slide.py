@@ -439,10 +439,19 @@ SLIDES.append(slide(3, 'Đánh giá cuối', 'Đánh giá cuối trên tập tes
            '''    <img class="fig" src="assets/hinh/sau_he.png" style="width:989px;max-width:100%;padding:8px" alt="Macro F1 của sáu phương pháp trên kiểu đã thấy và chưa thấy">
     <div class="cap">Hình 6. Macro F1 của sáu phương pháp trên tập test (vạch lỗi: độ lệch chuẩn 3 seed)</div>''',
            ['<b>Huấn luyện lại &gt; bộ chọn &gt; không xử lý</b> ở cả kiểu đã thấy và chưa thấy',
-            'Huấn luyện lại với tăng cường bằng ảnh suy giảm còn giảm ECE: <b>0,069 → 0,014</b>'],
-           [['Sau bảy thực nghiệm, nhóm em thực hiện đánh giá cuối trên tập test, với mục tiêu là so sánh tất cả các phương pháp trên cùng một tập ảnh.',
-             'Ý tưởng là đặt sáu phương pháp cạnh nhau trên cả kiểu suy giảm đã thấy và chưa thấy.',
-             'Vậy từ đó nhóm em rút ra kết luận là huấn luyện lại cho kết quả cao nhất, tiếp theo là bộ chọn và thấp nhất là không xử lý, đồng thời huấn luyện lại còn giúp độ tin cậy của mô hình sát thực tế hơn.']]))
+            'Tăng cường bằng ảnh suy giảm còn giảm ECE so với baseline: <b>0,069 → 0,014</b>'],
+           [['Sau bảy thực nghiệm, nhóm em thực hiện đánh giá cuối trên tập test, với mục tiêu là so sánh sáu phương pháp trên cùng một tập ảnh.',
+             'Biểu đồ chia làm hai nhóm.',
+             'Bên trái là ba cách giữ nguyên mô hình: không xử lý, bộ chọn và oracle, tức xử lý ảnh khi biết trước kiểu suy giảm.',
+             'Bên phải là ba cách huấn luyện lại.',
+             'Cột xanh là 14 kiểu đã thấy, cột cam là 4 kiểu chưa thấy.'],
+            ['Ở nhóm giữ nguyên mô hình, bộ chọn tăng từ 0,869 lên 0,886, gần bằng oracle là 0,889.',
+             'Ở nhóm huấn luyện lại, ngay cả baseline cũng đạt 0,898, cao hơn oracle.',
+             'Cao nhất trên kiểu đã thấy là tăng cường bằng ảnh suy giảm với 0,968.',
+             'Trên kiểu chưa thấy, TrivialAugment và tăng cường bằng ảnh suy giảm đạt 0,927 và 0,921, gần như ngang nhau.',
+             'Ngoài ra, so với baseline, tăng cường bằng ảnh suy giảm còn giảm ECE từ 0,069 xuống 0,014, tức độ tin cậy mô hình báo ra sát với tỉ lệ đúng thực tế hơn.'],
+            ['Vậy từ đó nhóm em rút ra kết luận là huấn luyện lại hiệu quả hơn xử lý ảnh ở cả kiểu đã thấy và chưa thấy.',
+             'Bởi vì ngay cả khi biết trước kiểu suy giảm, xử lý ảnh vẫn thấp hơn mô hình huấn luyện lại đơn giản nhất.']]))
 
 SLIDES.append(slide(3, 'Kiểm chứng 1', 'Kiểm chứng 1. Đổi nguồn ảnh',
            '',
