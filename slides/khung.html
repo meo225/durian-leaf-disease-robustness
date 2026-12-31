@@ -16,9 +16,18 @@
 <div id="notes"></div>
 <div id="bar">
   <button id="prev" aria-label="Slide trước">←</button><span id="pos"></span><button id="next" aria-label="Slide sau">→</button>
-  <button id="bN" title="Phím N">Lời thuyết trình</button><button id="bF" title="Phím F">Trình chiếu</button>
+  <button id="bN" title="Phím N">Lời thuyết trình</button><button id="bF" title="Phím F">Trình chiếu</button><button id="bP" title="Phím P: bật cửa sổ diễn giả có slide và lời thuyết trình, cửa sổ này giữ nguyên để chiếu">Chế độ diễn giả</button>
 </div>
+<div id="ptop">
+  <span class="ptime" id="ptime">00:00</span><button id="pPause">Tạm dừng</button><button id="pReset">Đặt lại</button>
+  <span id="pclock"></span>
+  <span class="sp"></span>
+  <span id="pmain" class="pstat"></span>
+  <button id="pSm" title="Chữ ghi chú nhỏ hơn">A−</button><button id="pLg" title="Chữ ghi chú lớn hơn">A+</button>
+  <button id="pExit" title="Phím P">Đóng cửa sổ diễn giả</button>
 </div>
-<script src="deck.js"></script>
+<div id="pnext"><div id="pthumb"></div><div class="pinfo"><div class="lbl">Slide tiếp theo</div><div id="pnextT"></div></div></div>
+<div id="pgrip" title="Kéo để đổi tỉ lệ slide và ghi chú, nhấp đúp để về mặc định"></div>
+</div><script src="deck.js"></script>
 </body>
 </html>

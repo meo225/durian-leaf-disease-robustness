@@ -28,7 +28,11 @@ body{background:#dfe6e0;color:var(--ink);font-family:Nunito,sans-serif;overflow:
 #stage::before{content:"‹";left:16px}#stage::after{content:"›";right:16px}
 #stage.lui::before,#stage.tien::after{opacity:1}
 #notes{grid-column:2;grid-row:2;background:#fffdf3;border-top:1px solid #d9d2b0;max-height:26vh;overflow:auto;padding:12px 20px;font-size:16px;line-height:1.5}
-#notes p+p{margin-top:8px}
+/* Lời thuyết trình: mỗi câu một dòng, các khối ý cách nhau một dòng trống */
+#notes p{margin:0}
+#notes .blk+.blk{margin-top:1.5em;margin-top:1lh}
+#notes .nh{display:flex;justify-content:space-between;gap:12px;font-size:.8em;color:#6a6a55;border-bottom:1px solid #e6dfbd;padding-bottom:6px;margin-bottom:10px}
+#notes .nh b{background:var(--dark);color:#fff;border-radius:20px;padding:1px 12px;font-weight:700}
 #bar{grid-column:2;grid-row:3;display:flex;gap:8px;align-items:center;justify-content:center;background:#fff;border-top:1px solid #c5d0c7}
 #bar button{font:600 14px Nunito;padding:6px 12px;border:1px solid #a9b9ac;background:#fff;border-radius:6px;cursor:pointer;color:var(--ink)}
 #bar button:hover{background:var(--pale)}#bar button[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
@@ -82,7 +86,7 @@ tr.hl td{background:var(--pale);font-weight:800}
  @page{size:1920px 1080px;margin:0}
  html,body{height:auto;overflow:visible;background:none}
  #app,#stage{display:block;height:auto;overflow:visible}
- #toc,#notes,#bar{display:none!important}
+ #toc,#notes,#bar,#ptop,#pnext,#pgrip{display:none!important}
  .slide{display:block;position:relative;transform:none!important;break-after:page;left:0!important;top:0!important}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -202,3 +206,34 @@ body.toc-hide #toc{display:block;visibility:hidden;width:0;padding:0;border:0;ov
 /* Thang cỡ chữ chung cho mọi slide: nội dung 28px > tên hình, chú thích, nhãn dưới ảnh 24px > chữ trong biểu đồ 21px */
 .slide .body.k .cap,.slide .body.k .cap *,.slide .body.k figcaption,.slide .body.k figcaption *,.slide .body.k .tiles figure,.slide .body.k .tiles figure *,.slide .body.k .pairs figure,.slide .body.k .pairs figure *,.slide .body.k .note,.slide .body.k .note *{font-size:24px!important;line-height:1.25}
 .slide .body.k .rqgrid .rqp figcaption,.slide .body.k .rqgrid .rqp figcaption *{font-size:20px!important}
+
+/* ---------- Chế độ diễn giả: slide bên trái, lời thuyết trình bên phải (phím P) ---------- */
+#ptop,#pnext,#pgrip{display:none}
+body.presenter{background:#13241b}
+body.presenter #app{grid-template-columns:minmax(0,var(--pw,62%)) 10px minmax(300px,1fr);grid-template-rows:56px minmax(0,1fr) 200px 52px;background:#13241b}
+body.presenter #toc,body.presenter #grip,body.presenter #bN,body.presenter #bP{display:none}
+body.presenter #ptop{display:flex;grid-column:1/-1;grid-row:1;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #2c4636;color:#e7f0e9}
+body.presenter #stage{grid-column:1;grid-row:2}
+body.presenter #pnext{display:flex;grid-column:1;grid-row:3;align-items:center;gap:18px;padding:12px 16px 4px;color:#e7f0e9}
+body.presenter #bar{grid-column:1;grid-row:4;background:transparent;border:0}
+body.presenter #pos{color:#fff}
+body.presenter #pgrip{display:block;grid-column:2;grid-row:2/5;cursor:col-resize;margin:12px 2px;border-radius:4px}
+body.presenter #pgrip:hover,body.presenter #pgrip.on{background:#4a9c7c88}
+body.presenter #notes{display:block!important;grid-column:3;grid-row:2/5;max-height:none;margin:12px 16px 16px 0;border:0;border-radius:12px;padding:18px 26px 40vh;font-size:var(--nfs,22px);line-height:1.55;color:var(--ink)}
+body.presenter #notes .nh{position:sticky;top:-18px;background:#fffdf3;padding-top:10px;margin-top:-10px;z-index:1}
+#ptop button,#pnext button{font:600 14px Nunito;padding:6px 12px;border:1px solid #4d6b58;background:#1f3a2c;color:#e7f0e9;border-radius:6px;cursor:pointer}
+#ptop button:hover{background:#2c513d}#ptop button:focus-visible{outline:3px solid #f4eec0;outline-offset:1px}
+#ptop .sp{flex:1}
+.ptime{font:700 26px Montserrat;font-variant-numeric:tabular-nums;min-width:96px;color:#f4eec0}.ptime.paused{color:#9fb3a5}
+#pclock{font:600 16px Montserrat;color:#b9cdbf;margin-left:8px}
+.pstat{font-size:13.5px;color:#9fb3a5}.pstat.on{color:#8fe0a8}
+#pthumb{color:var(--ink);position:relative;height:100%;aspect-ratio:16/9;overflow:hidden;background:#000;border-radius:6px;outline:2px solid #2c4636;flex:none}
+#pnext .lbl{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#9fb3a5;margin-bottom:4px}
+#pnextT{font:700 18px Nunito;color:#e7f0e9}
+
+
+/* Cửa sổ chính khi đang mở chế độ diễn giả: chỉ còn slide (Esc để hiện lại các thanh) */
+body.casting{background:#000}
+body.casting #app{display:block}
+body.casting #stage{width:100vw;height:100vh}
+body.casting #toc,body.casting #grip,body.casting #notes,body.casting #bar{display:none}
