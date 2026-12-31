@@ -426,7 +426,11 @@ SLIDES.append(slide(3, 'TN7 TrivialAugment', 'Thực nghiệm 7. Augmentation t�
            ['Lợi ích của TrivialAugment <b>không đến từ augmentation nói chung</b>: bỏ phép đổi sáng, màu thì mất',
             'Học đúng kiểu suy giảm chỉ thêm lợi thế trên <b>kiểu đã gặp</b>'],
            [['Thực nghiệm 7 có mục tiêu là tìm hiểu mức tăng khi huấn luyện lại đến từ việc mô hình thấy nhiều phép biến đổi nói chung hay từ việc học đúng các kiểu suy giảm.',
-             'Ý tưởng là so baseline với ba cách: TrivialAugment là tăng cường ngẫu nhiên tổng quát, augmentation suy giảm là làm hỏng ảnh theo đúng 14 kiểu, và TrivialAugment hình học là TrivialAugment đã bỏ các phép đổi sáng và màu.',
+             'Ý tưởng là so sánh bốn cách huấn luyện sau:',
+             '– Baseline: chỉ lật và xoay ảnh như huấn luyện thông thường, dùng làm mốc.',
+             '– TrivialAugment: mỗi ảnh khi học được biến đổi ngẫu nhiên một kiểu như xoay, dịch, chỉnh sáng, chỉnh màu hay chỉnh tương phản. Giống như cho mô hình xem ảnh trong đủ loại điều kiện chụp.',
+             '– Augmentation suy giảm: ảnh khi học bị làm hỏng theo đúng 14 kiểu như mờ, nhiễu, tối hay nén. Tức là cho mô hình luyện trước chính những lỗi ảnh mà nó sẽ gặp.',
+             '– TrivialAugment hình học: vẫn là TrivialAugment nhưng chỉ giữ phép xoay, nghiêng và dịch ảnh, bỏ hết phép chỉnh sáng và màu. Cách này để kiểm tra phần chỉnh sáng và màu có phải là phần giúp ích hay không.',
              'Kết quả là TrivialAugment chiếm phần lớn mức tăng, còn học đúng kiểu suy giảm chỉ giúp thêm trên kiểu đã thấy.',
              'Khi bỏ phép đổi sáng và màu thì lợi ích mất đi, dù kết quả này mới chạy 1 seed.',
              'Vì vậy lợi ích chủ yếu đến từ các phép đổi sáng và màu vốn gần với các kiểu suy giảm, chứ không phải từ augmentation nói chung.']]))
