@@ -536,7 +536,9 @@ SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn 
              'Với ảnh nhiễu, mức lọc mạnh hay nhẹ phù hợp cũng đổi chỗ giữa hai bộ.',
              'Ngoài ra, lọc song phương còn giúp được ảnh thiếu sáng, điều không thấy trên DurianLDD.'],
             ['Vậy từ đó nhóm em rút ra kết luận là các kết luận chính của đồ án không chỉ đúng trên DurianLDD mà còn lặp lại được trên một bộ dữ liệu độc lập là Mendeley.',
-             'Riêng bảng kỹ thuật và ngưỡng của bộ chọn thì cần hiệu chỉnh lại cho từng nguồn ảnh.']], cls='tight'))
+             'Riêng bộ chọn thì chưa dùng nguyên được cho nguồn ảnh mới.',
+             'Bộ chọn đo độ nét, độ nhiễu và độ sáng của ảnh rồi so với ngưỡng để quyết định làm nét hay lọc, và ở mức mạnh hay nhẹ.',
+             'Các ngưỡng và mức xử lý này được chỉnh trên DurianLDD, nên sang nguồn mới thì cần chỉnh lại trên một ít ảnh của nguồn đó.']], cls='tight'))
 
 SLIDES.append(slide(3, 'Phân tích lỗi', 'Phân tích lỗi bằng Grad-CAM',
            '',
