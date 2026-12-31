@@ -411,11 +411,11 @@ SLIDES.append(slide(3, 'TN6 Kiểu suy giảm chưa thấy', 'Thực nghiệm 6.
 
 SLIDES.append(slide(3, 'TN7 TrivialAugment', 'Thực nghiệm 7. Augmentation tổng quát (TrivialAugment)',
            '',
-           '''    <div class="two" style="grid-template-columns:1fr 780px;gap:32px;align-items:start">
+           '''    <div class="two" style="grid-template-columns:1fr 740px;gap:32px;align-items:start">
       <div class="col"><ul>
-        <li><b>Câu hỏi</b>: mức tăng sau huấn luyện lại đến từ việc thấy nhiều biến đổi nói chung, hay từ việc học đúng 14 kiểu suy giảm?</li>
-        <li><b>Cách làm</b>: cùng Swin-Tiny, 30 epoch, 3 seed, đo trên test<ul><li><b>Baseline</b>: lật và xoay thông thường</li><li><b>TrivialAugment</b>: mỗi ảnh một phép ngẫu nhiên, gồm cả đổi sáng, màu, tương phản</li><li><b>Tăng cường bằng ảnh suy giảm</b> (corruption augmentation): mô phỏng đúng 14 kiểu của benchmark</li><li><b>TrivialAugment chỉ phép hình học</b> (biến thể đối chứng): chỉ giữ phép biến đổi hình học, bỏ phép đổi sáng, màu (1 seed)</li></ul></li>
-        <li><b>Phát hiện</b><ul><li>TrivialAugment đóng góp <b>64%</b> mức tăng: +0,045 trên +0,070</li><li>Học đúng kiểu thêm <b>+0,025</b> trên kiểu đã thấy, nhưng trên kiểu chưa thấy hai cách <b>chưa phân biệt được</b></li><li>TrivialAugment chỉ phép hình học <b>không hơn baseline</b> (−0,014)</li></ul></li></ul></div>
+        <li><b>Mục tiêu</b>: xác định mức tăng khi huấn luyện lại đến từ <b>nhiều phép biến đổi nói chung</b> hay từ <b>học đúng 14 kiểu suy giảm</b></li>
+        <li><b>Cách làm</b>: cùng Swin-Tiny, 30 epoch, 3 seed, đo trên test<ul><li><b>Baseline</b>: lật và xoay thông thường</li><li><b>TrivialAugment</b>: mỗi ảnh một phép ngẫu nhiên, kể cả đổi sáng, màu</li><li><b>Tăng cường bằng ảnh suy giảm</b> (corruption augmentation): mô phỏng đúng 14 kiểu của benchmark</li><li><b>TrivialAugment chỉ phép hình học</b> (biến thể đối chứng): chỉ giữ phép biến đổi hình học, bỏ phép đổi sáng, màu (1 seed)</li></ul></li>
+        <li><b>Phát hiện</b><ul><li>Kiểu đã thấy: TrivialAugment tăng +0,045 so với baseline, bằng <b>64%</b> mức tăng của tăng cường bằng ảnh suy giảm (+0,070)</li><li>Học đúng kiểu thêm <b>+0,025</b> trên kiểu đã thấy, nhưng trên kiểu chưa thấy hai cách <b>chưa phân biệt được</b></li><li>TrivialAugment chỉ phép hình học <b>không hơn baseline</b> (−0,014)</li></ul></li></ul></div>
       <div><table class="kt"><tr><th>Macro F1 (test)</th><th>Kiểu đã thấy</th><th>Kiểu chưa thấy</th></tr>
       <tr><td>Baseline</td><td>0,898</td><td>0,897</td></tr>
       <tr><td>TrivialAugment</td><td>0,943</td><td><b>0,927</b></td></tr>
@@ -423,7 +423,7 @@ SLIDES.append(slide(3, 'TN7 TrivialAugment', 'Thực nghiệm 7. Augmentation t�
       <tr><td>TrivialAugment chỉ phép hình học *</td><td>0,884</td><td>0,866</td></tr></table>
       <div class="note">* 1 seed. Kiểu đã thấy: 14 kiểu, 42 điều kiện. Kiểu chưa thấy: 4 kiểu của TN6</div></div>
     </div>''',
-           ['Khi chưa biết trước ảnh hỏng kiểu gì, <b>TrivialAugment</b> là lựa chọn phù hợp: không cần mô phỏng kiểu suy giảm mà vẫn <b>ngang tăng cường bằng ảnh suy giảm trên kiểu chưa thấy</b>, và lợi ích của nó nằm ở phép <b>đổi sáng, màu</b>'],
+           ['Khi chưa biết trước kiểu suy giảm, nên dùng <b>TrivialAugment</b>: không cần mô phỏng suy giảm mà vẫn <b>ngang tăng cường bằng ảnh suy giảm trên kiểu chưa thấy</b>; hiệu quả chủ yếu đến từ phép <b>biến đổi độ sáng, màu</b>'],
            [['Tiếp theo, nhóm em thực hiện thực nghiệm 7 về augmentation tổng quát TrivialAugment, với mục tiêu là tìm hiểu mức tăng khi huấn luyện lại đến từ việc mô hình thấy nhiều phép biến đổi nói chung hay từ việc học đúng các kiểu suy giảm.',
              'Nhóm em so sánh bốn cách huấn luyện.',
              '– Baseline là cách học thông thường, chỉ lật và xoay ảnh.',
@@ -431,8 +431,8 @@ SLIDES.append(slide(3, 'TN7 TrivialAugment', 'Thực nghiệm 7. Augmentation t�
              '– Tăng cường bằng ảnh suy giảm thì làm hỏng ảnh theo đúng 14 kiểu như mờ, nhiễu hay tối để mô hình tập trước với ảnh xấu.',
              '– Còn TrivialAugment chỉ phép hình học là TrivialAugment bỏ phần đổi sáng và màu, chỉ giữ xoay, nghiêng và dịch ảnh.',
              'Kết quả cho thấy TrivialAugment chiếm phần lớn mức tăng, còn học đúng kiểu suy giảm chỉ giúp thêm trên kiểu đã thấy.',
-             'Khi bỏ phép đổi sáng và màu thì lợi ích mất đi, dù kết quả này mới chạy 1 seed.',
-             'Vậy từ đó nhóm em rút ra kết luận là khi chưa biết trước ảnh sẽ hỏng kiểu gì thì TrivialAugment là lựa chọn phù hợp, vì không cần mô phỏng kiểu suy giảm mà vẫn ngang tăng cường bằng ảnh suy giảm trên kiểu chưa thấy, và lợi ích của nó nằm ở các phép đổi sáng và màu.']]))
+             'Khi loại bỏ các phép biến đổi độ sáng và màu thì mức cải thiện so với baseline không còn, dù kết quả này mới chạy 1 seed.',
+             'Vậy từ đó nhóm em rút ra kết luận là khi chưa biết trước ảnh sẽ hỏng kiểu gì thì TrivialAugment là lựa chọn phù hợp, vì không cần mô phỏng kiểu suy giảm mà vẫn ngang tăng cường bằng ảnh suy giảm trên kiểu chưa thấy, và hiệu quả này chủ yếu đến từ các phép biến đổi độ sáng và màu.']]))
 
 SLIDES.append(slide(3, 'Đánh giá cuối', 'Đánh giá cuối trên tập test',
            '',
@@ -546,7 +546,7 @@ SLIDES.append(slide(4, 'Kết luận', 'Kết luận: trả lời bốn câu h�
 SLIDES.append(slide(4, 'Giá trị và hạn chế', 'Đóng góp, hạn chế và hướng phát triển',
            '',
            '''    <div class="box g" style="margin-bottom:16px;display:flex;gap:28px;align-items:center"><div style="flex:1"><h3 style="font-size:42px">Kết quả cho thấy</h3><ul>
-      <li><b>Xử lý ảnh</b> chỉ tăng <b class="r">+0,017</b>, lợi ích chủ yếu từ <b>làm nét ảnh mờ</b></li>
+      <li><b>Xử lý ảnh</b> chỉ tăng <b class="r">+0,017</b>, mức cải thiện chủ yếu đến từ <b>làm nét ảnh mờ</b></li>
       <li><b>Huấn luyện lại</b> tăng <b class="r">+0,070</b>, kiểu chưa thấy vẫn +0,024–0,030</li>
       <li><b>Đổi nguồn ảnh</b> giảm <b class="r">0,21</b>, nặng hơn ảnh suy giảm (0,093)</li>
       <li><b>Bộ dữ liệu thứ hai</b>: <b class="r">4/5</b> kết luận lặp lại</li></ul></div>
@@ -555,7 +555,7 @@ SLIDES.append(slide(4, 'Giá trị và hạn chế', 'Đóng góp, hạn chế v
            [],
            [['Từ các câu trả lời trên, nhóm em tổng kết kết quả, hạn chế và hướng phát triển của đồ án.'],
             ['Khung trên là những gì kết quả cho thấy, kèm biểu đồ thay đổi macro F1 ở bên phải.',
-             'Xử lý ảnh chỉ tăng 0,017, và lợi ích chủ yếu đến từ việc làm nét ảnh mờ.',
+             'Xử lý ảnh chỉ tăng 0,017, và mức cải thiện chủ yếu đến từ việc làm nét ảnh mờ.',
              'Huấn luyện lại tăng 0,070, và trên kiểu chưa thấy vẫn tăng từ 0,024 đến 0,030.',
              'Đổi nguồn ảnh làm macro F1 giảm 0,21, nặng hơn mức giảm 0,093 do ảnh suy giảm.',
              'Trên bộ dữ liệu thứ hai, 4 trên 5 kết luận được lặp lại.'],
