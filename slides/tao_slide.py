@@ -363,28 +363,28 @@ def dong(ten, f1, chenh, hot=''):
 SLIDES.append(slide(3, 'TN5 Bộ chọn', 'Thực nghiệm 5. Bộ chọn xử lý ảnh theo từng ảnh',
            '',
            '''    <div class="two" style="grid-template-columns:1000px 1fr;gap:24px;align-items:center">
-      <div><img class="fig" src="assets/hinh/luat_bo_chon_gk.png" style="width:994px;max-width:100%;padding:6px" alt="Vùng áp dụng của hai luật của bộ chọn">
-      <div class="cap">Hình 0. Quy ước xử lý ảnh của bộ chọn</div></div>
+      <div><img class="fig" src="assets/hinh/luat_bo_chon_gk.png" style="width:994px;max-width:100%;padding:6px" alt="Vùng áp dụng của hai quy tắc của bộ chọn">
+      <div class="cap">Hình 0. Hai quy tắc xử lý ảnh của bộ chọn</div></div>
       <div><table class="kt"><tr><th>Ablation (validation)</th><th>Macro F1</th><th>So với đầy đủ</th></tr>
 ''' + dong('Không xử lý', '0,861', '−0,020') + dong('<b>Bộ chọn đầy đủ</b>', '<b>0,880</b>', '—', ' class="hot"')
-           + dong('Bỏ luật mờ', '0,866', '<b class="r">−0,014</b>') + dong('Bỏ luật nhiễu', '0,875', '−0,005') + dong('Bỏ điều kiện chặn', '0,875', '−0,005')
+           + dong('Bỏ quy tắc làm nét', '0,866', '<b class="r">−0,014</b>') + dong('Bỏ quy tắc khử nhiễu', '0,875', '−0,005') + dong('Bỏ điều kiện loại trừ', '0,875', '−0,005')
            + dong('Luôn làm nét mạnh', '0,747', '−0,133') + dong('Oracle theo kiểu suy giảm', '0,886', '+0,006') + '''    </table>
       <div class="note">Oracle: biết trước kiểu suy giảm, không áp dụng được</div></div>
     </div>''',
-           ['Luật nhiễu được xét trước vì <b>làm nét ảnh nhiễu sẽ khuếch đại nhiễu</b>; <b>luật mờ</b> đóng góp nhiều nhất',
+           ['Quy tắc khử nhiễu được xét trước vì <b>làm nét ảnh nhiễu sẽ khuếch đại nhiễu</b>; <b>quy tắc làm nét</b> đóng góp nhiều nhất',
             'Trên test: <b>+0,017</b> (KTC 95%: 0,014 đến 0,020), tối đa 7 ms mỗi ảnh; chỉ kém oracle 0,006',
             'Giới hạn: các mức giảm ablation <b>nhỏ</b> vì bộ chọn chỉ hơn không xử lý 0,020, và mới đo trên <b>validation</b>'],
            [['Tiếp theo, nhóm em thực hiện thực nghiệm 5 là bộ chọn xử lý ảnh theo từng ảnh, với mục tiêu là chọn cách xử lý phù hợp cho từng ảnh thay vì dùng một kỹ thuật cho mọi ảnh.'],
-            ['Hình bên trái là hai luật của bộ chọn.',
-             'Luật 1 lọc song phương cho ảnh nhiễu nhiều trừ khi ảnh quá tối.',
-             'Luật 2 làm nét bằng unsharp mask cho ảnh bị mờ trừ khi ảnh còn nhiễu.',
+            ['Hình bên trái là hai quy tắc của bộ chọn.',
+             'Quy tắc 1 là khử nhiễu: áp lọc song phương khi mức nhiễu vượt ngưỡng, trừ khi ảnh quá tối.',
+             'Quy tắc 2 là làm nét: áp unsharp mask khi phương sai MSCN thấp hơn ngưỡng, tức ảnh bị mờ, trừ khi ảnh còn nhiễu.',
              'Các ảnh còn lại được giữ nguyên.',
-             'Luật nhiễu được xét trước vì nếu làm nét một ảnh nhiễu thì nhiễu sẽ bị khuếch đại thêm.'],
+             'Quy tắc khử nhiễu được xét trước vì nếu làm nét một ảnh nhiễu thì nhiễu sẽ bị khuếch đại thêm.'],
             ['Bảng ablation bên phải cho thấy kết quả khi bỏ từng thành phần của bộ chọn.',
              'Bộ chọn đầy đủ đạt 0,880.',
-             'Khi bỏ luật mờ thì macro F1 giảm xuống 0,866.',
-             'Khi bỏ luật nhiễu hoặc bỏ điều kiện chặn thì macro F1 còn 0,875.',
-             'Vậy từ đó nhóm em rút ra kết luận là mỗi thành phần đều góp phần vào độ chính xác của bộ chọn và luật mờ đóng góp nhiều nhất.',
+             'Khi bỏ quy tắc làm nét thì macro F1 giảm xuống 0,866.',
+             'Khi bỏ quy tắc khử nhiễu hoặc bỏ điều kiện loại trừ thì macro F1 còn 0,875.',
+             'Vậy từ đó nhóm em rút ra kết luận là mỗi thành phần đều góp phần vào macro F1 của bộ chọn và quy tắc làm nét đóng góp nhiều nhất.',
              'Tuy vậy các mức giảm này đều nhỏ vì bản thân bộ chọn chỉ hơn không xử lý 0,020 và mới được đo trên tập validation.'],
             ['Trên tập test bộ chọn tăng macro F1 thêm 0,017 với khoảng tin cậy 95% từ 0,014 đến 0,020.',
              'Nghĩa là mức tăng thật nhiều khả năng nằm trong khoảng này, và vì khoảng không chứa 0 nên mức tăng không phải do ngẫu nhiên.',
@@ -416,7 +416,7 @@ SLIDES.append(slide(3, 'TN6 Kiểu suy giảm chưa thấy', 'Thực nghiệm 6.
              'Với huấn luyện lại, một mức tăng chỉ đủ căn cứ khi vượt rõ độ dao động giữa 3 seed.',
              'TrivialAugment tăng trung bình từ 0,897 lên 0,927 và vượt ngưỡng này, còn tăng cường bằng ảnh suy giảm chỉ đạt 0,921 vì bị kéo xuống ở tuyết, nơi nó đạt 0,783 so với 0,822 của baseline.',
              'Vậy từ đó nhóm em rút ra kết luận là huấn luyện lại vẫn giúp ích với kiểu chưa thấy, trong đó TrivialAugment đủ căn cứ còn tăng cường bằng ảnh suy giảm thì chưa.',
-             'Ngoài ra, bộ chọn chỉ cải thiện ở mờ chuyển động vì đây là kiểu có MSD nhỏ nhất và cùng bản chất với ảnh mờ mà luật làm nét nhắm tới, còn tuyết có MSD 3,77 vượt ngưỡng 3,14 nên nằm ngoài phân bố dữ liệu huấn luyện và cho macro F1 thấp nhất ở mọi phương pháp.']]))
+             'Ngoài ra, bộ chọn chỉ cải thiện ở mờ chuyển động vì đây là kiểu có MSD nhỏ nhất và cùng bản chất với ảnh mờ mà quy tắc làm nét nhắm tới, còn tuyết có MSD 3,77 vượt ngưỡng 3,14 nên nằm ngoài phân bố dữ liệu huấn luyện và cho macro F1 thấp nhất ở mọi phương pháp.']]))
 
 SLIDES.append(slide(3, 'TN7 TrivialAugment', 'Thực nghiệm 7. Augmentation tổng quát (TrivialAugment)',
            '',

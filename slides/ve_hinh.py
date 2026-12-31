@@ -172,7 +172,7 @@ def lap_lai():
 
 
 def bo_chon_luat():
-    """Vùng áp dụng của hai luật của bộ chọn (ngưỡng đã khóa ở 5.3), vẽ lại cùng cỡ chữ với các biểu đồ khác."""
+    """Vùng áp dụng của hai quy tắc của bộ chọn (ngưỡng đã khóa ở 5.3), vẽ lại cùng cỡ chữ với các biểu đồ khác."""
     from matplotlib.patches import Rectangle
     GREEN, RED, GREY = "#bfe3bf", "#f2b1b1", "#e4e4e4"
     fig, (a, b) = plt.subplots(1, 2, figsize=(10.2, 5.6), gridspec_kw={"width_ratios": [1, 1.1]})
@@ -181,14 +181,14 @@ def bo_chon_luat():
         ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, facecolor=color, edgecolor="#555", lw=1))
         ax.text((x0 + x1) / 2, (y0 + y1) / 2, text, ha="center", va="center", fontsize=FONT, linespacing=1.15)
 
-    a.set(xlim=(0, 0.03), ylim=(0, 1.0), title="Luật 1: lọc nhiễu", xlabel="Mức nhiễu (σ)", ylabel="Độ sáng trung bình")
+    a.set(xlim=(0, 0.03), ylim=(0, 1.0), title="Quy tắc 1: khử nhiễu", xlabel="Mức nhiễu (σ)", ylabel="Độ sáng trung bình")
     box(a, 0, 0.0106, 0, 1.0, GREY, "Giữ\nnguyên")
     box(a, 0.0106, 0.03, 0.308, 1.0, GREEN, "Lọc song\nphương 7×7")
-    box(a, 0.0106, 0.03, 0, 0.308, RED, "Bị chặn:\nảnh tối")
+    box(a, 0.0106, 0.03, 0, 0.308, RED, "Loại trừ:\nảnh tối")
     a.set_xticks([0, 0.0106, 0.03], ["0", "0,0106", "0,03"]); a.set_yticks([0, 0.308, 1.0], ["0", "0,308", "1"])
-    b.set(xlim=(0, 0.6), ylim=(0, 0.012), title="Luật 2: làm nét", xlabel="Phương sai MSCN", ylabel="Mức nhiễu (σ)")
+    b.set(xlim=(0, 0.6), ylim=(0, 0.012), title="Quy tắc 2: làm nét", xlabel="Phương sai MSCN", ylabel="Mức nhiễu (σ)")
     box(b, 0.18, 0.6, 0, 0.012, GREY, "Giữ\nnguyên")
-    box(b, 0, 0.18, 0.0034, 0.012, RED, "Bị chặn:\nảnh\nnhiễu")
+    box(b, 0, 0.18, 0.0034, 0.012, RED, "Loại trừ:\nảnh\nnhiễu")
     box(b, 0, 0.18, 0, 0.0034, GREEN, "Unsharp\nmask")
     b.set_xticks([0, 0.18, 0.6], ["0", "0,18", "0,6"]); b.set_yticks([0, 0.0034, 0.012], ["0", "0,0034", "0,012"])
     for ax in (a, b):
