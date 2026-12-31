@@ -403,8 +403,10 @@ SLIDES.append(slide(3, 'TN6 Kiểu suy giảm chưa thấy', 'Thực nghiệm 6.
             '<b>Tuyết</b> là kiểu khác xa nhất so với dữ liệu huấn luyện (MSD 3,77) nên khó nhất'],
            [['Thực nghiệm 6 có mục tiêu là kiểm tra các phương pháp có còn hiệu quả với những kiểu suy giảm mà mô hình chưa thấy khi huấn luyện hay không.',
              'Ý tưởng là chọn 4 kiểu mới có độ khó tương đương rồi dùng khoảng cách MSD để biết mỗi kiểu gần hay xa dữ liệu huấn luyện.',
+             'Với huấn luyện lại, một mức tăng chỉ đủ căn cứ khi vượt rõ độ dao động giữa 3 seed.',
+             'TrivialAugment tăng 0,030 và vượt ngưỡng này, còn augmentation suy giảm chỉ tăng 0,024 vì bị kéo xuống ở tuyết, nơi nó đạt 0,783 so với 0,822 của baseline.',
              'Kết quả là huấn luyện lại vẫn giúp ích, trong đó TrivialAugment đủ căn cứ còn augmentation suy giảm thì chưa.',
-             'Bộ chọn chỉ có lợi ở kiểu gần với ảnh mờ, còn tuyết là kiểu xa nhất nên khó với mọi phương pháp.']]))
+             'Bộ chọn chỉ cải thiện ở mờ chuyển động vì đây là kiểu có MSD nhỏ nhất và cùng bản chất với ảnh mờ mà luật làm nét nhắm tới, còn tuyết có MSD 3,77 vượt ngưỡng 3,14 nên nằm ngoài phân bố dữ liệu huấn luyện và cho macro F1 thấp nhất ở mọi phương pháp.']]))
 
 SLIDES.append(slide(3, 'TN7 TrivialAugment', 'Thực nghiệm 7. Augmentation tổng quát (TrivialAugment)',
            '',
