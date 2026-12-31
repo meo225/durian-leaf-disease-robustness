@@ -189,7 +189,7 @@ def hai_huong():
         """Bộ chọn: ba ảnh có lỗi khác nhau, mỗi ảnh được gán một cách xử lý riêng."""
         o = focus(c, y, 292, 150)
         for dx, name, tag, color in ((-100, "s_noise", "khử nhiễu", BLUE), (0, "s_blur", "làm nét", AMBER), (100, "s_lowlight", "để nguyên", GRAY)):
-            o += photo(name, c + dx, y - 22, 74) + text(c + dx, y + 48, tag, 24, color, 800)
+            o += photo(name, c + dx, y - 22, 74) + text(c + dx, y + 48, tag, 19, color, 800)
         return o
 
     def strip(c, y, names, label):
