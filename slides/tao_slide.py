@@ -423,8 +423,7 @@ SLIDES.append(slide(3, 'TN7 TrivialAugment', 'Thực nghiệm 7. Augmentation t�
       <tr><td>TrivialAugment hình học *</td><td>0,884</td><td>0,866</td></tr></table>
       <div class="note">* 1 seed. Kiểu đã thấy: 14 kiểu, 42 điều kiện. Kiểu chưa thấy: 4 kiểu của TN6</div></div>
     </div>''',
-           ['Lợi ích của TrivialAugment <b>không đến từ augmentation nói chung</b>: bỏ phép đổi sáng, màu thì mất',
-            'Học đúng kiểu suy giảm chỉ thêm lợi thế trên <b>kiểu đã gặp</b>'],
+           ['Khi chưa biết trước ảnh hỏng kiểu gì, <b>TrivialAugment đầy đủ</b> là lựa chọn phù hợp: không cần mô phỏng kiểu suy giảm mà vẫn <b>ngang augmentation suy giảm trên kiểu chưa thấy</b>, và lợi ích của nó nằm ở phép <b>đổi sáng, màu</b>'],
            [['Tiếp theo, nhóm em thực hiện thực nghiệm 7 về augmentation tổng quát TrivialAugment, với mục tiêu là tìm hiểu mức tăng khi huấn luyện lại đến từ việc mô hình thấy nhiều phép biến đổi nói chung hay từ việc học đúng các kiểu suy giảm.',
              'Nhóm em so sánh bốn cách huấn luyện.',
              '– Baseline là cách học thông thường, chỉ lật và xoay ảnh.',
@@ -433,7 +432,7 @@ SLIDES.append(slide(3, 'TN7 TrivialAugment', 'Thực nghiệm 7. Augmentation t�
              '– Còn TrivialAugment hình học là TrivialAugment bỏ phần đổi sáng và màu, chỉ giữ xoay, nghiêng và dịch ảnh.',
              'Kết quả là TrivialAugment chiếm phần lớn mức tăng, còn học đúng kiểu suy giảm chỉ giúp thêm trên kiểu đã thấy.',
              'Khi bỏ phép đổi sáng và màu thì lợi ích mất đi, dù kết quả này mới chạy 1 seed.',
-             'Vì vậy lợi ích chủ yếu đến từ các phép đổi sáng và màu vốn gần với các kiểu suy giảm, chứ không phải từ augmentation nói chung.']]))
+             'Từ đó nhóm em kết luận rằng khi chưa biết trước ảnh sẽ hỏng kiểu gì thì TrivialAugment đầy đủ là lựa chọn phù hợp, vì không cần mô phỏng kiểu suy giảm mà vẫn ngang augmentation suy giảm trên kiểu chưa thấy, và lợi ích của nó nằm ở các phép đổi sáng và màu.']]))
 
 SLIDES.append(slide(3, 'Đánh giá cuối', 'Đánh giá cuối trên tập test',
            '',
