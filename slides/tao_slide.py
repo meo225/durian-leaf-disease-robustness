@@ -377,7 +377,9 @@ SLIDES.append(slide(3, 'TN5 Bộ chọn', 'Thực nghiệm 5. Bộ chọn xử l
              'Khi bỏ luật nhiễu hoặc bỏ điều kiện chặn thì macro F1 còn 0,875.',
              'Từ đó cho thấy mỗi thành phần đều góp phần vào độ chính xác của bộ chọn và luật mờ đóng góp nhiều nhất.',
              'Tuy vậy các mức giảm này đều nhỏ vì bản thân bộ chọn chỉ hơn không xử lý 0,020 và mới được đo trên tập validation.'],
-            ['Trên tập test bộ chọn tăng macro F1 thêm 0,017 và mỗi ảnh chỉ mất tối đa 7 mili giây.']]))
+            ['Trên tập test bộ chọn tăng macro F1 thêm 0,017 với khoảng tin cậy 95% từ 0,014 đến 0,020.',
+             'Nghĩa là mức tăng thật nhiều khả năng nằm trong khoảng này, và vì khoảng không chứa 0 nên mức tăng không phải do ngẫu nhiên.',
+             'Mỗi ảnh chỉ mất tối đa 7 mili giây để xử lý.']]))
 
 SLIDES.append(slide(3, 'TN6 Kiểu suy giảm chưa thấy', 'Thực nghiệm 6. Kiểu suy giảm chưa thấy',
            '',
