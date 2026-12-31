@@ -500,7 +500,7 @@ SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn 
             '<b>K3</b> Bộ chọn tăng F1: <b>lặp lại</b> ✓',
             '<b>K4</b> Thứ tự huấn luyện lại: <b>lặp lại</b> ✓',
             '<b>K5</b> TrivialAugment hình học không có lợi: <b>lặp lại</b> ✓'],
-           [['Cuối cùng, nhóm em thực hiện kiểm chứng 2 là lặp lại toàn bộ quy trình trên bộ Mendeley, với mục tiêu là xem các kết luận của RQ1 đến RQ3 có chỉ đúng riêng trên DurianLDD hay không.',
+           [['Cuối cùng, nhóm em thực hiện kiểm chứng 2 trên bộ Mendeley, với mục tiêu là xem các kết luận của RQ1 đến RQ3 có chỉ đúng riêng trên DurianLDD hay không.',
              'Ý tưởng là làm lại toàn bộ quy trình trên bộ Mendeley với cấu hình giữ nguyên rồi đối chiếu với 5 kỳ vọng đã ghi trước.',
              'Kết quả là 4 trên 5 kỳ vọng được lặp lại, chỉ có các cặp kỹ thuật xử lý có lợi là khác với DurianLDD.']], cls='tight'))
 
