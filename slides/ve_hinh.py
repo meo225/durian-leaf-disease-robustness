@@ -26,7 +26,7 @@ TEXT_PX = 21
 FONT = TEXT_PX * 0.72
 # Tên đầy đủ của bốn phương pháp, thay cho nhãn rút gọn trong report_summary (ví dụ "Suy giảm")
 NAMES = {"none": "Không xử lý", "selector": "Bộ chọn xử lý ảnh",
-         "trivialaugment": "Huấn luyện lại với TrivialAugment", "degradation": "Huấn luyện lại với augmentation suy giảm"}
+         "trivialaugment": "Huấn luyện lại với TrivialAugment", "degradation": "Huấn luyện lại với tăng cường bằng ảnh suy giảm"}
 
 
 def style():
@@ -108,7 +108,7 @@ def sau_he():
     """Macro F1 của sáu phương pháp trên test: 14 kiểu đã thấy (42 điều kiện) và 4 kiểu chưa thấy (12 điều kiện). Vạch lỗi là độ lệch chuẩn 3 seed."""
     table = rs.system_table().set_index("system")
     order = [("none", "Không xử lý"), ("selector", "Bộ chọn"), ("oracle_family", "Oracle\ntheo kiểu"),
-             ("baseline", "Baseline"), ("trivialaugment", "Trivial-\nAugment"), ("degradation", "Augmentation\nsuy giảm")]
+             ("baseline", "Baseline"), ("trivialaugment", "Trivial-\nAugment"), ("degradation", "Tăng cường bằng\nảnh suy giảm")]
     x = np.arange(len(order)); w = 0.38
     fig, ax = plt.subplots(figsize=(11.5, 5.6))
     for k, (col, sd, label, color) in enumerate((("seen_f1", "seen_sd", "14 kiểu đã thấy", BLUE), ("unseen_f1", "unseen_sd", "4 kiểu chưa thấy", ORANGE))):
@@ -128,7 +128,7 @@ def doi_nguon():
     """Macro F1 trên 4 lớp chung: validation DurianLDD so với ảnh Mendeley, cùng mô hình, không huấn luyện lại. Thanh ngang để nhãn dài không bị chồng."""
     s = rs.read("external_durian/scores.csv")
     order = [("reference_v1", "none", "Không xử lý"), ("reference_v1", "selector", "Bộ chọn"), ("retrained", "baseline", "Baseline"),
-             ("retrained", "trivialaugment", "TrivialAugment"), ("retrained", "degradation", "Augmentation suy giảm")]
+             ("retrained", "trivialaugment", "TrivialAugment"), ("retrained", "degradation", "Tăng cường bằng ảnh suy giảm")]
     inside = [s[(s.model == m) & (s.system == y)].in_domain_macro_f1.mean() for m, y, _ in order]
     outside = [s[(s.model == m) & (s.system == y)].macro_f1.mean() for m, y, _ in order]
     y = np.arange(len(order))[::-1]; h = 0.38
@@ -148,8 +148,8 @@ def lap_lai():
     """Macro F1 trung bình 42 điều kiện trên test của sáu phương pháp, vẽ riêng hai khung DurianLDD và Mendeley, cùng trục tung và cùng màu theo hệ.
     DurianLDD: hệ huấn luyện lại 3 seed (trừ TrivialAugment hình học 1 seed), lấy trung bình; Mendeley: 1 seed."""
     order = [("reference", "none", "Không xử lý"), ("reference", "selector", "Bộ chọn"), ("retrained", "baseline", "Baseline"),
-             ("retrained", "trivialaugment_geometric", "TrivialAugment hình học"), ("retrained", "trivialaugment", "TrivialAugment"),
-             ("retrained", "degradation", "Augmentation suy giảm")]
+             ("retrained", "trivialaugment_geometric", "TrivialAugment chỉ phép hình học"), ("retrained", "trivialaugment", "TrivialAugment"),
+             ("retrained", "degradation", "Tăng cường bằng ảnh suy giảm")]
     colors = ["#9d9d9d", "#4c78a8", "#bab0ac", "#e45756", "#f58518", "#54a24b"]
     sources = (("DurianLDD (test, 3 seed)", "final_eval/seen__condition_scores.csv"), ("Mendeley (test, 1 seed)", "replication/condition_scores.csv"))
     fig, axes = plt.subplots(1, 2, figsize=(10.0, 4.2), sharey=True)

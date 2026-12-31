@@ -177,7 +177,7 @@ SLIDES.append(slide(1, 'Hai hướng tiếp cận', 'Hai hướng tiếp cận: 
            [['Slide này nói rõ hai hướng khắc phục.',
              'Ở hướng 1 ảnh hỏng đi qua bộ chọn để được khử nhiễu, làm nét hoặc để nguyên.',
              'Sau đó ảnh được đưa vào mô hình giữ nguyên tham số để ra tên bệnh.'],
-            ['Ở hướng 2 ảnh để học được tăng cường bằng TrivialAugment hoặc tăng cường suy giảm.',
+            ['Ở hướng 2 ảnh để học được tăng cường bằng TrivialAugment hoặc tăng cường bằng ảnh suy giảm, tức corruption augmentation.',
              'Những ảnh này được dùng để huấn luyện lại mô hình.',
              'Khi dự đoán thì ảnh hỏng được đưa thẳng vào mô hình đã học lại để ra tên bệnh.']]))
 
@@ -331,7 +331,7 @@ SLIDES.append(slide(3, 'TN3 Một kỹ thuật cố định', 'Thực nghiệm 3
              'Ví dụ unsharp mask mạnh giúp ảnh mờ, nhưng với ảnh nhiễu thì nó khuếch đại luôn cả nhiễu, làm macro F1 giảm 0,38.',
              'Từ đây nhóm em thấy cần một cách chọn kỹ thuật riêng cho từng ảnh, và đó chính là bộ chọn ở thực nghiệm 5.']]))
 
-SLIDES.append(slide(3, 'TN4 Huấn luyện lại', 'Thực nghiệm 4. Huấn luyện lại với augmentation suy giảm',
+SLIDES.append(slide(3, 'TN4 Huấn luyện lại', 'Thực nghiệm 4. Huấn luyện lại với tăng cường bằng ảnh suy giảm',
            '',
            '''    <div class="two" style="grid-template-columns:1200px 1fr;gap:40px;align-items:center">
       <div><img class="fig" src="assets/hinh/theo_muc.png" style="width:1260px;max-width:100%;padding:8px" alt="Macro F1 theo mức ảnh suy giảm của bốn phương pháp thống"><div class="cap">Hình 5. Macro F1 theo mức ảnh suy giảm, trung bình 14 kiểu (test)</div></div>
@@ -343,7 +343,7 @@ SLIDES.append(slide(3, 'TN4 Huấn luyện lại', 'Thực nghiệm 4. Huấn lu
              'Mọi cấu hình khác giữ nguyên như baseline, và nhóm em chạy 3 seed.'],
             ['Hình bên trái cho thấy macro F1 khi ảnh hỏng dần, từ ảnh sạch đến mức 3.',
              'Lúc ảnh còn sạch, các phương pháp gần như bằng nhau.',
-             'Nhưng càng sang phải thì khoảng cách càng rõ: ở mức 3, không xử lý chỉ còn 0,782, bộ chọn 0,805, TrivialAugment 0,896, còn augmentation suy giảm vẫn giữ được 0,950.'],
+             'Nhưng càng sang phải thì khoảng cách càng rõ: ở mức 3, không xử lý chỉ còn 0,782, bộ chọn 0,805, TrivialAugment 0,896, còn tăng cường bằng ảnh suy giảm vẫn giữ được 0,950.'],
             ['Tính trung bình trên cả 42 điều kiện, huấn luyện lại với ảnh suy giảm tăng macro F1 thêm 0,070.',
              'Đây là mức tăng lớn nhất trong tất cả các phương pháp nhóm em thử.']]))
 
@@ -396,17 +396,17 @@ SLIDES.append(slide(3, 'TN6 Kiểu suy giảm chưa thấy', 'Thực nghiệm 6.
       <tr class="gv"><td>Bộ chọn</td><td>0,820</td><td class="r">0,918</td><td><b>0,912</b></td><td>0,796</td><td>0,861</td></tr>
       <tr class="gx"><td>Baseline (2)</td><td>0,919</td><td>0,952</td><td>0,896</td><td>0,822</td><td>0,897</td></tr>
       <tr class="gx"><td>TrivialAugment</td><td>0,964</td><td>0,964</td><td>0,959</td><td>0,820</td><td><b>0,927</b></td></tr>
-      <tr class="gx"><td>Suy giảm</td><td>0,960</td><td>0,966</td><td>0,975</td><td class="r">0,783</td><td>0,921</td></tr></table>
-      <div class="note"><span class="sw gv"></span>Hướng xử lý ảnh &nbsp; <span class="sw gx"></span>Hướng huấn luyện lại<br>(1) Swin-Tiny gốc của TN1, không sửa ảnh: mốc so sánh của bộ chọn<br>(2) Swin-Tiny huấn luyện lại đủ 30 epoch, chỉ lật và xoay, chọn epoch theo cả ảnh sạch và ảnh suy giảm: mốc so sánh của TrivialAugment và augmentation suy giảm</div></div>
+      <tr class="gx"><td>Tăng cường bằng ảnh suy giảm</td><td>0,960</td><td>0,966</td><td>0,975</td><td class="r">0,783</td><td>0,921</td></tr></table>
+      <div class="note"><span class="sw gv"></span>Hướng xử lý ảnh &nbsp; <span class="sw gx"></span>Hướng huấn luyện lại<br>(1) Swin-Tiny gốc của TN1, không sửa ảnh: mốc so sánh của bộ chọn<br>(2) Swin-Tiny huấn luyện lại đủ 30 epoch, chỉ lật và xoay, chọn epoch theo cả ảnh sạch và ảnh suy giảm: mốc so sánh của TrivialAugment và tăng cường bằng ảnh suy giảm</div></div>
     </div>''',
            ['Bộ chọn chỉ có lợi rõ ở <b>mờ chuyển động</b> (+0,046), kém hơn ở nhiễu xung (−0,010)',
-            'So với baseline huấn luyện lại: TrivialAugment <b>+0,030</b> (đủ căn cứ), augmentation suy giảm +0,024 (chưa đủ)',
+            'So với baseline huấn luyện lại: TrivialAugment <b>+0,030</b> (đủ căn cứ), tăng cường bằng ảnh suy giảm +0,024 (chưa đủ)',
             '<b>Tuyết</b> là kiểu khác xa nhất so với dữ liệu huấn luyện (MSD 3,77) nên khó nhất'],
            [['Sau đó, nhóm em thực hiện thực nghiệm 6 về kiểu suy giảm chưa thấy, với mục tiêu là kiểm tra các phương pháp có còn hiệu quả với những kiểu suy giảm mà mô hình chưa gặp khi huấn luyện hay không.',
              'Ý tưởng là chọn 4 kiểu mới có độ khó tương đương rồi dùng khoảng cách MSD để biết mỗi kiểu gần hay xa dữ liệu huấn luyện.',
              'Với huấn luyện lại, một mức tăng chỉ đủ căn cứ khi vượt rõ độ dao động giữa 3 seed.',
-             'TrivialAugment tăng trung bình từ 0,897 lên 0,927 và vượt ngưỡng này, còn augmentation suy giảm chỉ đạt 0,921 vì bị kéo xuống ở tuyết, nơi nó đạt 0,783 so với 0,822 của baseline.',
-             'Vậy từ đó nhóm em rút ra kết luận là huấn luyện lại vẫn giúp ích với kiểu chưa thấy, trong đó TrivialAugment đủ căn cứ còn augmentation suy giảm thì chưa.',
+             'TrivialAugment tăng trung bình từ 0,897 lên 0,927 và vượt ngưỡng này, còn tăng cường bằng ảnh suy giảm chỉ đạt 0,921 vì bị kéo xuống ở tuyết, nơi nó đạt 0,783 so với 0,822 của baseline.',
+             'Vậy từ đó nhóm em rút ra kết luận là huấn luyện lại vẫn giúp ích với kiểu chưa thấy, trong đó TrivialAugment đủ căn cứ còn tăng cường bằng ảnh suy giảm thì chưa.',
              'Ngoài ra, bộ chọn chỉ cải thiện ở mờ chuyển động vì đây là kiểu có MSD nhỏ nhất và cùng bản chất với ảnh mờ mà luật làm nét nhắm tới, còn tuyết có MSD 3,77 vượt ngưỡng 3,14 nên nằm ngoài phân bố dữ liệu huấn luyện và cho macro F1 thấp nhất ở mọi phương pháp.']]))
 
 SLIDES.append(slide(3, 'TN7 TrivialAugment', 'Thực nghiệm 7. Augmentation tổng quát (TrivialAugment)',
@@ -414,32 +414,32 @@ SLIDES.append(slide(3, 'TN7 TrivialAugment', 'Thực nghiệm 7. Augmentation t�
            '''    <div class="two" style="grid-template-columns:1fr 780px;gap:32px;align-items:start">
       <div class="col"><ul>
         <li><b>Câu hỏi</b>: mức tăng sau huấn luyện lại đến từ việc thấy nhiều biến đổi nói chung, hay từ việc học đúng 14 kiểu suy giảm?</li>
-        <li><b>Cách làm</b>: cùng Swin-Tiny, 30 epoch, 3 seed, đo trên test<ul><li><b>Baseline</b>: lật và xoay thông thường</li><li><b>TrivialAugment</b>: mỗi ảnh một phép ngẫu nhiên, gồm cả đổi sáng, màu, tương phản</li><li><b>Augmentation suy giảm</b>: mô phỏng đúng 14 kiểu của benchmark</li><li><b>TrivialAugment hình học</b>: chỉ giữ phép biến đổi hình học, bỏ phép đổi sáng, màu (1 seed)</li></ul></li>
-        <li><b>Phát hiện</b><ul><li>TrivialAugment đóng góp <b>64%</b> mức tăng: +0,045 trên +0,070</li><li>Học đúng kiểu thêm <b>+0,025</b> trên kiểu đã thấy, nhưng trên kiểu chưa thấy hai cách <b>chưa phân biệt được</b></li><li>TrivialAugment hình học <b>không hơn baseline</b> (−0,014)</li></ul></li></ul></div>
+        <li><b>Cách làm</b>: cùng Swin-Tiny, 30 epoch, 3 seed, đo trên test<ul><li><b>Baseline</b>: lật và xoay thông thường</li><li><b>TrivialAugment</b>: mỗi ảnh một phép ngẫu nhiên, gồm cả đổi sáng, màu, tương phản</li><li><b>Tăng cường bằng ảnh suy giảm</b> (corruption augmentation): mô phỏng đúng 14 kiểu của benchmark</li><li><b>TrivialAugment chỉ phép hình học</b> (biến thể đối chứng): chỉ giữ phép biến đổi hình học, bỏ phép đổi sáng, màu (1 seed)</li></ul></li>
+        <li><b>Phát hiện</b><ul><li>TrivialAugment đóng góp <b>64%</b> mức tăng: +0,045 trên +0,070</li><li>Học đúng kiểu thêm <b>+0,025</b> trên kiểu đã thấy, nhưng trên kiểu chưa thấy hai cách <b>chưa phân biệt được</b></li><li>TrivialAugment chỉ phép hình học <b>không hơn baseline</b> (−0,014)</li></ul></li></ul></div>
       <div><table class="kt"><tr><th>Macro F1 (test)</th><th>Kiểu đã thấy</th><th>Kiểu chưa thấy</th></tr>
       <tr><td>Baseline</td><td>0,898</td><td>0,897</td></tr>
       <tr><td>TrivialAugment</td><td>0,943</td><td><b>0,927</b></td></tr>
-      <tr><td>Augmentation suy giảm</td><td><b>0,968</b></td><td>0,921</td></tr>
-      <tr><td>TrivialAugment hình học *</td><td>0,884</td><td>0,866</td></tr></table>
+      <tr><td>Tăng cường bằng ảnh suy giảm</td><td><b>0,968</b></td><td>0,921</td></tr>
+      <tr><td>TrivialAugment chỉ phép hình học *</td><td>0,884</td><td>0,866</td></tr></table>
       <div class="note">* 1 seed. Kiểu đã thấy: 14 kiểu, 42 điều kiện. Kiểu chưa thấy: 4 kiểu của TN6</div></div>
     </div>''',
-           ['Khi chưa biết trước ảnh hỏng kiểu gì, <b>TrivialAugment đầy đủ</b> là lựa chọn phù hợp: không cần mô phỏng kiểu suy giảm mà vẫn <b>ngang augmentation suy giảm trên kiểu chưa thấy</b>, và lợi ích của nó nằm ở phép <b>đổi sáng, màu</b>'],
+           ['Khi chưa biết trước ảnh hỏng kiểu gì, <b>TrivialAugment</b> là lựa chọn phù hợp: không cần mô phỏng kiểu suy giảm mà vẫn <b>ngang tăng cường bằng ảnh suy giảm trên kiểu chưa thấy</b>, và lợi ích của nó nằm ở phép <b>đổi sáng, màu</b>'],
            [['Tiếp theo, nhóm em thực hiện thực nghiệm 7 về augmentation tổng quát TrivialAugment, với mục tiêu là tìm hiểu mức tăng khi huấn luyện lại đến từ việc mô hình thấy nhiều phép biến đổi nói chung hay từ việc học đúng các kiểu suy giảm.',
              'Nhóm em so sánh bốn cách huấn luyện.',
              '– Baseline là cách học thông thường, chỉ lật và xoay ảnh.',
              '– TrivialAugment thì mỗi ảnh được biến đổi ngẫu nhiên, lúc xoay, lúc đổi sáng, lúc đổi màu.',
-             '– Augmentation suy giảm thì làm hỏng ảnh theo đúng 14 kiểu như mờ, nhiễu hay tối để mô hình tập trước với ảnh xấu.',
-             '– Còn TrivialAugment hình học là TrivialAugment bỏ phần đổi sáng và màu, chỉ giữ xoay, nghiêng và dịch ảnh.',
+             '– Tăng cường bằng ảnh suy giảm thì làm hỏng ảnh theo đúng 14 kiểu như mờ, nhiễu hay tối để mô hình tập trước với ảnh xấu.',
+             '– Còn TrivialAugment chỉ phép hình học là TrivialAugment bỏ phần đổi sáng và màu, chỉ giữ xoay, nghiêng và dịch ảnh.',
              'Kết quả cho thấy TrivialAugment chiếm phần lớn mức tăng, còn học đúng kiểu suy giảm chỉ giúp thêm trên kiểu đã thấy.',
              'Khi bỏ phép đổi sáng và màu thì lợi ích mất đi, dù kết quả này mới chạy 1 seed.',
-             'Vậy từ đó nhóm em rút ra kết luận là khi chưa biết trước ảnh sẽ hỏng kiểu gì thì TrivialAugment đầy đủ là lựa chọn phù hợp, vì không cần mô phỏng kiểu suy giảm mà vẫn ngang augmentation suy giảm trên kiểu chưa thấy, và lợi ích của nó nằm ở các phép đổi sáng và màu.']]))
+             'Vậy từ đó nhóm em rút ra kết luận là khi chưa biết trước ảnh sẽ hỏng kiểu gì thì TrivialAugment là lựa chọn phù hợp, vì không cần mô phỏng kiểu suy giảm mà vẫn ngang tăng cường bằng ảnh suy giảm trên kiểu chưa thấy, và lợi ích của nó nằm ở các phép đổi sáng và màu.']]))
 
 SLIDES.append(slide(3, 'Đánh giá cuối', 'Đánh giá cuối trên tập test',
            '',
            '''    <img class="fig" src="assets/hinh/sau_he.png" style="width:989px;max-width:100%;padding:8px" alt="Macro F1 của sáu phương pháp trên kiểu đã thấy và chưa thấy">
     <div class="cap">Hình 6. Macro F1 của sáu phương pháp trên tập test (vạch lỗi: độ lệch chuẩn 3 seed)</div>''',
            ['<b>Huấn luyện lại &gt; bộ chọn &gt; không xử lý</b> ở cả kiểu đã thấy và chưa thấy',
-            'Huấn luyện lại với augmentation suy giảm còn giảm ECE: <b>0,069 → 0,014</b>'],
+            'Huấn luyện lại với tăng cường bằng ảnh suy giảm còn giảm ECE: <b>0,069 → 0,014</b>'],
            [['Sau bảy thực nghiệm, nhóm em thực hiện đánh giá cuối trên tập test, với mục tiêu là so sánh tất cả các phương pháp trên cùng một tập ảnh.',
              'Ý tưởng là đặt sáu phương pháp cạnh nhau trên cả kiểu suy giảm đã thấy và chưa thấy.',
              'Vậy từ đó nhóm em rút ra kết luận là huấn luyện lại cho kết quả cao nhất, tiếp theo là bộ chọn và thấp nhất là không xử lý, đồng thời huấn luyện lại còn giúp độ tin cậy của mô hình sát thực tế hơn.']]))
@@ -499,7 +499,7 @@ SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn 
             '<b>K2</b> Không kỹ thuật cố định nào hơn trung bình (đúng), nhưng có <b>6 cặp có lợi mới</b>: làm nét cho ảnh mờ, lọc cho ảnh nhiễu ở <b>mức mạnh/nhẹ ngược với DurianLDD</b>, thêm lọc song phương cho <b>ảnh thiếu sáng</b>: <b>một phần</b>',
             '<b>K3</b> Bộ chọn tăng F1: <b>lặp lại</b> ✓',
             '<b>K4</b> Thứ tự huấn luyện lại: <b>lặp lại</b> ✓',
-            '<b>K5</b> TrivialAugment hình học không có lợi: <b>lặp lại</b> ✓'],
+            '<b>K5</b> TrivialAugment chỉ phép hình học không có lợi: <b>lặp lại</b> ✓'],
            [['Cuối cùng, nhóm em thực hiện kiểm chứng 2 trên bộ Mendeley, với mục tiêu là xem các kết luận của RQ1 đến RQ3 có chỉ đúng riêng trên DurianLDD hay không.',
              'Ý tưởng là làm lại toàn bộ quy trình trên bộ Mendeley với cấu hình giữ nguyên rồi đối chiếu với 5 kỳ vọng đã ghi trước.',
              'Kết quả cho thấy 4 trên 5 kỳ vọng được lặp lại, chỉ có các cặp kỹ thuật xử lý có lợi là khác với DurianLDD.',
@@ -527,7 +527,7 @@ SLIDES.append(slide(3, 'Phân tích lỗi', 'Phân tích lỗi bằng Grad-CAM',
 
 SLIDES.append(slide(4, 'Kết luận', 'Kết luận: trả lời bốn câu hỏi nghiên cứu',
            '',
-           '''    <div class="rqgrid"><div class="rqc"><div class="rqq"><b>RQ1</b> Khi chất lượng ảnh suy giảm, kết quả phân loại bị ảnh hưởng ở mức độ nào?</div><div class="rqa"><ul><li>Macro F1 giảm từ 0,962 xuống 0,869 (<b>−0,093</b>)</li><li>Nặng nhất ở mức 3: <b>JPEG</b> −0,375 và <b>mờ</b> −0,304</li><li>Lớp <b>rầy</b> chịu ảnh hưởng lớn nhất: recall còn <b>9%</b> khi mờ nặng</li></ul></div></div><div class="rqc"><div class="rqq"><b>RQ2</b> Để khắc phục, xử lý ảnh hay huấn luyện lại mô hình hiệu quả hơn?</div><div class="rqa"><ul><li><b>Huấn luyện lại</b> tăng <b>+0,070</b>, hiệu quả hơn khoảng <b>4 lần</b></li><li>Xử lý ảnh chỉ tăng <b>+0,017</b> (biết trước kiểu suy giảm: +0,020)</li></ul></div></div><div class="rqc"><div class="rqq"><b>RQ3</b> Chọn kỹ thuật theo từng ảnh có hơn dùng một kỹ thuật cho mọi ảnh không?</div><div class="rqa"><ul><li><b>Có</b>: bộ chọn tăng <b>+0,017</b> (KTC 0,014–0,020)</li><li>Kỹ thuật cố định tốt nhất chỉ tăng <b>+0,001</b></li><li>Chỉ <b>5/33</b> cặp (kỹ thuật × kiểu suy giảm) có lợi</li><li>Mức tăng nhỏ: <b>1,7</b> điểm phần trăm</li></ul></div></div><div class="rqc"><div class="rqq"><b>RQ4</b> Kết quả có còn đúng với kiểu suy giảm mới hoặc ảnh từ nguồn khác không?</div><div class="rqa"><ul><li><b>Kiểu mới: còn đúng</b> (0,921–0,927 so với 0,897)</li><li><b>Bộ thứ hai: 4/5 kết luận lặp lại</b> (độ nhạy, bộ chọn, huấn luyện lại, TrivialAugment hình học); khác ở cặp kỹ thuật có lợi</li><li><b>Nguồn ảnh khác: không</b> (giảm 0,21); cần thêm ảnh có nhãn của nguồn mới</li></ul></div></div></div>''',
+           '''    <div class="rqgrid"><div class="rqc"><div class="rqq"><b>RQ1</b> Khi chất lượng ảnh suy giảm, kết quả phân loại bị ảnh hưởng ở mức độ nào?</div><div class="rqa"><ul><li>Macro F1 giảm từ 0,962 xuống 0,869 (<b>−0,093</b>)</li><li>Nặng nhất ở mức 3: <b>JPEG</b> −0,375 và <b>mờ</b> −0,304</li><li>Lớp <b>rầy</b> chịu ảnh hưởng lớn nhất: recall còn <b>9%</b> khi mờ nặng</li></ul></div></div><div class="rqc"><div class="rqq"><b>RQ2</b> Để khắc phục, xử lý ảnh hay huấn luyện lại mô hình hiệu quả hơn?</div><div class="rqa"><ul><li><b>Huấn luyện lại</b> tăng <b>+0,070</b>, hiệu quả hơn khoảng <b>4 lần</b></li><li>Xử lý ảnh chỉ tăng <b>+0,017</b> (biết trước kiểu suy giảm: +0,020)</li></ul></div></div><div class="rqc"><div class="rqq"><b>RQ3</b> Chọn kỹ thuật theo từng ảnh có hơn dùng một kỹ thuật cho mọi ảnh không?</div><div class="rqa"><ul><li><b>Có</b>: bộ chọn tăng <b>+0,017</b> (KTC 0,014–0,020)</li><li>Kỹ thuật cố định tốt nhất chỉ tăng <b>+0,001</b></li><li>Chỉ <b>5/33</b> cặp (kỹ thuật × kiểu suy giảm) có lợi</li><li>Mức tăng nhỏ: <b>1,7</b> điểm phần trăm</li></ul></div></div><div class="rqc"><div class="rqq"><b>RQ4</b> Kết quả có còn đúng với kiểu suy giảm mới hoặc ảnh từ nguồn khác không?</div><div class="rqa"><ul><li><b>Kiểu mới: còn đúng</b> (0,921–0,927 so với 0,897)</li><li><b>Bộ thứ hai: 4/5 kết luận lặp lại</b> (độ nhạy, bộ chọn, huấn luyện lại, TrivialAugment chỉ phép hình học); khác ở cặp kỹ thuật có lợi</li><li><b>Nguồn ảnh khác: không</b> (giảm 0,21); cần thêm ảnh có nhãn của nguồn mới</li></ul></div></div></div>''',
            ['Ảnh suy giảm làm giảm macro F1, <b>huấn luyện lại</b> khắc phục tốt nhất; <b>đổi nguồn ảnh</b> cần thêm ảnh có nhãn từ nguồn mới'],
            [['Phần kết luận trả lời lần lượt bốn câu hỏi nghiên cứu.'],
             ['Với RQ1, khi chất lượng ảnh suy giảm, macro F1 giảm từ 0,962 xuống 0,869, tức giảm 0,093.',
@@ -540,7 +540,7 @@ SLIDES.append(slide(4, 'Kết luận', 'Kết luận: trả lời bốn câu h�
              'Tuy vậy, mức tăng này còn nhỏ, chỉ 1,7 điểm phần trăm.'],
             ['Với RQ4, câu trả lời phụ thuộc vào loại thay đổi.',
              'Với kiểu suy giảm mới, kết luận vẫn đúng: huấn luyện lại đạt 0,921 đến 0,927, so với 0,897 của baseline.',
-             'Trên bộ dữ liệu thứ hai, 4 trên 5 kết luận được lặp lại, gồm độ nhạy, bộ chọn, huấn luyện lại và TrivialAugment hình học; điểm khác là các cặp kỹ thuật có lợi.',
+             'Trên bộ dữ liệu thứ hai, 4 trên 5 kết luận được lặp lại, gồm độ nhạy, bộ chọn, huấn luyện lại và TrivialAugment chỉ phép hình học; điểm khác là các cặp kỹ thuật có lợi.',
              'Với nguồn ảnh khác thì không: macro F1 giảm 0,21, và cần thêm ảnh có nhãn của nguồn mới để khắc phục.']]))
 
 SLIDES.append(slide(4, 'Giá trị và hạn chế', 'Đóng góp, hạn chế và hướng phát triển',
@@ -551,7 +551,7 @@ SLIDES.append(slide(4, 'Giá trị và hạn chế', 'Đóng góp, hạn chế v
       <li><b>Đổi nguồn ảnh</b> giảm <b class="r">0,21</b>, nặng hơn ảnh suy giảm (0,093)</li>
       <li><b>Bộ dữ liệu thứ hai</b>: <b class="r">4/5</b> kết luận lặp lại</li></ul></div>
       <svg class="mini" viewBox="0 0 700 290" width="640" height="265" role="img" aria-label="Thay đổi macro F1"><text x="350" y="26" text-anchor="middle" font-size="24" font-weight="700" fill="#1f3a30">Thay đổi macro F1</text><line x1="500" y1="44" x2="500" y2="284" stroke="#33584c" stroke-width="2"/><g font-size="23" fill="#1f3a30"><text x="190" y="86" text-anchor="end">Ảnh suy giảm</text><rect x="422" y="62" width="78" height="38" rx="3" fill="#e45756"/><text x="414" y="90" text-anchor="end" font-weight="700">−0,093</text><text x="190" y="146" text-anchor="end">Đổi nguồn ảnh</text><rect x="290" y="122" width="210" height="38" rx="3" fill="#b83a3a"/><text x="282" y="150" text-anchor="end" font-weight="700">−0,210</text><text x="190" y="206" text-anchor="end">Xử lý ảnh</text><rect x="500" y="182" width="17" height="38" rx="3" fill="#8aa0b8"/><text x="528" y="210" font-weight="700">+0,017</text><text x="190" y="266" text-anchor="end">Huấn luyện lại</text><rect x="500" y="242" width="70" height="38" rx="3" fill="#4a9a6b"/><text x="582" y="270" font-weight="700">+0,070</text></g></svg></div>
-    <div class="two" style="align-items:stretch"><div class="box"><h3 style="font-size:42px">Hạn chế</h3><ul><li><b>Ngưỡng bộ chọn không dùng lại được</b> cho nguồn mới: xử lý 13,1% ảnh Mendeley so với 1,4%</li><li><b>Đổi nguồn ảnh chưa khắc phục được</b> nếu không có ảnh có nhãn của nguồn mới</li><li>Ảnh suy giảm chỉ là <b>mô phỏng</b>, chưa phải ảnh thật</li><li><b>1 seed</b> cho TrivialAugment hình học và lần lặp lại trên Mendeley; chỉ thử <b>Swin-Tiny</b></li></ul></div><div class="box"><h3 style="font-size:42px">Hướng phát triển</h3><ul><li><b>Hiệu chỉnh lại ngưỡng bộ chọn</b> theo nguồn mới</li><li><b>Gán nhãn ít ảnh vườn mới</b> rồi huấn luyện gộp (đã đạt 0,985), đo cần bao nhiêu ảnh là đủ</li><li><b>Kết hợp TrivialAugment với augmentation suy giảm</b>: mỗi cách mạnh ở một loại kiểu suy giảm</li><li><b>Thu ảnh thực địa kém chất lượng có nhãn</b>, chạy thêm seed và kiến trúc khác</li></ul></div></div>''',
+    <div class="two" style="align-items:stretch"><div class="box"><h3 style="font-size:42px">Hạn chế</h3><ul><li><b>Ngưỡng bộ chọn không dùng lại được</b> cho nguồn mới: xử lý 13,1% ảnh Mendeley so với 1,4%</li><li><b>Đổi nguồn ảnh chưa khắc phục được</b> nếu không có ảnh có nhãn của nguồn mới</li><li>Ảnh suy giảm chỉ là <b>mô phỏng</b>, chưa phải ảnh thật</li><li><b>1 seed</b> cho TrivialAugment chỉ phép hình học và lần lặp lại trên Mendeley; chỉ thử <b>Swin-Tiny</b></li></ul></div><div class="box"><h3 style="font-size:42px">Hướng phát triển</h3><ul><li><b>Hiệu chỉnh lại ngưỡng bộ chọn</b> theo nguồn mới</li><li><b>Gán nhãn ít ảnh vườn mới</b> rồi huấn luyện gộp (đã đạt 0,985), đo cần bao nhiêu ảnh là đủ</li><li><b>Kết hợp TrivialAugment với tăng cường bằng ảnh suy giảm</b>: mỗi cách mạnh ở một loại kiểu suy giảm</li><li><b>Thu ảnh thực địa kém chất lượng có nhãn</b>, chạy thêm seed và kiến trúc khác</li></ul></div></div>''',
            [],
            [['Từ các câu trả lời trên, nhóm em tổng kết kết quả, hạn chế và hướng phát triển của đồ án.'],
             ['Khung trên là những gì kết quả cho thấy, kèm biểu đồ thay đổi macro F1 ở bên phải.',
@@ -562,11 +562,11 @@ SLIDES.append(slide(4, 'Giá trị và hạn chế', 'Đóng góp, hạn chế v
             ['Về hạn chế, thứ nhất, ngưỡng của bộ chọn không dùng lại được cho nguồn mới: trên Mendeley, bộ chọn xử lý 13,1% số ảnh, trong khi trên DurianLDD chỉ 1,4%.',
              'Thứ hai, việc đổi nguồn ảnh chưa khắc phục được nếu không có ảnh có nhãn của nguồn mới.',
              'Thứ ba, ảnh suy giảm trong đồ án là ảnh mô phỏng, chưa phải ảnh kém chất lượng chụp thật.',
-             'Thứ tư, TrivialAugment hình học và lần lặp lại trên Mendeley mới chạy 1 seed, và các phương pháp mới được thử trên Swin-Tiny.'],
+             'Thứ tư, TrivialAugment chỉ phép hình học và lần lặp lại trên Mendeley mới chạy 1 seed, và các phương pháp mới được thử trên Swin-Tiny.'],
             ['Tương ứng với các hạn chế đó, nhóm em đề xuất bốn hướng phát triển.',
              'Một là hiệu chỉnh lại ngưỡng của bộ chọn theo từng nguồn ảnh mới.',
              'Hai là gán nhãn một ít ảnh của vườn mới rồi huấn luyện gộp với dữ liệu cũ, vì huấn luyện gộp đã đạt 0,985 trên Mendeley, đồng thời đo xem cần bao nhiêu ảnh là đủ.',
-             'Ba là kết hợp TrivialAugment với augmentation suy giảm, vì TrivialAugment mạnh hơn trên kiểu chưa thấy, còn augmentation suy giảm mạnh hơn trên kiểu đã thấy.',
+             'Ba là kết hợp TrivialAugment với tăng cường bằng ảnh suy giảm, vì TrivialAugment mạnh hơn trên kiểu chưa thấy, còn tăng cường bằng ảnh suy giảm mạnh hơn trên kiểu đã thấy.',
              'Bốn là thu thập ảnh thực địa kém chất lượng có nhãn, đồng thời chạy thêm seed và thêm kiến trúc khác.']]))
 
 # (tác giả, tên bài, link, nơi đăng)

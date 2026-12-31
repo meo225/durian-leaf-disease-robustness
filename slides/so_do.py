@@ -213,7 +213,7 @@ def hai_huong():
     ya, yb = b + 150, b + 290
     ym = (ya + yb) // 2
     o += leaf("s_sach")(cx[0], ym) + text(cx[0], ym + 100, "ảnh để học", 28)
-    o += strip(cx[1], ya, ("s_color_cast", "s_contrast_high", "s_glare", "s_shadow"), "TrivialAugment") + strip(cx[1], yb, ("s_noise", "s_blur", "s_lowlight", "s_jpeg"), "Tăng cường suy giảm")
+    o += strip(cx[1], ya, ("s_color_cast", "s_contrast_high", "s_glare", "s_shadow"), "TrivialAugment") + strip(cx[1], yb, ("s_noise", "s_blur", "s_lowlight", "s_jpeg"), "Tăng cường bằng ảnh suy giảm")
     o += text(cx[1], b + 74, "Data augmentation", 27, GREEN, 900, gap=1)
     left, right, xm1, xm2 = cx[0] + 100, cx[1] - 162, cx[0] + 160, cx[2] - 175
     o += "".join(elbow(left, ym, right, y, xm1) for y in (ya, yb))
@@ -222,7 +222,7 @@ def hai_huong():
     o += model(cx[2], ym, LEARNED) + text(cx[2], ym + 100, "mô hình học lại", 28) + text(cx[2], ym + 130, "tham số được huấn luyện lại", 24, LEARNED[1], 700)
     o += go(cx[2] + 100, ym, cx[3] - 100) + leaf("s_blur")(cx[3], ym) + text(cx[3], ym + 100, "dự đoán trên ảnh hỏng", 28)
     o += go(cx[3] + 100, ym, cx[4] - 82) + output(cx[4], ym) + text(cx[4], ym + 100, "tên bệnh", 28)
-    return wrap(b + h2 + 2, o, "Hướng 1 sửa ảnh trước khi đưa vào mô hình giữ nguyên. Hướng 2 tách thành hai cách tạo thêm ảnh, TrivialAugment và tăng cường suy giảm, rồi cho mô hình học lại và dự đoán trên ảnh hỏng")
+    return wrap(b + h2 + 2, o, "Hướng 1 sửa ảnh trước khi đưa vào mô hình giữ nguyên. Hướng 2 tách thành hai cách tạo thêm ảnh, TrivialAugment và tăng cường bằng ảnh suy giảm, rồi cho mô hình học lại và dự đoán trên ảnh hỏng")
 
 
 SO_DO = {"1_quy_trinh": quy_trinh, "2_hai_huong": hai_huong}
