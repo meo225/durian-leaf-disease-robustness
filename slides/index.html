@@ -85,14 +85,16 @@
 <section class="slide" data-sec="2" data-title="Bộ dữ liệu" data-who="Mai">
   <div class="body k">
     <div class="h">Bộ dữ liệu</div>
-    <img class="fig" src="assets/img/nam_lop.jpg" style="width:1240px" alt="Ảnh mẫu của năm lớp trong DurianLDD">
-    <div class="cap">Hình 1. Ảnh mẫu của năm lớp trong DurianLDD</div>
-    <div class="two" style="align-items:stretch">
-      <div class="box g"><h3>Bộ chính: <a href="https://doi.org/10.1016/j.displa.2026.103451" target="_blank" rel="noopener">DurianLDD</a></h3><ul><li>4.437 ảnh 224×224, 5 lớp</li><li>Train / val / test: 3.105 / 444 / 888</li><li>Ảnh gần trùng xếp chung một tập</li></ul></div>
-      <div class="box"><h3>Bộ kiểm chứng: <a href="https://doi.org/10.1016/j.dib.2025.111845" target="_blank" rel="noopener">Mendeley</a></h3><ul><li>2.474 ảnh, 6 lớp</li><li>Đã loại 121 ảnh gần trùng với bộ chính</li></ul></div>
+    <div class="two" style="grid-template-columns:5fr 6fr;gap:40px;align-items:start">
+      <div class="col"><div class="box g"><h3>Bộ chính: <a href="https://doi.org/10.1016/j.displa.2026.103451" target="_blank" rel="noopener">DurianLDD</a></h3><ul><li>4.437 ảnh 224×224, 5 lớp</li><li>Train / val / test: 3.105 / 444 / 888</li><li>Ảnh gần trùng xếp chung một tập</li></ul></div>
+    <div class="tiles" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin:18px auto 0;max-width:600px"><figure style="width:190px;font-size:27px;white-space:nowrap"><img src="assets/img/l_tao.jpg" alt="">Đốm tảo</figure><figure style="width:190px;font-size:27px;white-space:nowrap"><img src="assets/img/l_ray.jpg" alt="">Rầy gây hại</figure><figure style="width:190px;font-size:27px;white-space:nowrap"><img src="assets/img/l_khoe.jpg" alt="">Lá khỏe</figure><figure style="width:190px;font-size:27px;white-space:nowrap"><img src="assets/img/l_chay.jpg" alt="">Cháy lá</figure><figure style="width:190px;font-size:27px;white-space:nowrap"><img src="assets/img/l_phomopsis.jpg" alt="">Đốm Phomopsis</figure></div>
+      <div class="cap">Hình 1. Ảnh mẫu năm lớp của DurianLDD</div></div>
+      <div class="col"><div class="box"><h3>Bộ kiểm chứng: <a href="https://doi.org/10.1016/j.dib.2025.111845" target="_blank" rel="noopener">Mendeley</a></h3><ul><li>2.474 ảnh, 6 lớp</li><li>Train / val / test: 1.733 / 249 / 492</li><li>Đã loại 121 ảnh gần trùng với bộ chính</li></ul></div>
+    <div class="tiles" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin:18px auto 0;max-width:600px"><figure style="width:190px;font-size:27px;white-space:nowrap"><img src="assets/img/m_tao.jpg" alt="">Đốm tảo</figure><figure style="width:190px;font-size:27px;white-space:nowrap"><img src="assets/img/m_chay.jpg" alt="">Cháy lá</figure><figure style="width:190px;font-size:27px;white-space:nowrap"><img src="assets/img/m_colleto.jpg" alt="">Thán thư</figure><figure style="width:190px;font-size:27px;white-space:nowrap"><img src="assets/img/m_khoe.jpg" alt="">Lá khỏe</figure><figure style="width:190px;font-size:27px;white-space:nowrap"><img src="assets/img/m_phomopsis.jpg" alt="">Đốm Phomopsis</figure><figure style="width:190px;font-size:27px;white-space:nowrap"><img src="assets/img/m_rhizo.jpg" alt="">Rhizoctonia</figure></div>
+      <div class="cap">Hình 2. Ảnh mẫu sáu lớp của Mendeley</div></div>
     </div>
   </div>
-  <aside class="notes"><div class="blk"><p>Nhóm em sử dụng hai bộ dữ liệu.</p><p>Bộ chính là DurianLDD gồm 4.437 ảnh kích thước 224×224 thuộc 5 lớp như hình trên.</p><p>Bộ này được chia thành 3.105 ảnh train, 444 ảnh validation và 888 ảnh test.</p><p>Các ảnh gần trùng nhau được xếp chung vào một tập.</p></div><div class="blk"><p>Bộ kiểm chứng là Mendeley gồm 2.474 ảnh thuộc 6 lớp.</p><p>Nhóm em đã loại 121 ảnh gần trùng với bộ chính.</p></div></aside>
+  <aside class="notes"><div class="blk"><p>Nhóm em sử dụng hai bộ dữ liệu.</p><p>Bộ chính là DurianLDD gồm 4.437 ảnh kích thước 224×224 thuộc 5 lớp như hình bên trái.</p><p>Bộ này được chia thành 3.105 ảnh train, 444 ảnh validation và 888 ảnh test.</p><p>Các ảnh gần trùng nhau được xếp chung vào một tập.</p></div><div class="blk"><p>Bộ kiểm chứng là Mendeley gồm 2.474 ảnh thuộc 6 lớp như hình bên phải.</p><p>Trong đó có 4 lớp chung với DurianLDD, và thêm 2 lớp là thán thư và Rhizoctonia.</p><p>Nhóm em đã loại 121 ảnh gần trùng với bộ chính.</p></div></aside>
 </section>
 
 <!-- 8 -->
@@ -157,7 +159,7 @@
       <tr><td>ResNet-50</td><td>CNN cổ điển</td><td>23,52 tr</td><td>0,972</td></tr>
       <tr><td>ConvNeXt-Tiny</td><td>CNN hiện đại</td><td>27,82 tr</td><td>0,978</td></tr>
       <tr class="hot"><td><a href="https://arxiv.org/abs/2103.14030" target="_blank" rel="noopener">Swin-Tiny</a></td><td>Transformer</td><td>27,52 tr</td><td>0,966</td></tr></table>
-      <div><img class="fig" src="assets/hinh/chon_baseline.png" style="width:879px;max-width:100%;padding:6px" alt="F1 ảnh sạch và mức giảm F1 của ba mô hình, trung bình 3 seed"><div class="cap">Hình 2. Macro F1 ảnh sạch và mức giảm khi ảnh suy giảm (validation, trung bình ± độ lệch chuẩn qua 3 seed)</div></div>
+      <div><img class="fig" src="assets/hinh/chon_baseline.png" style="width:879px;max-width:100%;padding:6px" alt="F1 ảnh sạch và mức giảm F1 của ba mô hình, trung bình 3 seed"><div class="cap">Hình 3. Macro F1 ảnh sạch và mức giảm khi ảnh suy giảm (validation, trung bình ± độ lệch chuẩn qua 3 seed)</div></div>
     </div>
     <div class="end"><ul><li>F1 ảnh sạch của ba mạng sâu chênh <b>không quá 0,01</b>, nên xét thêm mức giảm khi ảnh suy giảm</li><li><b>Swin-Tiny</b> giảm ít nhất (0,136, so với 0,219 và 0,260) nên được chọn</li></ul></div>
   </div>
@@ -169,7 +171,7 @@
   <div class="body k">
     <div class="h">Thực nghiệm 2. Độ nhạy với ảnh suy giảm</div>
     <div class="two" style="grid-template-columns:960px 1fr;gap:50px;align-items:center">
-      <div><img class="fig" src="assets/hinh/do_nhay.png" style="width:1011px;max-width:100%;padding:8px" alt="Bản đồ nhiệt mức giảm macro F1 theo kiểu và mức ảnh suy giảm"><div class="cap">Hình 3. Mức giảm macro F1 so với ảnh sạch theo kiểu và mức ảnh suy giảm (test)</div></div>
+      <div><img class="fig" src="assets/hinh/do_nhay.png" style="width:1011px;max-width:100%;padding:8px" alt="Bản đồ nhiệt mức giảm macro F1 theo kiểu và mức ảnh suy giảm"><div class="cap">Hình 4. Mức giảm macro F1 so với ảnh sạch theo kiểu và mức ảnh suy giảm (test)</div></div>
       <div class="col"><ul><li>Macro F1: ảnh sạch <b>0,962</b> → trung bình 42 điều kiện <b class="r">0,869</b></li><li><b>34/42</b> điều kiện giảm có ý nghĩa thống kê</li><li>Nặng nhất ở mức 3: <b class="r">nén JPEG</b> (0,375), <b class="r">mờ</b> (0,304)</li><li>Lá bị rầy chịu ảnh hưởng lớn nhất: recall còn <b class="r">9%</b> khi ảnh mờ nặng</li></ul></div>
     </div>
   </div>
@@ -198,7 +200,7 @@
   <div class="body k">
     <div class="h long">Thực nghiệm 4. Huấn luyện lại với tăng cường bằng ảnh suy giảm</div>
     <div class="two" style="grid-template-columns:1200px 1fr;gap:40px;align-items:center">
-      <div><img class="fig" src="assets/hinh/theo_muc.png" style="width:1260px;max-width:100%;padding:8px" alt="Macro F1 theo mức ảnh suy giảm của bốn phương pháp thống"><div class="cap">Hình 4. Macro F1 theo mức ảnh suy giảm, trung bình 14 kiểu (test)</div></div>
+      <div><img class="fig" src="assets/hinh/theo_muc.png" style="width:1260px;max-width:100%;padding:8px" alt="Macro F1 theo mức ảnh suy giảm của bốn phương pháp thống"><div class="cap">Hình 5. Macro F1 theo mức ảnh suy giảm, trung bình 14 kiểu (test)</div></div>
       <div class="col"><div class="sub">Cách làm</div><ul><li>50% ảnh train bị làm suy giảm theo 14 kiểu</li><li>3 seed</li></ul><div class="sub">Kết quả</div><ul><li>Trung bình 42 điều kiện: <b class="r">+0,070</b></li><li>Mức 3: <b>0,950</b> so với 0,782 khi không xử lý</li></ul></div>
     </div>
   </div>
@@ -211,7 +213,7 @@
     <div class="h">Thực nghiệm 5. Bộ chọn xử lý ảnh theo từng ảnh</div>
     <div class="two" style="grid-template-columns:1000px 1fr;gap:24px;align-items:center">
       <div><img class="fig" src="assets/hinh/luat_bo_chon_gk.png" style="width:994px;max-width:100%;padding:6px" alt="Vùng áp dụng của hai luật của bộ chọn">
-      <div class="cap">Hình 5. Quy ước xử lý ảnh của bộ chọn</div></div>
+      <div class="cap">Hình 6. Quy ước xử lý ảnh của bộ chọn</div></div>
       <div><table class="kt"><tr><th>Ablation (validation)</th><th>Macro F1</th><th>So với đầy đủ</th></tr>
       <tr><td>Không xử lý</td><td>0,861</td><td>−0,020</td></tr>
       <tr class="hot"><td><b>Bộ chọn đầy đủ</b></td><td><b>0,880</b></td><td>—</td></tr>
@@ -279,7 +281,7 @@
   <div class="body k">
     <div class="h">Đánh giá cuối trên tập test</div>
     <img class="fig" src="assets/hinh/sau_he.png" style="width:989px;max-width:100%;padding:8px" alt="Macro F1 của sáu phương pháp trên kiểu đã thấy và chưa thấy">
-    <div class="cap">Hình 6. Macro F1 của sáu phương pháp trên tập test (vạch lỗi: độ lệch chuẩn 3 seed)</div>
+    <div class="cap">Hình 7. Macro F1 của sáu phương pháp trên tập test (vạch lỗi: độ lệch chuẩn 3 seed)</div>
     <div class="end"><ul><li><b>Huấn luyện lại &gt; bộ chọn &gt; không xử lý</b> ở cả kiểu đã thấy và chưa thấy</li><li>Tăng cường bằng ảnh suy giảm còn giảm ECE so với baseline: <b>0,069 → 0,014</b></li></ul></div>
   </div>
   <aside class="notes"><div class="blk"><p>Sau bảy thực nghiệm, nhóm em thực hiện đánh giá cuối trên tập test, với mục tiêu là so sánh sáu phương pháp trên cùng một tập ảnh.</p><p>Biểu đồ chia làm hai nhóm.</p><p>Bên trái là ba cách giữ nguyên mô hình: không xử lý, bộ chọn và oracle, tức xử lý ảnh khi biết trước kiểu suy giảm.</p><p>Bên phải là ba cách huấn luyện lại.</p><p>Cột xanh là 14 kiểu đã thấy, cột cam là 4 kiểu chưa thấy.</p></div><div class="blk"><p>Ở nhóm giữ nguyên mô hình, bộ chọn tăng từ 0,869 lên 0,886, gần bằng oracle là 0,889.</p><p>Ở nhóm huấn luyện lại, ngay cả baseline cũng đạt 0,898, cao hơn oracle.</p><p>Cao nhất trên kiểu đã thấy là tăng cường bằng ảnh suy giảm với 0,968.</p><p>Trên kiểu chưa thấy, TrivialAugment và tăng cường bằng ảnh suy giảm đạt 0,927 và 0,921, gần như ngang nhau.</p><p>Ngoài ra, so với baseline, tăng cường bằng ảnh suy giảm còn giảm ECE từ 0,069 xuống 0,014, tức độ tin cậy mô hình báo ra sát với tỉ lệ đúng thực tế hơn.</p></div><div class="blk"><p>Vậy từ đó nhóm em rút ra kết luận là huấn luyện lại hiệu quả hơn xử lý ảnh ở cả kiểu đã thấy và chưa thấy.</p><p>Bởi vì ngay cả khi biết trước kiểu suy giảm, xử lý ảnh vẫn thấp hơn mô hình huấn luyện lại đơn giản nhất.</p></div></aside>
@@ -297,7 +299,7 @@
         <li><b>Đầu vào</b>: các phương pháp đã khóa trên DurianLDD<ul><li>1.676 ảnh sạch Mendeley, 4 lớp chung</li></ul></li>
         <li><b>Đầu ra</b>: macro F1, so với ảnh sạch DurianLDD</li></ul></div>
       <div class="srcshift"><img class="fig" src="assets/hinh/doi_nguon.png" style="width:928px;max-width:100%;padding:4px;margin:0 auto" alt="Macro F1 trên DurianLDD và Mendeley">
-      <div class="cap">Hình 7. Macro F1 trên ảnh sạch, 4 lớp chung</div>
+      <div class="cap">Hình 8. Macro F1 trên ảnh sạch, 4 lớp chung</div>
     <div class="tiles" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px"><figure><img src="assets/img/m_tao.jpg" alt="">Đốm tảo</figure><figure><img src="assets/img/m_chay.jpg" alt="">Cháy lá</figure><figure><img src="assets/img/m_khoe.jpg" alt="">Lá khỏe</figure><figure><img src="assets/img/m_phomopsis.jpg" alt="">Phomopsis</figure></div>
       <div class="cap">Ảnh mẫu 4 lớp của Mendeley</div></div>
     </div>
@@ -318,7 +320,7 @@
         <li><b>Không do nhãn mâu thuẫn</b>: huấn luyện gộp hai bộ<ul><li>DurianLDD <b>0,976</b>, Mendeley <b>0,985</b></li><li>Phomopsis → cháy lá: 27% → <b>0%</b></li></ul></li>
         <li><b>Cách chụp khác</b>: Mendeley cận một lá, DurianLDD cả cành, nền vườn</li></ul></div>
       <div><img class="fig" src="assets/hinh/doi_nguon_mau.png" style="width:100%;padding:6px" alt="Ảnh mẫu Mendeley và DurianLDD">
-      <div class="cap">Hình 8. Ảnh mẫu theo lớp: Mendeley (4 cột trái) và DurianLDD (4 cột phải)</div></div>
+      <div class="cap">Hình 9. Ảnh mẫu theo lớp: Mendeley (4 cột trái) và DurianLDD (4 cột phải)</div></div>
     </div>
     <div class="end"><ul><li>Không do dữ liệu, cách nén hay nhãn: macro F1 giảm vì mô hình <b>chưa thấy nguồn ảnh mới</b></li></ul></div>
   </div>
@@ -336,7 +338,7 @@
         <li><b>Làm lại từ đầu</b>, giữ nguyên cấu hình<ul><li>Swin-Tiny mới, 42 điều kiện</li><li>Kỹ thuật cố định, bộ chọn (giữ ngưỡng)</li><li>Huấn luyện lại, 1 seed</li></ul></li>
         <li><b>Đầu ra</b>: đối chiếu <b>5 kỳ vọng</b> ghi trước (<b>4/5</b> lặp lại)</li></ul></div>
       <div><img class="fig" src="assets/hinh/lap_lai.png" style="width:880px;max-width:100%;padding:6px" alt="Macro F1 của sáu phương pháp trên DurianLDD và Mendeley">
-      <div class="cap">Hình 9. Macro F1 trung bình 42 điều kiện ảnh suy giảm (test)</div></div>
+      <div class="cap">Hình 10. Macro F1 trung bình 42 điều kiện ảnh suy giảm (test)</div></div>
     </div>
     <div class="end"><ul><li><b>K1</b> Thứ tự độ nhạy theo họ ảnh suy giảm giống DurianLDD: <b>lặp lại</b> ✓</li><li><b>K2</b> Không kỹ thuật cố định nào hơn trung bình (đúng), nhưng có <b>6 cặp có lợi mới</b>: làm nét cho ảnh mờ, lọc cho ảnh nhiễu ở <b>mức mạnh/nhẹ ngược với DurianLDD</b>, thêm lọc song phương cho <b>ảnh thiếu sáng</b>: <b>một phần</b></li><li><b>K3</b> Bộ chọn tăng F1: <b>lặp lại</b> ✓</li><li><b>K4</b> Thứ tự huấn luyện lại: <b>lặp lại</b> ✓</li><li><b>K5</b> TrivialAugment chỉ phép hình học không có lợi: <b>lặp lại</b> ✓</li><li>→ Kết luận chính <b>không chỉ đúng riêng DurianLDD</b>; bảng kỹ thuật và ngưỡng bộ chọn cần <b>hiệu chỉnh theo nguồn ảnh</b></li></ul></div>
   </div>

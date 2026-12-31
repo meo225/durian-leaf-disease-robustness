@@ -73,6 +73,12 @@ def cover(toc, group, body, notes):
 '''
 
 
+def tiles_wrap(items, width, style=''):
+    """Ảnh mẫu xếp theo hàng, tự xuống dòng và canh giữa; mỗi ảnh rộng `width` pixel."""
+    return (f'    <div class="tiles" style="display:flex;flex-wrap:wrap;justify-content:center;{style}">'
+            + ''.join(f'<figure style="width:{width}px;font-size:27px;white-space:nowrap"><img src="assets/img/{name}.jpg" alt="">{caption}</figure>' for name, caption in items) + '</div>')
+
+
 def tiles(items, cols, style=''):
     return (f'    <div class="tiles" style="grid-template-columns:repeat({cols},1fr);{style}">'
             + ''.join(f'<figure><img src="assets/img/{name}.jpg" alt="">{caption}</figure>' for name, caption in items) + '</div>')
@@ -183,18 +189,21 @@ SLIDES.append(slide(1, 'Hai hướng tiếp cận', 'Hai hướng tiếp cận: 
 
 SLIDES.append(slide(2, 'Bộ dữ liệu', 'Bộ dữ liệu',
            '',
-           f'''    <img class="fig" src="assets/img/nam_lop.jpg" style="width:1240px" alt="Ảnh mẫu của năm lớp trong DurianLDD">
-    <div class="cap">Hình 0. Ảnh mẫu của năm lớp trong DurianLDD</div>
-    <div class="two" style="align-items:stretch">
-      <div class="box g"><h3>Bộ chính: {link("DurianLDD", DLDD)}</h3><ul><li>4.437 ảnh 224×224, 5 lớp</li><li>Train / val / test: 3.105 / 444 / 888</li><li>Ảnh gần trùng xếp chung một tập</li></ul></div>
-      <div class="box"><h3>Bộ kiểm chứng: {link("Mendeley", MEND)}</h3><ul><li>2.474 ảnh, 6 lớp</li><li>Đã loại 121 ảnh gần trùng với bộ chính</li></ul></div>
+           f'''    <div class="two" style="grid-template-columns:5fr 6fr;gap:40px;align-items:start">
+      <div class="col"><div class="box g"><h3>Bộ chính: {link("DurianLDD", DLDD)}</h3><ul><li>4.437 ảnh 224×224, 5 lớp</li><li>Train / val / test: 3.105 / 444 / 888</li><li>Ảnh gần trùng xếp chung một tập</li></ul></div>
+''' + tiles_wrap([('l_tao', 'Đốm tảo'), ('l_ray', 'Rầy gây hại'), ('l_khoe', 'Lá khỏe'), ('l_chay', 'Cháy lá'), ('l_phomopsis', 'Đốm Phomopsis')], 190, 'gap:8px 12px;margin:18px auto 0;max-width:600px') + f'''
+      <div class="cap">Hình 0. Ảnh mẫu năm lớp của DurianLDD</div></div>
+      <div class="col"><div class="box"><h3>Bộ kiểm chứng: {link("Mendeley", MEND)}</h3><ul><li>2.474 ảnh, 6 lớp</li><li>Train / val / test: 1.733 / 249 / 492</li><li>Đã loại 121 ảnh gần trùng với bộ chính</li></ul></div>
+''' + tiles_wrap([('m_tao', 'Đốm tảo'), ('m_chay', 'Cháy lá'), ('m_colleto', 'Thán thư'), ('m_khoe', 'Lá khỏe'), ('m_phomopsis', 'Đốm Phomopsis'), ('m_rhizo', 'Rhizoctonia')], 190, 'gap:8px 12px;margin:18px auto 0;max-width:600px') + f'''
+      <div class="cap">Hình 0. Ảnh mẫu sáu lớp của Mendeley</div></div>
     </div>''',
            '',
            [['Nhóm em sử dụng hai bộ dữ liệu.',
-             'Bộ chính là DurianLDD gồm 4.437 ảnh kích thước 224×224 thuộc 5 lớp như hình trên.',
+             'Bộ chính là DurianLDD gồm 4.437 ảnh kích thước 224×224 thuộc 5 lớp như hình bên trái.',
              'Bộ này được chia thành 3.105 ảnh train, 444 ảnh validation và 888 ảnh test.',
              'Các ảnh gần trùng nhau được xếp chung vào một tập.'],
-            ['Bộ kiểm chứng là Mendeley gồm 2.474 ảnh thuộc 6 lớp.',
+            ['Bộ kiểm chứng là Mendeley gồm 2.474 ảnh thuộc 6 lớp như hình bên phải.',
+             'Trong đó có 4 lớp chung với DurianLDD, và thêm 2 lớp là thán thư và Rhizoctonia.',
              'Nhóm em đã loại 121 ảnh gần trùng với bộ chính.']]))
 
 fam = [('s_sach', '<b>Ảnh gốc</b>'), ('s_brightness_dark', 'Tối'), ('s_brightness_bright', 'Quá sáng'), ('s_lowlight', 'Thiếu sáng'), ('s_contrast_low', 'Tương phản thấp'),
