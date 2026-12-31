@@ -365,7 +365,7 @@ SLIDES.append(slide(3, 'TN5 Bộ chọn', 'Thực nghiệm 5. Bộ chọn xử l
            ['Luật nhiễu được xét trước vì <b>làm nét ảnh nhiễu sẽ khuếch đại nhiễu</b>; <b>luật mờ</b> đóng góp nhiều nhất',
             'Trên test: <b>+0,017</b> (KTC 95%: 0,014 đến 0,020), tối đa 7 ms mỗi ảnh; chỉ kém oracle 0,006',
             'Giới hạn: các mức giảm ablation <b>nhỏ</b> vì bộ chọn chỉ hơn không xử lý 0,020, và mới đo trên <b>validation</b>'],
-           [['Thực nghiệm 5 có mục tiêu là xây dựng bộ chọn để chọn cách xử lý phù hợp cho từng ảnh thay vì dùng một kỹ thuật cho mọi ảnh.'],
+           [['Tiếp theo, nhóm em thực hiện thực nghiệm 5 là bộ chọn xử lý ảnh theo từng ảnh, với mục tiêu là chọn cách xử lý phù hợp cho từng ảnh thay vì dùng một kỹ thuật cho mọi ảnh.'],
             ['Hình bên trái là hai luật của bộ chọn.',
              'Luật 1 lọc song phương cho ảnh nhiễu nhiều trừ khi ảnh quá tối.',
              'Luật 2 làm nét bằng unsharp mask cho ảnh bị mờ trừ khi ảnh còn nhiễu.',
@@ -402,7 +402,7 @@ SLIDES.append(slide(3, 'TN6 Kiểu suy giảm chưa thấy', 'Thực nghiệm 6.
            ['Bộ chọn chỉ có lợi rõ ở <b>mờ chuyển động</b> (+0,046), kém hơn ở nhiễu xung (−0,010)',
             'So với baseline huấn luyện lại: TrivialAugment <b>+0,030</b> (đủ căn cứ), augmentation suy giảm +0,024 (chưa đủ)',
             '<b>Tuyết</b> là kiểu khác xa nhất so với dữ liệu huấn luyện (MSD 3,77) nên khó nhất'],
-           [['Thực nghiệm 6 có mục tiêu là kiểm tra các phương pháp có còn hiệu quả với những kiểu suy giảm mà mô hình chưa thấy khi huấn luyện hay không.',
+           [['Sau đó, nhóm em thực hiện thực nghiệm 6 về kiểu suy giảm chưa thấy, với mục tiêu là kiểm tra các phương pháp có còn hiệu quả với những kiểu suy giảm mà mô hình chưa gặp khi huấn luyện hay không.',
              'Ý tưởng là chọn 4 kiểu mới có độ khó tương đương rồi dùng khoảng cách MSD để biết mỗi kiểu gần hay xa dữ liệu huấn luyện.',
              'Với huấn luyện lại, một mức tăng chỉ đủ căn cứ khi vượt rõ độ dao động giữa 3 seed.',
              'TrivialAugment tăng trung bình từ 0,897 lên 0,927 và vượt ngưỡng này, còn augmentation suy giảm chỉ đạt 0,921 vì bị kéo xuống ở tuyết, nơi nó đạt 0,783 so với 0,822 của baseline.',
@@ -425,7 +425,7 @@ SLIDES.append(slide(3, 'TN7 TrivialAugment', 'Thực nghiệm 7. Augmentation t�
     </div>''',
            ['Lợi ích của TrivialAugment <b>không đến từ augmentation nói chung</b>: bỏ phép đổi sáng, màu thì mất',
             'Học đúng kiểu suy giảm chỉ thêm lợi thế trên <b>kiểu đã gặp</b>'],
-           [['Thực nghiệm 7 có mục tiêu là tìm hiểu mức tăng khi huấn luyện lại đến từ việc mô hình thấy nhiều phép biến đổi nói chung hay từ việc học đúng các kiểu suy giảm.',
+           [['Tiếp theo, nhóm em thực hiện thực nghiệm 7 về augmentation tổng quát TrivialAugment, với mục tiêu là tìm hiểu mức tăng khi huấn luyện lại đến từ việc mô hình thấy nhiều phép biến đổi nói chung hay từ việc học đúng các kiểu suy giảm.',
              'Nhóm em so sánh bốn cách huấn luyện.',
              '– Baseline là cách học thông thường, chỉ lật và xoay ảnh.',
              '– TrivialAugment thì mỗi ảnh được biến đổi ngẫu nhiên, lúc xoay, lúc đổi sáng, lúc đổi màu.',
@@ -441,7 +441,7 @@ SLIDES.append(slide(3, 'Đánh giá cuối', 'Đánh giá cuối trên tập tes
     <div class="cap">Hình 6. Macro F1 của sáu phương pháp trên tập test (vạch lỗi: độ lệch chuẩn 3 seed)</div>''',
            ['<b>Huấn luyện lại &gt; bộ chọn &gt; không xử lý</b> ở cả kiểu đã thấy và chưa thấy',
             'Huấn luyện lại với augmentation suy giảm còn giảm ECE: <b>0,069 → 0,014</b>'],
-           [['Slide này có mục tiêu là so sánh tất cả các phương pháp trên cùng tập test.',
+           [['Sau bảy thực nghiệm, nhóm em thực hiện đánh giá cuối trên tập test, với mục tiêu là so sánh tất cả các phương pháp trên cùng một tập ảnh.',
              'Ý tưởng là đặt sáu phương pháp cạnh nhau trên cả kiểu suy giảm đã thấy và chưa thấy.',
              'Kết quả là huấn luyện lại cao nhất, tiếp theo là bộ chọn và thấp nhất là không xử lý, đồng thời huấn luyện lại còn giúp độ tin cậy của mô hình sát thực tế hơn.']]))
 
@@ -463,7 +463,7 @@ SLIDES.append(slide(3, 'Kiểm chứng 1', 'Kiểm chứng 1. Đổi nguồn ả
             '<b>G2 đúng</b>: bộ chọn còn giảm 0,007',
             '<b>G3 sai</b>: TrivialAugment chỉ +0,021, chưa đủ căn cứ',
             '<b class="r">Chưa phương pháp nào</b> khắc phục được việc đổi nguồn ảnh'],
-           [['Kiểm chứng 1 có mục tiêu là xem mô hình và các phương pháp có còn hiệu quả khi ảnh đến từ một nguồn khác hay không.',
+           [['Sau đó, nhóm em thực hiện thêm kiểm chứng 1 về đổi nguồn ảnh, với mục tiêu là xem mô hình và các phương pháp có còn hiệu quả khi ảnh đến từ một nguồn khác hay không.',
              'Ý tưởng là lấy các phương pháp đã chốt trên DurianLDD rồi thử thẳng trên ảnh sạch của bộ Mendeley mà không huấn luyện lại.',
              'Kết quả là macro F1 giảm mạnh và chưa phương pháp nào khắc phục được việc đổi nguồn ảnh.']], cls='tight'))
 
@@ -480,7 +480,7 @@ SLIDES.append(slide(3, 'Vì sao đổi nguồn ảnh', 'Vì sao đổi nguồn �
       <div class="cap">Hình 0. Ảnh mẫu theo lớp: Mendeley (4 cột trái) và DurianLDD (4 cột phải)</div></div>
     </div>''',
            ['Không do dữ liệu, cách nén hay nhãn: macro F1 giảm vì mô hình <b>chưa thấy nguồn ảnh mới</b>'],
-           [['Slide này có mục tiêu là tìm nguyên nhân khiến macro F1 giảm mạnh khi đổi nguồn ảnh.',
+           [['Từ kết quả đó, nhóm em phân tích thêm vì sao đổi nguồn ảnh làm macro F1 giảm mạnh, với mục tiêu là tìm ra nguyên nhân của mức giảm này.',
              'Ý tưởng là lần lượt loại trừ từng khả năng: lỗi dữ liệu, cách nén ảnh, một bộ kém hơn bộ kia và nhãn mâu thuẫn.',
              'Kết quả là cả bốn khả năng đều bị loại, nên macro F1 giảm vì mô hình chưa thấy nguồn ảnh mới với cách chụp khác.']]))
 
@@ -500,7 +500,7 @@ SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn 
             '<b>K3</b> Bộ chọn tăng F1: <b>lặp lại</b> ✓',
             '<b>K4</b> Thứ tự huấn luyện lại: <b>lặp lại</b> ✓',
             '<b>K5</b> TrivialAugment hình học không có lợi: <b>lặp lại</b> ✓'],
-           [['Kiểm chứng 2 có mục tiêu là xem các kết luận của RQ1 đến RQ3 có chỉ đúng riêng trên DurianLDD hay không.',
+           [['Cuối cùng, nhóm em thực hiện kiểm chứng 2 là lặp lại toàn bộ quy trình trên bộ Mendeley, với mục tiêu là xem các kết luận của RQ1 đến RQ3 có chỉ đúng riêng trên DurianLDD hay không.',
              'Ý tưởng là làm lại toàn bộ quy trình trên bộ Mendeley với cấu hình giữ nguyên rồi đối chiếu với 5 kỳ vọng đã ghi trước.',
              'Kết quả là 4 trên 5 kỳ vọng được lặp lại, chỉ có các cặp kỹ thuật xử lý có lợi là khác với DurianLDD.']], cls='tight'))
 
