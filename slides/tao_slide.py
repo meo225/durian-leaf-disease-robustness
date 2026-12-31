@@ -491,7 +491,8 @@ SLIDES.append(slide(3, 'Vì sao đổi nguồn ảnh', 'Vì sao đổi nguồn �
            [['Từ kết quả đó, nhóm em phân tích thêm vì sao đổi nguồn ảnh làm macro F1 giảm mạnh, với mục tiêu là tìm ra nguyên nhân của mức giảm này.',
              'Ý tưởng là lần lượt loại trừ từng khả năng: lỗi dữ liệu, cách nén ảnh, một bộ kém hơn bộ kia và nhãn mâu thuẫn.',
              'Kết quả cho thấy cả bốn khả năng đều bị loại.',
-             'Vậy từ đó nhóm em rút ra kết luận là macro F1 giảm vì mô hình chưa thấy nguồn ảnh mới với cách chụp khác.']]))
+             'Vậy từ đó nhóm em rút ra kết luận là macro F1 giảm vì mô hình chưa thấy nguồn ảnh mới với cách chụp khác.',
+             'Kết quả này khớp với nghiên cứu nhóm em đã nêu ở phần giới thiệu: khi đổi nguồn ảnh, mô hình giảm mạnh dù ảnh vẫn sạch.']]))
 
 SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn bộ quy trình trên Mendeley',
            '',
