@@ -527,8 +527,10 @@ SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn 
              'Nhóm em làm lại từ đầu các thực nghiệm chính trên bộ Mendeley với cấu hình giữ nguyên.',
              'Sau đó đối chiếu với 5 kỳ vọng đã ghi trước khi chạy, mỗi kỳ vọng là một kết luận chính trên DurianLDD.'],
             ['Kết quả cho thấy 4 trên 5 kết luận được lặp lại.',
-             'Kiểu suy giảm nào gây hại nặng trên DurianLDD thì trên Mendeley cũng nặng.',
-             'Bộ chọn vẫn tăng macro F1, và huấn luyện lại vẫn cho thứ tự giống DurianLDD.',
+             'Cụ thể, trên cả hai bộ, nén JPEG và ảnh mờ đều làm macro F1 giảm nhiều nhất, còn tương phản thấp và chói gần như không ảnh hưởng.',
+             'Bộ chọn vẫn tăng macro F1, trên Mendeley từ 0,863 lên 0,882.',
+             'Huấn luyện lại vẫn giữ thứ tự như DurianLDD: tăng cường bằng ảnh suy giảm cao nhất với 0,947, rồi đến TrivialAugment 0,893, rồi đến baseline 0,863.',
+             'Và khi bỏ phép đổi sáng và màu thì TrivialAugment vẫn không hơn baseline.',
              'Điểm khác duy nhất là cặp kỹ thuật xử lý nào có lợi, vì mức làm nét và lọc phù hợp lại ngược với DurianLDD.'],
             ['Vậy từ đó nhóm em rút ra kết luận là các kết luận chính của đồ án không chỉ đúng riêng trên DurianLDD.',
              'Riêng bảng kỹ thuật và ngưỡng của bộ chọn thì cần hiệu chỉnh lại cho từng nguồn ảnh.']], cls='tight'))
