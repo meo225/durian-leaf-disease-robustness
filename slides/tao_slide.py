@@ -413,7 +413,8 @@ SLIDES.append(slide(3, 'TN6 Kiểu suy giảm chưa thấy', 'Thực nghiệm 6.
             '<b>Tuyết</b> là kiểu khác xa nhất so với dữ liệu huấn luyện (MSD 3,77) nên khó nhất'],
            [['Sau đó, nhóm em thực hiện thực nghiệm 6 về kiểu suy giảm chưa thấy, với mục tiêu là kiểm tra các phương pháp có còn hiệu quả với những kiểu suy giảm mà mô hình chưa gặp khi huấn luyện hay không.',
              'Ý tưởng là chọn 4 kiểu mới có độ khó tương đương rồi dùng khoảng cách MSD để biết mỗi kiểu gần hay xa dữ liệu huấn luyện.',
-             'Với huấn luyện lại, một mức tăng chỉ đủ căn cứ khi vượt rõ độ dao động giữa 3 seed.',
+             'Mỗi cách huấn luyện lại được chạy 3 seed, tức 3 lần với khởi tạo ngẫu nhiên khác nhau, nên kết quả có dao động.',
+             'Nhóm em chỉ coi một mức tăng là đủ căn cứ khi nó lớn hơn 2,5 lần độ lệch chuẩn giữa các seed.',
              'TrivialAugment tăng trung bình từ 0,897 lên 0,927 và vượt ngưỡng này, còn tăng cường bằng ảnh suy giảm chỉ đạt 0,921 vì bị kéo xuống ở tuyết, nơi nó đạt 0,783 so với 0,822 của baseline.',
              'Vậy từ đó nhóm em rút ra kết luận là huấn luyện lại vẫn giúp ích với kiểu chưa thấy, trong đó TrivialAugment đủ căn cứ còn tăng cường bằng ảnh suy giảm thì chưa.',
              'Ngoài ra, bộ chọn chỉ cải thiện ở mờ chuyển động vì đây là kiểu có MSD nhỏ nhất và cùng bản chất với ảnh mờ mà quy tắc làm nét nhắm tới, còn tuyết có MSD 3,77 vượt ngưỡng 3,14 nên nằm ngoài phân bố dữ liệu huấn luyện và cho macro F1 thấp nhất ở mọi phương pháp.']]))
