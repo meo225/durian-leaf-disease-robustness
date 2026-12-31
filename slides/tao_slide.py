@@ -375,7 +375,7 @@ SLIDES.append(slide(3, 'TN5 Bộ chọn', 'Thực nghiệm 5. Bộ chọn xử l
              'Bộ chọn đầy đủ đạt 0,880.',
              'Khi bỏ luật mờ thì macro F1 giảm xuống 0,866.',
              'Khi bỏ luật nhiễu hoặc bỏ điều kiện chặn thì macro F1 còn 0,875.',
-             'Từ đó cho thấy mỗi thành phần đều góp phần vào độ chính xác của bộ chọn và luật mờ đóng góp nhiều nhất.',
+             'Vậy từ đó nhóm em rút ra kết luận là mỗi thành phần đều góp phần vào độ chính xác của bộ chọn và luật mờ đóng góp nhiều nhất.',
              'Tuy vậy các mức giảm này đều nhỏ vì bản thân bộ chọn chỉ hơn không xử lý 0,020 và mới được đo trên tập validation.'],
             ['Trên tập test bộ chọn tăng macro F1 thêm 0,017 với khoảng tin cậy 95% từ 0,014 đến 0,020.',
              'Nghĩa là mức tăng thật nhiều khả năng nằm trong khoảng này, và vì khoảng không chứa 0 nên mức tăng không phải do ngẫu nhiên.',
@@ -406,8 +406,8 @@ SLIDES.append(slide(3, 'TN6 Kiểu suy giảm chưa thấy', 'Thực nghiệm 6.
              'Ý tưởng là chọn 4 kiểu mới có độ khó tương đương rồi dùng khoảng cách MSD để biết mỗi kiểu gần hay xa dữ liệu huấn luyện.',
              'Với huấn luyện lại, một mức tăng chỉ đủ căn cứ khi vượt rõ độ dao động giữa 3 seed.',
              'TrivialAugment tăng trung bình từ 0,897 lên 0,927 và vượt ngưỡng này, còn augmentation suy giảm chỉ đạt 0,921 vì bị kéo xuống ở tuyết, nơi nó đạt 0,783 so với 0,822 của baseline.',
-             'Kết quả là huấn luyện lại vẫn giúp ích, trong đó TrivialAugment đủ căn cứ còn augmentation suy giảm thì chưa.',
-             'Bộ chọn chỉ cải thiện ở mờ chuyển động vì đây là kiểu có MSD nhỏ nhất và cùng bản chất với ảnh mờ mà luật làm nét nhắm tới, còn tuyết có MSD 3,77 vượt ngưỡng 3,14 nên nằm ngoài phân bố dữ liệu huấn luyện và cho macro F1 thấp nhất ở mọi phương pháp.']]))
+             'Vậy từ đó nhóm em rút ra kết luận là huấn luyện lại vẫn giúp ích với kiểu chưa thấy, trong đó TrivialAugment đủ căn cứ còn augmentation suy giảm thì chưa.',
+             'Ngoài ra, bộ chọn chỉ cải thiện ở mờ chuyển động vì đây là kiểu có MSD nhỏ nhất và cùng bản chất với ảnh mờ mà luật làm nét nhắm tới, còn tuyết có MSD 3,77 vượt ngưỡng 3,14 nên nằm ngoài phân bố dữ liệu huấn luyện và cho macro F1 thấp nhất ở mọi phương pháp.']]))
 
 SLIDES.append(slide(3, 'TN7 TrivialAugment', 'Thực nghiệm 7. Augmentation tổng quát (TrivialAugment)',
            '',
@@ -430,9 +430,9 @@ SLIDES.append(slide(3, 'TN7 TrivialAugment', 'Thực nghiệm 7. Augmentation t�
              '– TrivialAugment thì mỗi ảnh được biến đổi ngẫu nhiên, lúc xoay, lúc đổi sáng, lúc đổi màu.',
              '– Augmentation suy giảm thì làm hỏng ảnh theo đúng 14 kiểu như mờ, nhiễu hay tối để mô hình tập trước với ảnh xấu.',
              '– Còn TrivialAugment hình học là TrivialAugment bỏ phần đổi sáng và màu, chỉ giữ xoay, nghiêng và dịch ảnh.',
-             'Kết quả là TrivialAugment chiếm phần lớn mức tăng, còn học đúng kiểu suy giảm chỉ giúp thêm trên kiểu đã thấy.',
+             'Kết quả cho thấy TrivialAugment chiếm phần lớn mức tăng, còn học đúng kiểu suy giảm chỉ giúp thêm trên kiểu đã thấy.',
              'Khi bỏ phép đổi sáng và màu thì lợi ích mất đi, dù kết quả này mới chạy 1 seed.',
-             'Từ đó nhóm em kết luận rằng khi chưa biết trước ảnh sẽ hỏng kiểu gì thì TrivialAugment đầy đủ là lựa chọn phù hợp, vì không cần mô phỏng kiểu suy giảm mà vẫn ngang augmentation suy giảm trên kiểu chưa thấy, và lợi ích của nó nằm ở các phép đổi sáng và màu.']]))
+             'Vậy từ đó nhóm em rút ra kết luận là khi chưa biết trước ảnh sẽ hỏng kiểu gì thì TrivialAugment đầy đủ là lựa chọn phù hợp, vì không cần mô phỏng kiểu suy giảm mà vẫn ngang augmentation suy giảm trên kiểu chưa thấy, và lợi ích của nó nằm ở các phép đổi sáng và màu.']]))
 
 SLIDES.append(slide(3, 'Đánh giá cuối', 'Đánh giá cuối trên tập test',
            '',
@@ -442,7 +442,7 @@ SLIDES.append(slide(3, 'Đánh giá cuối', 'Đánh giá cuối trên tập tes
             'Huấn luyện lại với augmentation suy giảm còn giảm ECE: <b>0,069 → 0,014</b>'],
            [['Sau bảy thực nghiệm, nhóm em thực hiện đánh giá cuối trên tập test, với mục tiêu là so sánh tất cả các phương pháp trên cùng một tập ảnh.',
              'Ý tưởng là đặt sáu phương pháp cạnh nhau trên cả kiểu suy giảm đã thấy và chưa thấy.',
-             'Kết quả là huấn luyện lại cao nhất, tiếp theo là bộ chọn và thấp nhất là không xử lý, đồng thời huấn luyện lại còn giúp độ tin cậy của mô hình sát thực tế hơn.']]))
+             'Vậy từ đó nhóm em rút ra kết luận là huấn luyện lại cho kết quả cao nhất, tiếp theo là bộ chọn và thấp nhất là không xử lý, đồng thời huấn luyện lại còn giúp độ tin cậy của mô hình sát thực tế hơn.']]))
 
 SLIDES.append(slide(3, 'Kiểm chứng 1', 'Kiểm chứng 1. Đổi nguồn ảnh',
            '',
@@ -464,7 +464,7 @@ SLIDES.append(slide(3, 'Kiểm chứng 1', 'Kiểm chứng 1. Đổi nguồn ả
             '<b class="r">Chưa phương pháp nào</b> khắc phục được việc đổi nguồn ảnh'],
            [['Sau đó, nhóm em thực hiện thêm kiểm chứng 1 về đổi nguồn ảnh, với mục tiêu là xem mô hình và các phương pháp có còn hiệu quả khi ảnh đến từ một nguồn khác hay không.',
              'Ý tưởng là lấy các phương pháp đã chốt trên DurianLDD rồi thử thẳng trên ảnh sạch của bộ Mendeley mà không huấn luyện lại.',
-             'Kết quả là macro F1 giảm mạnh và chưa phương pháp nào khắc phục được việc đổi nguồn ảnh.']], cls='tight'))
+             'Vậy từ đó nhóm em rút ra kết luận là khi đổi nguồn ảnh thì macro F1 giảm mạnh và chưa phương pháp nào khắc phục được.']], cls='tight'))
 
 SLIDES.append(slide(3, 'Vì sao đổi nguồn ảnh', 'Vì sao đổi nguồn ảnh làm macro F1 giảm 0,21?',
            '',
@@ -481,7 +481,8 @@ SLIDES.append(slide(3, 'Vì sao đổi nguồn ảnh', 'Vì sao đổi nguồn �
            ['Không do dữ liệu, cách nén hay nhãn: macro F1 giảm vì mô hình <b>chưa thấy nguồn ảnh mới</b>'],
            [['Từ kết quả đó, nhóm em phân tích thêm vì sao đổi nguồn ảnh làm macro F1 giảm mạnh, với mục tiêu là tìm ra nguyên nhân của mức giảm này.',
              'Ý tưởng là lần lượt loại trừ từng khả năng: lỗi dữ liệu, cách nén ảnh, một bộ kém hơn bộ kia và nhãn mâu thuẫn.',
-             'Kết quả là cả bốn khả năng đều bị loại, nên macro F1 giảm vì mô hình chưa thấy nguồn ảnh mới với cách chụp khác.']]))
+             'Kết quả cho thấy cả bốn khả năng đều bị loại.',
+             'Vậy từ đó nhóm em rút ra kết luận là macro F1 giảm vì mô hình chưa thấy nguồn ảnh mới với cách chụp khác.']]))
 
 SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn bộ quy trình trên Mendeley',
            '',
@@ -501,7 +502,8 @@ SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn 
             '<b>K5</b> TrivialAugment hình học không có lợi: <b>lặp lại</b> ✓'],
            [['Cuối cùng, nhóm em thực hiện kiểm chứng 2 trên bộ Mendeley, với mục tiêu là xem các kết luận của RQ1 đến RQ3 có chỉ đúng riêng trên DurianLDD hay không.',
              'Ý tưởng là làm lại toàn bộ quy trình trên bộ Mendeley với cấu hình giữ nguyên rồi đối chiếu với 5 kỳ vọng đã ghi trước.',
-             'Kết quả là 4 trên 5 kỳ vọng được lặp lại, chỉ có các cặp kỹ thuật xử lý có lợi là khác với DurianLDD.']], cls='tight'))
+             'Kết quả cho thấy 4 trên 5 kỳ vọng được lặp lại, chỉ có các cặp kỹ thuật xử lý có lợi là khác với DurianLDD.',
+             'Vậy từ đó nhóm em có được kết luận là những phát hiện chính của đồ án không chỉ đúng riêng trên DurianLDD.']], cls='tight'))
 
 SLIDES.append(slide(3, 'Phân tích lỗi', 'Phân tích lỗi bằng Grad-CAM',
            '',
