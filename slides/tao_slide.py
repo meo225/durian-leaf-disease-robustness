@@ -392,12 +392,12 @@ SLIDES.append(slide(3, 'TN6 Kiểu suy giảm chưa thấy', 'Thực nghiệm 6.
   ''' + tiles([('u_brightness', 'Độ sáng'), ('u_impulse', 'Nhiễu xung'), ('u_motion', 'Mờ chuyển động'), ('u_snow', 'Tuyết')], 4, 'white-space:nowrap;gap:8px;width:740px;margin-top:10px') + '''</div>
       <div><table class="kt" ><tr><th></th><th>Độ sáng</th><th>Nhiễu xung</th><th>Mờ chuyển động</th><th>Tuyết</th><th>TB</th></tr>
       <tr><td><b>MSD</b></td><td>2,67</td><td>1,40</td><td>1,29</td><td class="r"><b>3,77</b></td><td>—</td></tr>
-      <tr><td>Không xử lý (1)</td><td>0,820</td><td>0,928</td><td>0,866</td><td>0,789</td><td>0,850</td></tr>
-      <tr><td>Bộ chọn</td><td>0,820</td><td class="r">0,918</td><td><b>0,912</b></td><td>0,796</td><td>0,861</td></tr>
-      <tr><td>Baseline (2)</td><td>0,919</td><td>0,952</td><td>0,896</td><td>0,822</td><td>0,897</td></tr>
-      <tr><td>TrivialAugment</td><td>0,964</td><td>0,964</td><td>0,959</td><td>0,820</td><td><b>0,927</b></td></tr>
-      <tr><td>Suy giảm</td><td>0,960</td><td>0,966</td><td>0,975</td><td class="r">0,783</td><td>0,921</td></tr></table>
-      <div class="note">(1) Swin-Tiny gốc của TN1, không sửa ảnh: mốc so sánh của bộ chọn<br>(2) Swin-Tiny huấn luyện lại đủ 30 epoch, chỉ lật và xoay, chọn epoch theo cả ảnh sạch và ảnh suy giảm: mốc so sánh của TrivialAugment và augmentation suy giảm</div></div>
+      <tr class="gv"><td>Không xử lý (1)</td><td>0,820</td><td>0,928</td><td>0,866</td><td>0,789</td><td>0,850</td></tr>
+      <tr class="gv"><td>Bộ chọn</td><td>0,820</td><td class="r">0,918</td><td><b>0,912</b></td><td>0,796</td><td>0,861</td></tr>
+      <tr class="gx"><td>Baseline (2)</td><td>0,919</td><td>0,952</td><td>0,896</td><td>0,822</td><td>0,897</td></tr>
+      <tr class="gx"><td>TrivialAugment</td><td>0,964</td><td>0,964</td><td>0,959</td><td>0,820</td><td><b>0,927</b></td></tr>
+      <tr class="gx"><td>Suy giảm</td><td>0,960</td><td>0,966</td><td>0,975</td><td class="r">0,783</td><td>0,921</td></tr></table>
+      <div class="note"><span class="sw gv"></span>Hướng xử lý ảnh, so trong nhóm vàng. <span class="sw gx"></span>Hướng huấn luyện lại, so trong nhóm xanh<br>(1) Swin-Tiny gốc của TN1, không sửa ảnh: mốc so sánh của bộ chọn<br>(2) Swin-Tiny huấn luyện lại đủ 30 epoch, chỉ lật và xoay, chọn epoch theo cả ảnh sạch và ảnh suy giảm: mốc so sánh của TrivialAugment và augmentation suy giảm</div></div>
     </div>''',
            ['Bộ chọn chỉ có lợi rõ ở <b>mờ chuyển động</b> (+0,046), kém hơn ở nhiễu xung (−0,010)',
             'So với baseline huấn luyện lại: TrivialAugment <b>+0,030</b> (đủ căn cứ), augmentation suy giảm +0,024 (chưa đủ)',

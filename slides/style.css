@@ -227,6 +227,10 @@ body.toc-hide #toc{display:block;visibility:hidden;width:0;padding:0;border:0;ov
 .slide .body.k .rqb>span,.slide .body.k .rqb>span *{font-size:40px!important;line-height:1.32}
 /* Slide 23: bốn khối RQ nằm giữa theo chiều dọc */
 .rqgrid{align-content:center}
+/* Bảng TN6: tô nền theo nhóm so sánh, vàng là hướng xử lý ảnh, xanh là hướng huấn luyện lại */
+.k tr.gv td{background:#fff7d6}.k tr.gx td{background:#e8f5e4}
+.note .sw{display:inline-block;width:.9em;height:.9em;border:1px solid var(--line);vertical-align:-.1em;margin-right:.35em}
+.note .sw.gv{background:#fff7d6}.note .sw.gx{background:#e8f5e4}
 /* Slide nhiều dòng (19, 21): bớt khoảng cách giữa các ý để vừa khung, giữ nguyên cỡ chữ */
 .k.tight li+li{margin-top:2px}
 /* Slide 2: ảnh minh họa nhỏ lại một chút để chừa chỗ cho chữ lớn hơn */
