@@ -493,18 +493,9 @@ SLIDES.append(slide(3, 'Vì sao đổi nguồn ảnh', 'Vì sao đổi nguồn �
       <div class="cap">Hình 0. Ảnh mẫu theo lớp: Mendeley (4 cột trái) và DurianLDD (4 cột phải)</div></div>
     </div>''',
            ['Không do dữ liệu, cách nén hay nhãn: macro F1 giảm vì mô hình <b>chưa thấy nguồn ảnh mới</b>'],
-           [['Tiếp theo nhóm em tìm nguyên nhân khiến macro F1 giảm 0,21 khi đổi nguồn ảnh.'],
-            ['Thứ nhất không phải do lỗi dữ liệu vì huấn luyện ngay trên Mendeley đạt 0,951.'],
-            ['Thứ hai không phải do cách nén ảnh.',
-             'Khi nén Mendeley về giống DurianLDD thì mô hình tham chiếu chỉ tăng từ 0,756 lên 0,770 và các mô hình huấn luyện lại còn giảm thêm.'],
-            ['Thứ ba là độ lệch xảy ra theo cả hai chiều.',
-             'Khi huấn luyện trên Mendeley rồi thử trên DurianLDD thì macro F1 giảm từ 0,989 xuống 0,555 và lớp cháy lá chỉ nhận đúng từ 17 đến 59%.'],
-            ['Thứ tư không phải do nhãn mâu thuẫn.',
-             'Khi huấn luyện gộp hai bộ thì mô hình đạt 0,976 trên DurianLDD và 0,985 trên Mendeley.',
-             'Lỗi nhầm Phomopsis thành cháy lá cũng giảm từ 27% xuống 0%.'],
-            ['Khác biệt còn lại là cách chụp.',
-             'Mendeley chụp cận một lá còn DurianLDD chụp cả cành và nền vườn.',
-             'Vì vậy macro F1 giảm là do mô hình chưa thấy nguồn ảnh mới.']]))
+           [['Slide này có mục tiêu là tìm nguyên nhân khiến macro F1 giảm mạnh khi đổi nguồn ảnh.',
+             'Ý tưởng là lần lượt loại trừ từng khả năng: lỗi dữ liệu, cách nén ảnh, một bộ kém hơn bộ kia và nhãn mâu thuẫn.',
+             'Kết quả là cả bốn khả năng đều bị loại, nên macro F1 giảm vì mô hình chưa thấy nguồn ảnh mới với cách chụp khác.']]))
 
 SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn bộ quy trình trên Mendeley',
            '',
