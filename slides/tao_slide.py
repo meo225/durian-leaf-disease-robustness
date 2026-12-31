@@ -119,7 +119,7 @@ SLIDES.append(slide(0, 'Giới thiệu bài toán', 'Giới thiệu bài toán',
              'Hầu hết các mô hình phân loại bệnh lá hiện nay được huấn luyện và đánh giá trên ảnh rõ nét.',
              'Nhưng ảnh chụp ngoài vườn có thể bị mờ, thiếu sáng, nhiễu hoặc bị nén.',
              'Khi đó dấu hiệu bệnh khó nhìn hơn nhiều.'],
-            ['Một nghiên cứu năm 2026 có tên “Quantifying the reliability gap in cross-domain plant disease classification” cho thấy rõ vấn đề này.',
+            ['Một nghiên cứu năm 2026 có tên “<b>Quantifying the reliability gap in cross-domain plant disease classification</b>” cho thấy rõ vấn đề này.',
              'Nhóm tác giả huấn luyện ResNet-50 trên PlantVillage rồi đem thử trên hai loại ảnh.',
              'Trên ảnh phòng thí nghiệm của PlantVillage mô hình đạt 99,73%.',
              'Nhưng trên ảnh ngoài thực địa của PlantDoc thì chỉ còn 32,05%.',
@@ -183,7 +183,7 @@ SLIDES.append(slide(1, 'Hai hướng tiếp cận', 'Hai hướng tiếp cận: 
            [['Slide này nói rõ hai hướng khắc phục.',
              'Ở hướng 1 ảnh hỏng đi qua bộ chọn để được khử nhiễu, làm nét hoặc để nguyên.',
              'Sau đó ảnh được đưa vào mô hình giữ nguyên tham số để ra tên bệnh.'],
-            ['Ở hướng 2 ảnh để học được tăng cường bằng TrivialAugment hoặc tăng cường bằng ảnh suy giảm, tức corruption augmentation.',
+            ['Ở hướng 2 ảnh để học được tăng cường bằng TrivialAugment hoặc <b>tăng cường bằng ảnh suy giảm</b>, tức <b>corruption augmentation</b>.',
              'Những ảnh này được dùng để huấn luyện lại mô hình.',
              'Khi dự đoán thì ảnh hỏng được đưa thẳng vào mô hình đã học lại để ra tên bệnh.']]))
 
@@ -219,7 +219,7 @@ SLIDES.append(slide(3, 'Benchmark 14 × 3', 'Benchmark: 14 kiểu suy giảm × 
             ['Cái hay của cách làm này là lá và nhãn được giữ nguyên.',
              'Nên nếu macro F1 giảm, mình biết chắc phần giảm đó là do chính phép biến đổi gây ra.',
              'Các mức được chọn trên validation và cố định trước khi đánh giá trên test.'],
-            ['Ngoài 14 kiểu này, nhóm em còn thêm 4 kiểu từ ImageNet-C là độ sáng, nhiễu xung, mờ chuyển động và tuyết.',
+            ['Ngoài 14 kiểu này, nhóm em còn thêm 4 kiểu từ ImageNet-C là độ sáng, nhiễu xung, <b>mờ chuyển động</b> và tuyết.',
              'Bốn kiểu này không hề xuất hiện lúc huấn luyện, mà chỉ dùng để kiểm tra mô hình với kiểu chưa thấy, cho câu hỏi thứ tư.']]))
 
 def frac(top, bottom):
@@ -330,14 +330,14 @@ SLIDES.append(slide(3, 'TN3 Một kỹ thuật cố định', 'Thực nghiệm 3
             'Do đó cần <b>chọn cách xử lý theo từng ảnh</b>'],
            [['Đã thấy mô hình bị giảm, câu hỏi tự nhiên tiếp theo là làm sao bù lại.',
              'Cách đơn giản nhất mà ai cũng nghĩ tới là áp cùng một kỹ thuật xử lý cho mọi ảnh.',
-             'Nhưng kết quả thì không như mong đợi: tốt nhất là chỉnh gamma cũng chỉ tăng 0,001, còn unsharp mask mạnh thậm chí làm macro F1 giảm tới 0,120.'],
+             'Nhưng kết quả thì không như mong đợi: tốt nhất là chỉnh gamma cũng chỉ tăng 0,001, còn <b>unsharp mask</b> mạnh thậm chí làm macro F1 giảm tới 0,120.'],
             ['Em giải thích nhanh hai kỹ thuật trong bảng.',
-             'Unsharp mask là phép làm nét: mình lấy phần chênh lệch giữa ảnh gốc và bản làm mờ của nó, rồi cộng thêm vào ảnh để cạnh rõ hơn.',
-             'Còn lọc song phương thì làm mịn ảnh nhưng vẫn giữ được các đường cạnh.'],
+             '<b>Unsharp mask</b> là phép làm nét: mình lấy phần chênh lệch giữa ảnh gốc và bản làm mờ của nó, rồi cộng thêm vào ảnh để cạnh rõ hơn.',
+             'Còn <b>lọc song phương</b> thì làm mịn ảnh nhưng vẫn giữ được các đường cạnh.'],
             ['Nếu chỉ xét những cặp kỹ thuật với kiểu suy giảm hợp nhau về nguyên lý, thì có 5 cặp thật sự có lợi như trong bảng.',
-             'Lớn nhất là unsharp mask cho ảnh độ phân giải thấp, tăng 0,089.'],
+             'Lớn nhất là <b>unsharp mask</b> cho ảnh <b>độ phân giải thấp</b>, tăng 0,089.'],
             ['Nhưng vấn đề nằm ở chỗ, kỹ thuật giúp được kiểu này lại hại kiểu khác.',
-             'Ví dụ unsharp mask mạnh giúp ảnh mờ, nhưng với ảnh nhiễu thì nó khuếch đại luôn cả nhiễu, làm macro F1 giảm 0,38.',
+             'Ví dụ <b>unsharp mask</b> mạnh giúp ảnh mờ, nhưng với ảnh nhiễu thì nó khuếch đại luôn cả nhiễu, làm macro F1 giảm 0,38.',
              'Từ đây nhóm em thấy cần một cách chọn kỹ thuật riêng cho từng ảnh, và đó chính là bộ chọn ở thực nghiệm 5.']]))
 
 SLIDES.append(slide(3, 'TN4 Huấn luyện lại', 'Thực nghiệm 4. Huấn luyện lại với tăng cường bằng ảnh suy giảm',
@@ -352,7 +352,7 @@ SLIDES.append(slide(3, 'TN4 Huấn luyện lại', 'Thực nghiệm 4. Huấn lu
              'Mọi cấu hình khác giữ nguyên như baseline, và nhóm em chạy 3 seed.'],
             ['Hình bên trái cho thấy macro F1 khi ảnh hỏng dần, từ ảnh sạch đến mức 3.',
              'Lúc ảnh còn sạch, các phương pháp gần như bằng nhau.',
-             'Nhưng càng sang phải thì khoảng cách càng rõ: ở mức 3, không xử lý chỉ còn 0,782, bộ chọn 0,805, TrivialAugment 0,896, còn tăng cường bằng ảnh suy giảm vẫn giữ được 0,950.'],
+             'Nhưng càng sang phải thì khoảng cách càng rõ: ở mức 3, không xử lý chỉ còn 0,782, bộ chọn 0,805, TrivialAugment 0,896, còn <b>tăng cường bằng ảnh suy giảm</b> vẫn giữ được 0,950.'],
             ['Tính trung bình trên cả 42 điều kiện, huấn luyện lại với ảnh suy giảm tăng macro F1 thêm 0,070.',
              'Đây là mức tăng lớn nhất trong tất cả các phương pháp nhóm em thử.']]))
 
@@ -376,17 +376,17 @@ SLIDES.append(slide(3, 'TN5 Bộ chọn', 'Thực nghiệm 5. Bộ chọn xử l
             'Giới hạn: các mức giảm ablation <b>nhỏ</b> vì bộ chọn chỉ hơn không xử lý 0,020, và mới đo trên <b>validation</b>'],
            [['Tiếp theo, nhóm em thực hiện thực nghiệm 5 là bộ chọn xử lý ảnh theo từng ảnh, với mục tiêu là chọn cách xử lý phù hợp cho từng ảnh thay vì dùng một kỹ thuật cho mọi ảnh.'],
             ['Hình bên trái là hai quy tắc của bộ chọn.',
-             'Quy tắc 1 là khử nhiễu: áp lọc song phương khi mức nhiễu vượt ngưỡng, trừ khi ảnh quá tối.',
-             'Quy tắc 2 là làm nét: áp unsharp mask khi phương sai MSCN thấp hơn ngưỡng, tức ảnh bị mờ, trừ khi ảnh còn nhiễu.',
+             'Quy tắc 1 là khử nhiễu: áp <b>lọc song phương</b> khi mức nhiễu vượt ngưỡng, trừ khi ảnh quá tối.',
+             'Quy tắc 2 là làm nét: áp <b>unsharp mask</b> khi <b>phương sai MSCN</b> thấp hơn ngưỡng, tức ảnh bị mờ, trừ khi ảnh còn nhiễu.',
              'Các ảnh còn lại được giữ nguyên.',
-             'Quy tắc khử nhiễu được xét trước vì nếu làm nét một ảnh nhiễu thì nhiễu sẽ bị khuếch đại thêm.'],
+             '<b>Quy tắc khử nhiễu</b> được xét trước vì nếu làm nét một ảnh nhiễu thì nhiễu sẽ bị khuếch đại thêm.'],
             ['Bảng ablation bên phải cho thấy kết quả khi bỏ từng thành phần của bộ chọn.',
              'Bộ chọn đầy đủ đạt 0,880.',
-             'Khi bỏ quy tắc làm nét thì macro F1 giảm xuống 0,866.',
-             'Khi bỏ quy tắc khử nhiễu hoặc bỏ điều kiện loại trừ thì macro F1 còn 0,875.',
-             'Vậy từ đó nhóm em rút ra kết luận là mỗi thành phần đều góp phần vào macro F1 của bộ chọn và quy tắc làm nét đóng góp nhiều nhất.',
+             'Khi bỏ <b>quy tắc làm nét</b> thì macro F1 giảm xuống 0,866.',
+             'Khi bỏ <b>quy tắc khử nhiễu</b> hoặc bỏ <b>điều kiện loại trừ</b> thì macro F1 còn 0,875.',
+             'Vậy từ đó nhóm em rút ra kết luận là mỗi thành phần đều góp phần vào macro F1 của bộ chọn và <b>quy tắc làm nét</b> đóng góp nhiều nhất.',
              'Tuy vậy các mức giảm này đều nhỏ vì bản thân bộ chọn chỉ hơn không xử lý 0,020 và mới được đo trên tập validation.'],
-            ['Trên tập test bộ chọn tăng macro F1 thêm 0,017 với khoảng tin cậy 95% từ 0,014 đến 0,020.',
+            ['Trên tập test bộ chọn tăng macro F1 thêm 0,017 với <b>khoảng tin cậy 95%</b> từ 0,014 đến 0,020.',
              'Nghĩa là mức tăng thật nhiều khả năng nằm trong khoảng này, và vì khoảng không chứa 0 nên mức tăng không phải do ngẫu nhiên.',
              'Mỗi ảnh chỉ mất tối đa 7 mili giây để xử lý.']]))
 
@@ -418,9 +418,9 @@ SLIDES.append(slide(3, 'TN6 Kiểu suy giảm chưa thấy', 'Thực nghiệm 6.
              'Vì vậy kiểu mới có MSD vượt 3,14 nghĩa là xa dữ liệu huấn luyện hơn mọi kiểu đã thấy.',
              'Mỗi cách huấn luyện lại được chạy 3 seed, tức 3 lần với khởi tạo ngẫu nhiên khác nhau, nên kết quả có dao động.',
              'Nhóm em chỉ coi một mức tăng là đủ căn cứ khi nó lớn hơn 2,5 lần độ lệch chuẩn giữa các seed.',
-             'TrivialAugment tăng trung bình từ 0,897 lên 0,927 và vượt ngưỡng này, còn tăng cường bằng ảnh suy giảm chỉ đạt 0,921 vì bị kéo xuống ở tuyết, nơi nó đạt 0,783 so với 0,822 của baseline.',
-             'Vậy từ đó nhóm em rút ra kết luận là huấn luyện lại vẫn giúp ích với kiểu chưa thấy, trong đó TrivialAugment đủ căn cứ còn tăng cường bằng ảnh suy giảm thì chưa.',
-             'Ngoài ra, bộ chọn chỉ cải thiện ở mờ chuyển động vì đây là kiểu có MSD nhỏ nhất và cùng bản chất với ảnh mờ mà quy tắc làm nét nhắm tới, còn tuyết có MSD 3,77 vượt ngưỡng 3,14 nên nằm ngoài phân bố dữ liệu huấn luyện và cho macro F1 thấp nhất ở mọi phương pháp.']]))
+             'TrivialAugment tăng trung bình từ 0,897 lên 0,927 và vượt ngưỡng này, còn <b>tăng cường bằng ảnh suy giảm</b> chỉ đạt 0,921 vì bị kéo xuống ở tuyết, nơi nó đạt 0,783 so với 0,822 của baseline.',
+             'Vậy từ đó nhóm em rút ra kết luận là huấn luyện lại vẫn giúp ích với kiểu chưa thấy, trong đó TrivialAugment đủ căn cứ còn <b>tăng cường bằng ảnh suy giảm</b> thì chưa.',
+             'Ngoài ra, bộ chọn chỉ cải thiện ở <b>mờ chuyển động</b> vì đây là kiểu có MSD nhỏ nhất và cùng bản chất với ảnh mờ mà <b>quy tắc làm nét</b> nhắm tới, còn tuyết có MSD 3,77 vượt ngưỡng 3,14 nên nằm ngoài phân bố dữ liệu huấn luyện và cho macro F1 thấp nhất ở mọi phương pháp.']]))
 
 SLIDES.append(slide(3, 'TN7 TrivialAugment', 'Thực nghiệm 7. Augmentation tổng quát (TrivialAugment)',
            '',
@@ -441,11 +441,11 @@ SLIDES.append(slide(3, 'TN7 TrivialAugment', 'Thực nghiệm 7. Augmentation t�
              'Nhóm em so sánh bốn cách huấn luyện.',
              '– Baseline là cách học thông thường, chỉ lật và xoay ảnh.',
              '– TrivialAugment thì mỗi ảnh được biến đổi ngẫu nhiên, lúc xoay, lúc đổi sáng, lúc đổi màu.',
-             '– Tăng cường bằng ảnh suy giảm thì làm hỏng ảnh theo đúng 14 kiểu như mờ, nhiễu hay tối để mô hình tập trước với ảnh xấu.',
-             '– Còn TrivialAugment chỉ phép hình học là TrivialAugment bỏ phần đổi sáng và màu, chỉ giữ xoay, nghiêng và dịch ảnh.',
+             '– <b>Tăng cường bằng ảnh suy giảm</b> thì làm hỏng ảnh theo đúng 14 kiểu như mờ, nhiễu hay tối để mô hình tập trước với ảnh xấu.',
+             '– Còn <b>TrivialAugment chỉ phép hình học</b> là TrivialAugment bỏ phần đổi sáng và màu, chỉ giữ xoay, nghiêng và dịch ảnh.',
              'Kết quả cho thấy TrivialAugment chiếm phần lớn mức tăng, còn học đúng kiểu suy giảm chỉ giúp thêm trên kiểu đã thấy.',
              'Khi loại bỏ các phép biến đổi độ sáng và màu thì mức cải thiện so với baseline không còn, dù kết quả này mới chạy 1 seed.',
-             'Vậy từ đó nhóm em rút ra kết luận là khi chưa biết trước ảnh sẽ hỏng kiểu gì thì TrivialAugment là lựa chọn phù hợp, vì không cần mô phỏng kiểu suy giảm mà vẫn ngang tăng cường bằng ảnh suy giảm trên kiểu chưa thấy, và hiệu quả này chủ yếu đến từ các phép biến đổi độ sáng và màu.']]))
+             'Vậy từ đó nhóm em rút ra kết luận là khi chưa biết trước ảnh sẽ hỏng kiểu gì thì TrivialAugment là lựa chọn phù hợp, vì không cần mô phỏng kiểu suy giảm mà vẫn ngang <b>tăng cường bằng ảnh suy giảm</b> trên kiểu chưa thấy, và hiệu quả này chủ yếu đến từ các phép biến đổi độ sáng và màu.']]))
 
 SLIDES.append(slide(3, 'Đánh giá cuối', 'Đánh giá cuối trên tập test',
            '',
@@ -460,9 +460,9 @@ SLIDES.append(slide(3, 'Đánh giá cuối', 'Đánh giá cuối trên tập tes
              'Cột xanh là 14 kiểu đã thấy, cột cam là 4 kiểu chưa thấy.'],
             ['Ở nhóm giữ nguyên mô hình, bộ chọn tăng từ 0,869 lên 0,886, gần bằng oracle là 0,889.',
              'Ở nhóm huấn luyện lại, ngay cả baseline cũng đạt 0,898, cao hơn oracle.',
-             'Cao nhất trên kiểu đã thấy là tăng cường bằng ảnh suy giảm với 0,968.',
-             'Trên kiểu chưa thấy, TrivialAugment và tăng cường bằng ảnh suy giảm đạt 0,927 và 0,921, gần như ngang nhau.',
-             'Ngoài ra, so với baseline, tăng cường bằng ảnh suy giảm còn giảm ECE từ 0,069 xuống 0,014, tức độ tin cậy mô hình báo ra sát với tỉ lệ đúng thực tế hơn.'],
+             'Cao nhất trên kiểu đã thấy là <b>tăng cường bằng ảnh suy giảm</b> với 0,968.',
+             'Trên kiểu chưa thấy, TrivialAugment và <b>tăng cường bằng ảnh suy giảm</b> đạt 0,927 và 0,921, gần như ngang nhau.',
+             'Ngoài ra, so với baseline, <b>tăng cường bằng ảnh suy giảm</b> còn giảm ECE từ 0,069 xuống 0,014, tức độ tin cậy mô hình báo ra sát với tỉ lệ đúng thực tế hơn.'],
             ['Vậy từ đó nhóm em rút ra kết luận là huấn luyện lại hiệu quả hơn xử lý ảnh ở cả kiểu đã thấy và chưa thấy.',
              'Bởi vì ngay cả khi biết trước kiểu suy giảm, xử lý ảnh vẫn thấp hơn mô hình huấn luyện lại đơn giản nhất.']]))
 
@@ -534,13 +534,13 @@ SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn 
             ['Kết quả cho thấy 4 trên 5 kết luận được lặp lại.',
              'Cụ thể, trên cả hai bộ, nén JPEG và ảnh mờ đều làm macro F1 giảm nhiều nhất, còn tương phản thấp và chói gần như không ảnh hưởng.',
              'Bộ chọn vẫn tăng macro F1, trên Mendeley từ 0,863 lên 0,882.',
-             'Huấn luyện lại vẫn giữ thứ tự như DurianLDD: tăng cường bằng ảnh suy giảm cao nhất với 0,947, rồi đến TrivialAugment 0,893, rồi đến baseline 0,863.',
+             'Huấn luyện lại vẫn giữ thứ tự như DurianLDD: <b>tăng cường bằng ảnh suy giảm</b> cao nhất với 0,947, rồi đến TrivialAugment 0,893, rồi đến baseline 0,863.',
              'Và khi bỏ phép đổi sáng và màu thì TrivialAugment vẫn không hơn baseline.',
              'Điểm khác duy nhất là mức xử lý phù hợp cho từng kiểu ảnh.',
              'Ví dụ trên DurianLDD, ảnh mờ và ảnh phân giải thấp cần làm nét mạnh, còn trên Mendeley làm nét nhẹ lại tốt hơn.',
              'Với ảnh nhiễu, mức lọc mạnh hay nhẹ phù hợp cũng đổi chỗ giữa hai bộ.',
-             'Thêm nữa, khi áp dụng lọc song phương trên bộ Mendeley thì macro F1 của ảnh thiếu sáng được cải thiện.',
-             'Còn trên DurianLDD, lọc song phương chưa cho thấy hiệu quả rõ với ảnh thiếu sáng.'],
+             'Thêm nữa, khi áp dụng <b>lọc song phương</b> trên bộ Mendeley thì macro F1 của ảnh thiếu sáng được cải thiện.',
+             'Còn trên DurianLDD, <b>lọc song phương</b> chưa cho thấy hiệu quả rõ với ảnh thiếu sáng.'],
             ['Vậy từ đó nhóm em rút ra kết luận là các kết luận chính của đồ án không chỉ đúng trên DurianLDD mà còn lặp lại được trên một bộ dữ liệu độc lập là Mendeley.',
              'Riêng bộ chọn thì chưa dùng nguyên được cho nguồn ảnh mới.',
              'Bộ chọn đo độ nét, độ nhiễu và độ sáng của ảnh rồi so với ngưỡng để quyết định làm nét hay lọc, và ở mức mạnh hay nhẹ.',
@@ -581,7 +581,7 @@ SLIDES.append(slide(4, 'Kết luận', 'Kết luận: trả lời bốn câu h�
              'Tuy vậy, mức tăng này còn nhỏ, chỉ 1,7 điểm phần trăm.'],
             ['Với RQ4, câu trả lời phụ thuộc vào loại thay đổi.',
              'Với kiểu suy giảm mới, kết luận vẫn đúng: huấn luyện lại đạt 0,921 đến 0,927, so với 0,897 của baseline.',
-             'Trên bộ dữ liệu thứ hai, 4 trên 5 kết luận được lặp lại, gồm độ nhạy, bộ chọn, huấn luyện lại và TrivialAugment chỉ phép hình học; điểm khác là các cặp kỹ thuật có lợi.',
+             'Trên bộ dữ liệu thứ hai, 4 trên 5 kết luận được lặp lại, gồm độ nhạy, bộ chọn, huấn luyện lại và <b>TrivialAugment chỉ phép hình học</b>; điểm khác là các cặp kỹ thuật có lợi.',
              'Với nguồn ảnh khác thì không: macro F1 giảm 0,21, và cần thêm ảnh có nhãn của nguồn mới để khắc phục.']]))
 
 SLIDES.append(slide(4, 'Giá trị và hạn chế', 'Đóng góp, hạn chế và hướng phát triển',
@@ -603,11 +603,11 @@ SLIDES.append(slide(4, 'Giá trị và hạn chế', 'Đóng góp, hạn chế v
             ['Về hạn chế, thứ nhất, ngưỡng của bộ chọn không dùng lại được cho nguồn mới: trên Mendeley, bộ chọn xử lý 13,1% số ảnh, trong khi trên DurianLDD chỉ 1,4%.',
              'Thứ hai, việc đổi nguồn ảnh chưa khắc phục được nếu không có ảnh có nhãn của nguồn mới.',
              'Thứ ba, ảnh suy giảm trong đồ án là ảnh mô phỏng, chưa phải ảnh kém chất lượng chụp thật.',
-             'Thứ tư, TrivialAugment chỉ phép hình học và lần lặp lại trên Mendeley mới chạy 1 seed, và các phương pháp mới được thử trên Swin-Tiny.'],
+             'Thứ tư, <b>TrivialAugment chỉ phép hình học</b> và lần lặp lại trên Mendeley mới chạy 1 seed, và các phương pháp mới được thử trên Swin-Tiny.'],
             ['Tương ứng với các hạn chế đó, nhóm em đề xuất bốn hướng phát triển.',
              'Một là hiệu chỉnh lại ngưỡng của bộ chọn theo từng nguồn ảnh mới.',
              'Hai là gán nhãn một ít ảnh của vườn mới rồi huấn luyện gộp với dữ liệu cũ, vì huấn luyện gộp đã đạt 0,985 trên Mendeley, đồng thời đo xem cần bao nhiêu ảnh là đủ.',
-             'Ba là kết hợp TrivialAugment với tăng cường bằng ảnh suy giảm, vì TrivialAugment mạnh hơn trên kiểu chưa thấy, còn tăng cường bằng ảnh suy giảm mạnh hơn trên kiểu đã thấy.',
+             'Ba là kết hợp TrivialAugment với <b>tăng cường bằng ảnh suy giảm</b>, vì TrivialAugment mạnh hơn trên kiểu chưa thấy, còn <b>tăng cường bằng ảnh suy giảm</b> mạnh hơn trên kiểu đã thấy.',
              'Bốn là thu thập ảnh thực địa kém chất lượng có nhãn, đồng thời chạy thêm seed và thêm kiến trúc khác.']]))
 
 # (tác giả, tên bài, link, nơi đăng)
