@@ -534,7 +534,7 @@ SLIDES.append(slide(3, 'Kiểm chứng 2', 'Kiểm chứng 2. Lặp lại toàn 
              'Điểm khác duy nhất là mức xử lý phù hợp cho từng kiểu ảnh.',
              'Ví dụ trên DurianLDD, ảnh mờ và ảnh phân giải thấp cần làm nét mạnh, còn trên Mendeley làm nét nhẹ lại tốt hơn.',
              'Với ảnh nhiễu, mức lọc mạnh hay nhẹ phù hợp cũng đổi chỗ giữa hai bộ.',
-             'Ngoài ra, lọc song phương còn giúp được ảnh thiếu sáng, điều không thấy trên DurianLDD.'],
+             'Thêm nữa, trên Mendeley lọc song phương còn giúp được cả ảnh thiếu sáng, còn trên DurianLDD thì không.'],
             ['Vậy từ đó nhóm em rút ra kết luận là các kết luận chính của đồ án không chỉ đúng trên DurianLDD mà còn lặp lại được trên một bộ dữ liệu độc lập là Mendeley.',
              'Riêng bộ chọn thì chưa dùng nguyên được cho nguồn ảnh mới.',
              'Bộ chọn đo độ nét, độ nhiễu và độ sáng của ảnh rồi so với ngưỡng để quyết định làm nét hay lọc, và ở mức mạnh hay nhẹ.',
